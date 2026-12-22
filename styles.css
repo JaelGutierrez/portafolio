@@ -275,3 +275,28 @@ dialog {
 @media(prefers-reduced-motion:reduce) {
   .page-atmosphere::after { animation:none }
 }
+
+/* Continuidad entre la portada y el resto del sitio */
+.hero-scene {
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 42%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 42%,transparent 100%);
+}
+.scene-photo { opacity:.58; filter:brightness(.55) saturate(.7) }
+.scene-fade {
+  background:linear-gradient(90deg,#08090d88 0%,#08090d44 35%,transparent 75%);
+}
+.page-atmosphere::before { opacity:.11 }
+.portrait-photo {
+  -webkit-mask-image:none; mask-image:none;
+  filter:drop-shadow(0 8px 14px #0006);
+}
+.has-portrait::after { content:none }
+.brand { font-size:18px; font-weight:650; letter-spacing:-.045em; white-space:nowrap }
+.brand .brand-detail { color:inherit }
+@media(max-width:420px) {
+  .brand { font-size:15px }
+  .brand .brand-detail { display:none }
+}
+@media(max-width:620px) {
+  .scene-fade { background:linear-gradient(180deg,#08090d55 0%,transparent 65%) }
+}
