@@ -113,13 +113,23 @@
     slider.max = String(items.length - 1);
     slider.step = "1";
     slider.setAttribute("aria-label", "Explorar " + title);
+    const sliderWrap = make("div", "fan-slider-wrap");
+    const sliderTrack = make("span", "fan-slider-track");
+    const sliderThumb = make("span", "fan-slider-thumb");
+    sliderTrack.setAttribute("aria-hidden", "true");
+    sliderThumb.setAttribute("aria-hidden", "true");
+    sliderWrap.append(sliderTrack, sliderThumb, slider);
     const count = make("span", "fan-count");
     count.setAttribute("aria-live", "polite");
-    controls.append(back, slider, count, forward);
+    controls.append(back, sliderWrap, count, forward);
     section.append(stage, controls);
-    let position = 0, selected = 0, hovered = -1, drag = null, suppressClick = false;
+    let position = 0, selected = 0, drag = null, suppressClick = false, hoverLockUntil = 0;
     const cards = [];
     const clamp = value => Math.max(0, Math.min(items.length - 1, value));
+    function updateSlider() {
+      slider.value = String(selected);
+      sliderWrap.style.setProperty("--progress", String(items.length > 1 ? selected / (items.length - 1) : 0));
+    }
     const step = () => Math.min(88, Math.max(42, stage.clientWidth * .14));
     function draw() {
       const spacing = step();
@@ -127,10 +137,8 @@
         (position - (items.length - 1) / 2) * spacing * .35));
       cards.forEach((card, index) => {
         const distance = index - position;
-        const emphasis = hovered >= 0 ? hovered : selected;
-        const spread = hovered >= 0 && index !== hovered ? Math.sign(index - hovered) * 18 : 0;
-        const x = distance * spacing + shift + spread;
-        const focus = index === emphasis;
+        const x = distance * spacing + shift;
+        const focus = index === selected;
         card.style.setProperty("--card-x", x.toFixed(2) + "px");
         card.style.setProperty("--card-y", Math.min(Math.abs(distance) * 8, 28).toFixed(2) + "px");
         card.style.setProperty("--card-angle", (Math.max(-14, Math.min(14, distance * 5))).toFixed(2) + "deg");
@@ -145,8 +153,7 @@
       const before = selected;
       selected = Math.round(clamp(index));
       if (before !== selected) document.dispatchEvent(new Event("portfolio:media-change"));
-      hovered = -1;
-      slider.value = String(selected);
+      updateSlider();
       count.textContent = (selected + 1) + " / " + items.length;
       back.disabled = selected === 0;
       forward.disabled = selected === items.length - 1;
@@ -172,12 +179,6 @@
       }
       if (type === "video") card.append(make("span", "fan-play", "▶"));
       card.append(make("span", "fan-label", item.caption || title));
-      card.addEventListener("pointerenter", event => {
-        if (event.pointerType === "mouse" && !drag && matchMedia("(pointer: fine)").matches) {
-          hovered = index;
-          draw();
-        }
-      });
       card.addEventListener("focus", () => { if (!drag && card.matches(":focus-visible")) choose(index); });
       card.addEventListener("click", () => {
         if (matchMedia("(pointer: coarse)").matches && index !== selected) { choose(index); return; }
@@ -187,7 +188,6 @@
       stage.append(card);
       cards.push(card);
     });
-    stage.addEventListener("pointerleave", () => { if (!drag) { hovered = -1; draw(); } });
     stage.addEventListener("pointerdown", event => {
       if (event.button !== 0) return;
       suppressClick = false;
@@ -195,6 +195,16 @@
         lastX: event.clientX, time: performance.now(), velocity: 0, moved: false };
     });
     stage.addEventListener("pointermove", event => {
+      if (!drag && event.pointerType === "mouse" && matchMedia("(pointer: fine)").matches) {
+        const card = event.target.closest(".fan-card");
+        const index = cards.indexOf(card);
+        const now = performance.now();
+        if (index >= 0 && index !== selected && now >= hoverLockUntil) {
+          choose(index);
+          hoverLockUntil = now + 380;
+        }
+        return;
+      }
       if (!drag || event.pointerId !== drag.id) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
@@ -205,7 +215,7 @@
         stage.setPointerCapture(event.pointerId);
         stage.classList.remove("fan-settling");
         stage.classList.add("fan-dragging");
-        hovered = -1;
+        controls.classList.add("slider-dragging");
       }
       const now = performance.now();
       const elapsed = Math.max(8, now - drag.time);
@@ -214,7 +224,7 @@
       drag.time = now;
       position = clamp(drag.start - dx / spacingForDrag());
       selected = Math.round(position);
-      slider.value = String(selected);
+      updateSlider();
       draw();
     });
     function spacingForDrag() { return step(); }
@@ -223,6 +233,7 @@
       const state = drag;
       drag = null;
       stage.classList.remove("fan-dragging");
+      controls.classList.remove("slider-dragging");
       if (state.moved) {
         suppressClick = true;
         const velocity = performance.now() - state.time < 90 ? state.velocity : 0;
@@ -238,6 +249,9 @@
     back.addEventListener("click", () => choose(selected - 1));
     forward.addEventListener("click", () => choose(selected + 1));
     slider.addEventListener("input", () => choose(Number(slider.value)));
+    slider.addEventListener("pointerdown", () => controls.classList.add("slider-dragging"));
+    window.addEventListener("pointerup", () => controls.classList.remove("slider-dragging"));
+    window.addEventListener("pointercancel", () => controls.classList.remove("slider-dragging"));
     if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(stage);
     else window.addEventListener("resize", draw);
     controls.hidden = items.length < 2;
