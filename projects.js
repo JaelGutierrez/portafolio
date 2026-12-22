@@ -136,10 +136,11 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "fusion-print", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
-    cover: "", summary: "Diseño y adaptación de piezas gráficas para distintos materiales de impresión.",
-    paragraphs: ["Trabajé como diseñador temporal en noviembre de 2026. Preparé diseños para lonas, coroplast y tabloides, además de otras piezas solicitadas por los clientes."],
-    tags: ["Diseño gráfico", "Impresión", "Lonas", "Coroplast", "Tabloides"],
+    id: "fusion-print", cardCover: "media/portadas/fusion-print.jpg", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
+    cover: "media/fusion-print/restaurante-recreacion.jpg", galleryFirst: true, photoIndex: true,
+    summary: "Reconstrucción y adaptación de diseños para impresión en distintos formatos.",
+    paragraphs: ["Trabajé como diseñador temporal en noviembre de 2026. Preparé diseños para lonas, coroplast y tabloides, ajustando medidas para aprovechar el material."],
+    tags: ["Diseño gráfico", "Impresión", "Reconstrucción", "IA"],
     caseStudy: {
       role: "Diseñador temporal",
       facts: [
@@ -147,11 +148,15 @@ window.PORTFOLIO_PROJECTS = [
         { label: "Periodo", value: "Noviembre de 2026" }
       ],
       sections: [
-        { heading: "Diseño para impresión", text: "Realicé diseños para diferentes formatos y materiales según las solicitudes de cada trabajo." },
+        { heading: "Letrero veterinario", text: "El cliente había perdido los archivos. Reconstruí el diseño desde cero para un letrero de lona de gran formato, con apoyo de IA para recuperar la referencia visual. La foto de referencia se presenta con la marca y los datos de contacto omitidos." },
+        { heading: "Letrero para restaurante", text: "Recreé el diseño siguiendo las indicaciones del cliente y utilizando los recursos que proporcionó. El logotipo se ha omitido en esta vista pública." },
         { heading: "Ajuste de medidas", text: "Adapté las dimensiones de los diseños al material disponible para aprovecharlo mejor y reducir el desperdicio." }
       ]
     },
-    gallery: []
+    gallery: [
+      { type: "image", src: "media/fusion-print/letrero-veterinario.jpg", alt: "Referencia del letrero veterinario con marca omitida", caption: "Letrero veterinario · referencia" },
+      { type: "image", src: "media/fusion-print/restaurante-recreacion.jpg", alt: "Recreación de letrero de restaurante con logotipo omitido", caption: "Restaurante · logotipo omitido" }
+    ]
   },
   {
     id: "gestion-comunidad", title: "Contenido y comunidad", category: "Redes sociales", tone: "#485a87",
