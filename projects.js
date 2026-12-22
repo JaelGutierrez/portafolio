@@ -137,9 +137,21 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "fusion-print", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
-    cover: "", summary: "Diseño y adaptación de archivos para distintos materiales.",
-    paragraphs: ["Trabajé como diseñador temporal en noviembre de 2026. Realicé distintos diseños y ajusté sus tamaños según el material para reducir el desperdicio."],
-    tags: ["Diseño", "Impresión"], gallery: []
+    cover: "", summary: "Diseño y adaptación de piezas gráficas para distintos materiales de impresión.",
+    paragraphs: ["Trabajé como diseñador temporal en noviembre de 2026. Preparé diseños para lonas, coroplast y tabloides, además de otras piezas solicitadas por los clientes."],
+    tags: ["Diseño gráfico", "Impresión", "Lonas", "Coroplast", "Tabloides"],
+    caseStudy: {
+      role: "Diseñador temporal",
+      facts: [
+        { label: "Materiales", value: "Lonas, coroplast y tabloides" },
+        { label: "Periodo", value: "Noviembre de 2026" }
+      ],
+      sections: [
+        { heading: "Diseño para impresión", text: "Realicé diseños para diferentes formatos y materiales según las solicitudes de cada trabajo." },
+        { heading: "Ajuste de medidas", text: "Adapté las dimensiones de los diseños al material disponible para aprovecharlo mejor y reducir el desperdicio." }
+      ]
+    },
+    gallery: []
   },
   {
     id: "gestion-comunidad", title: "Contenido y comunidad", category: "Redes sociales", tone: "#485a87",
