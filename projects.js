@@ -41,7 +41,7 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "fumigaciones-rosas", title: "Fumigaciones Rosas", category: "Motion graphics y producción", tone: "#405f79",
+    id: "fumigaciones-rosas", cardCover: "media/portadas/fumigaciones.jpg", title: "Fumigaciones Rosas", category: "Motion graphics y producción", tone: "#405f79",
     cover: "media/fumigaciones/portada.jpg",
     summary: "Campañas audiovisuales para impulsar las ventas del servicio y comunicar información a clientes.",
     paragraphs: ["Colaboré con Fumigaciones Rosas en dos etapas. Realicé piezas verticales de motion graphics y participé en la producción de videos informativos grabados en 2025."],
