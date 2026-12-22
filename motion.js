@@ -185,14 +185,21 @@
         const text = document.createElement("span");
         text.className = "title-letters";
         text.setAttribute("aria-hidden", "true");
-        Array.from(node.textContent.trim()).forEach(char => {
-          if (char === " ") text.append(document.createTextNode(" "));
-          else {
+        node.textContent.trim().split(/(\s+)/).forEach(part => {
+          if (/^\s+$/.test(part)) {
+            text.append(document.createTextNode(" "));
+            return;
+          }
+          if (!part) return;
+          const word = document.createElement("span");
+          word.className = "name-word";
+          Array.from(part).forEach(char => {
             const letter = document.createElement("span");
             letter.className = "name-letter";
             letter.textContent = char;
-            text.append(letter);
-          }
+            word.append(letter);
+          });
+          text.append(word);
         });
         node.replaceWith(text);
       });
