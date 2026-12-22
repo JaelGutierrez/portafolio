@@ -135,6 +135,30 @@
     });
     return section;
   }
+  function groupedVideos(groups) {
+    const section = make("section", "grouped-videos");
+    section.append(make("h3", "", "Piezas audiovisuales"));
+    groups.forEach(group => {
+      const block = make("section", "video-group");
+      block.append(make("h4", "", group.title));
+      const grid = make("div", "video-grid " + (group.format === "vertical" ? "vertical" : "horizontal"));
+      group.items.forEach(item => {
+        const figure = make("figure");
+        const video = make("video");
+        video.src = item.src;
+        video.poster = item.poster;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "none";
+        video.setAttribute("aria-label", item.caption);
+        figure.append(video, make("figcaption", "", item.caption));
+        grid.append(figure);
+      });
+      block.append(grid);
+      section.append(block);
+    });
+    return section;
+  }
   function detailContent(project, inDialog) {
     const fragment = document.createDocumentFragment();
     fragment.append(cover(project, true));
@@ -179,7 +203,9 @@
       preview.append(label, make("span", "preview-arrow", "↗"));
       copy.append(preview);
     }
-    if (project.caseStudy && project.gallery && project.gallery.length) {
+    if (project.mediaGroups && project.mediaGroups.length) {
+      copy.append(groupedVideos(project.mediaGroups));
+    } else if (project.caseStudy && project.gallery && project.gallery.length) {
       copy.append(caseGallery(project));
     } else if (project.gallery && project.gallery.length) {
       const gallery = make("div", "gallery");

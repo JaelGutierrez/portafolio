@@ -361,3 +361,20 @@ dialog {
   .gallery-track figure { flex-basis:78% }
   .case-cover { height:270px }
 }
+
+.grouped-videos { margin-top:30px }
+.grouped-videos > h3 { font-size:22px }
+.video-group { margin-top:22px }
+.video-group h4 { font-size:15px; color:var(--accent); font-weight:600; margin:0 0 10px }
+.video-grid { display:grid; gap:12px }
+.video-grid.vertical { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.video-grid.horizontal { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.video-grid figure { margin:0; min-width:0 }
+.video-grid video { display:block; width:100%; border-radius:14px; background:#090a0e; object-fit:contain }
+.video-grid.vertical video { aspect-ratio:9/16 }
+.video-grid.horizontal video { aspect-ratio:16/9 }
+.video-grid figcaption { font-size:12px; color:var(--muted); margin-top:5px }
+@media(max-width:620px) {
+  .video-grid.vertical { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .video-grid.horizontal { grid-template-columns:1fr }
+}

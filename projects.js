@@ -41,10 +41,43 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "fumigaciones-rosas", title: "Fumigaciones Rosas", category: "Video y animación", tone: "#405f79",
-    cover: "", summary: "Animación vertical y producción de un video publicitario.",
-    paragraphs: ["Durante las estancias a mediados de 2024 realicé cinco videos animados verticales para TikTok.", "En la estadía a finales de 2025 grabé, edité y dirigí un video publicitario horizontal."],
-    tags: ["Animación", "Dirección", "Edición"], gallery: []
+    id: "fumigaciones-rosas", title: "Fumigaciones Rosas", category: "Motion graphics y producción", tone: "#405f79",
+    cover: "media/fumigaciones/portada.jpg",
+    summary: "Campañas audiovisuales para impulsar las ventas del servicio y comunicar información a clientes.",
+    paragraphs: ["Colaboré con Fumigaciones Rosas en dos etapas. Realicé piezas verticales de motion graphics y participé en la producción de videos informativos grabados en 2025."],
+    tags: ["After Effects", "Puppet", "Premiere Pro", "Motion graphics", "Dirección", "Producción"],
+    caseStudy: {
+      role: "Animación, dirección y edición",
+      facts: [
+        { label: "Estancias · 2024", value: "2 comerciales animados" },
+        { label: "Estadía · 2025", value: "8 reels animados" },
+        { label: "Video informativo", value: "3 piezas grabadas" }
+      ],
+      sections: [
+        { heading: "Objetivo", text: "En 2024 buscamos atraer ventas durante la temporada de calor con contenido sobre plagas de verano. En 2025 la meta fue promover las ventas del servicio en general." },
+        { heading: "Motion graphics", text: "Creé y edité los videos en After Effects. Animé los personajes con la técnica Puppet a partir de ilustraciones principales realizadas por otra persona. Usé IA para algunos personajes secundarios y recursos visuales. La composición final se realizó en Premiere Pro." },
+        { heading: "Producción audiovisual", text: "En la producción de 2025 asumí la dirección, producción, grabación y edición. Grabé con un iPhone 15 Pro y un gimbal para celular. Utilicé After Effects para correcciones y Premiere Pro para la composición final y el color." },
+        { heading: "Enfoque visual", text: "Tomé como referencia anuncios de servicios y negocios para dar a las piezas grabadas una presentación empresarial. Los videos informativos abordaron la presentación del servicio, errores comunes y mitos." }
+      ]
+    },
+    mediaGroups: [
+      { title: "Estancias · 2024", format: "vertical", items: [
+        { src: "media/fumigaciones/estancias-1.mp4", poster: "media/fumigaciones/estancias-1.jpg", caption: "Comercial animado 1" },
+        { src: "media/fumigaciones/estancias-2.mp4", poster: "media/fumigaciones/estancias-2.jpg", caption: "Comercial animado 2" }
+      ] },
+      { title: "Estadía · 2025", format: "vertical",
+        items: Array.from({ length: 8 }, (_, i) => ({
+          src: "media/fumigaciones/reel-" + (i + 1) + ".mp4",
+          poster: "media/fumigaciones/reel-" + (i + 1) + ".jpg",
+          caption: "Reel animado " + (i + 1)
+        }))
+      },
+      { title: "Videos informativos · 2025", format: "horizontal", items: [
+        { src: "media/fumigaciones/informativo-1.mp4", poster: "media/fumigaciones/informativo-1.jpg", caption: "Presentación" },
+        { src: "media/fumigaciones/informativo-2.mp4", poster: "media/fumigaciones/informativo-2.jpg", caption: "Los 5 errores comunes" },
+        { src: "media/fumigaciones/informativo-3.mp4", poster: "media/fumigaciones/informativo-3.jpg", caption: "Mitos sobre fumigación" }
+      ] }
+    ]
   },
   {
     id: "cenit-studios", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
