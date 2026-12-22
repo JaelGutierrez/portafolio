@@ -103,83 +103,145 @@
     const section = make("section", "media-shelf");
     section.append(make("h3", "", title));
     const stage = make("div", "fan-stage");
-    stage.setAttribute("aria-label", title);
+    stage.setAttribute("aria-label", title + ". Desliza para explorar.");
     const controls = make("div", "fan-controls");
-    const back = button("Grupo anterior de " + title, "back");
-    const forward = button("Grupo siguiente de " + title, "next");
+    const back = button("Anterior · " + title, "back");
+    const forward = button("Siguiente · " + title, "next");
+    const slider = make("input", "fan-slider");
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = String(items.length - 1);
+    slider.step = "1";
+    slider.setAttribute("aria-label", "Explorar " + title);
     const count = make("span", "fan-count");
     count.setAttribute("aria-live", "polite");
-    controls.append(back, count, forward);
+    controls.append(back, slider, count, forward);
     section.append(stage, controls);
-    let page = 0, cards = [];
-    const smallScreen = matchMedia("(max-width: 620px)");
-    let perPage = smallScreen.matches ? 3 : 5;
-    let pages = Math.ceil(items.length / perPage);
-    function arrange(active = -1) {
-      const middle = (cards.length - 1) / 2;
+    let position = 0, selected = 0, hovered = -1, drag = null, suppressClick = false;
+    const cards = [];
+    const clamp = value => Math.max(0, Math.min(items.length - 1, value));
+    const step = () => Math.min(88, Math.max(42, stage.clientWidth * .14));
+    function draw() {
+      const spacing = step();
+      const shift = Math.max(-stage.clientWidth * .18, Math.min(stage.clientWidth * .18,
+        (position - (items.length - 1) / 2) * spacing * .35));
       cards.forEach((card, index) => {
-        const offset = index - middle;
-        const selected = index === active;
-        const distance = active < 0 ? 0 : index - active;
-        card.style.setProperty("--offset", offset);
-        card.style.setProperty("--spread", Math.sign(distance) * Math.min(Math.abs(distance), 2));
-        card.style.setProperty("--angle", (offset * 5) + "deg");
-        card.style.zIndex = selected ? 20 : String(10 - Math.round(Math.abs(offset)));
-        card.classList.toggle("fan-selected", selected);
-        card.classList.toggle("fan-muted", active >= 0 && !selected);
+        const distance = index - position;
+        const emphasis = hovered >= 0 ? hovered : selected;
+        const spread = hovered >= 0 && index !== hovered ? Math.sign(index - hovered) * 18 : 0;
+        const x = distance * spacing + shift + spread;
+        const focus = index === emphasis;
+        card.style.setProperty("--card-x", x.toFixed(2) + "px");
+        card.style.setProperty("--card-y", Math.min(Math.abs(distance) * 8, 28).toFixed(2) + "px");
+        card.style.setProperty("--card-angle", (Math.max(-14, Math.min(14, distance * 5))).toFixed(2) + "deg");
+        card.style.setProperty("--card-scale", focus ? "1.06" : ".91");
+        card.style.zIndex = focus ? "30" : String(20 - Math.min(19, Math.round(Math.abs(distance) * 3)));
+        card.classList.toggle("fan-selected", focus);
+        card.classList.toggle("fan-muted", !focus);
+        card.classList.toggle("fan-outside", Math.abs(distance) > 3.5);
       });
     }
-    function render() {
-      stage.replaceChildren();
-      cards = [];
-      const subset = items.slice(page * perPage, (page + 1) * perPage);
-      subset.forEach((item, index) => {
-        const card = make("button", "fan-card");
-        card.type = "button";
-        card.setAttribute("aria-label", "Abrir " + (item.caption || (type === "video" ? "video" : "foto")));
+    function choose(index, animate = true) {
+      const before = selected;
+      selected = Math.round(clamp(index));
+      if (before !== selected) document.dispatchEvent(new Event("portfolio:media-change"));
+      hovered = -1;
+      slider.value = String(selected);
+      count.textContent = (selected + 1) + " / " + items.length;
+      back.disabled = selected === 0;
+      forward.disabled = selected === items.length - 1;
+      if (!animate || reduced.matches) { position = selected; draw(); return; }
+      position = selected;
+      draw();
+    }
+    items.forEach((item, index) => {
+      const card = make("button", "fan-card");
+      card.type = "button";
+      card.setAttribute("aria-label", "Abrir " + (item.caption || title));
+      const poster = type === "image" ? item.src : item.poster;
+      if (poster) {
         const art = make("img", "fan-art");
-        const poster = type === "image" ? item.src : item.poster;
-        if (poster) art.src = poster;
+        art.src = poster;
         art.alt = "";
         art.loading = "lazy";
-        const label = make("span", "fan-label", item.caption || (type === "video" ? "Video" : "Foto"));
-        if (type === "external" && !poster) {
-          const placeholder = make("span", "fan-external-art");
-          placeholder.append(icon("instagram"));
-          card.append(placeholder);
-        } else {
-          card.append(art);
+        card.append(art);
+      } else {
+        const placeholder = make("span", "fan-external-art");
+        placeholder.append(icon(type === "external" ? "instagram" : "play"));
+        card.append(placeholder);
+      }
+      if (type === "video") card.append(make("span", "fan-play", "▶"));
+      card.append(make("span", "fan-label", item.caption || title));
+      card.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse" && !drag && matchMedia("(pointer: fine)").matches) {
+          hovered = index;
+          draw();
         }
-        if (type === "video") card.append(make("span", "fan-play", "▶"));
-        card.append(label);
-        card.addEventListener("pointerenter", event => {
-          if (event.pointerType !== "touch") arrange(index);
-        });
-        card.addEventListener("focus", () => arrange(index));
-        card.addEventListener("click", () => open(items, page * perPage + index, card));
-        stage.append(card);
-        cards.push(card);
       });
-      arrange();
-      count.textContent = (page + 1) + " / " + pages;
-      controls.hidden = pages < 2;
-      back.disabled = page === 0;
-      forward.disabled = page === pages - 1;
+      card.addEventListener("focus", () => { if (!drag && card.matches(":focus-visible")) choose(index); });
+      card.addEventListener("click", () => {
+        if (matchMedia("(pointer: coarse)").matches && index !== selected) { choose(index); return; }
+        choose(index);
+        open(items, index, card);
+      });
+      stage.append(card);
+      cards.push(card);
+    });
+    stage.addEventListener("pointerleave", () => { if (!drag) { hovered = -1; draw(); } });
+    stage.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+      suppressClick = false;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: position, index: selected,
+        lastX: event.clientX, time: performance.now(), velocity: 0, moved: false };
+    });
+    stage.addEventListener("pointermove", event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) < 8) return;
+      if (!drag.moved && Math.abs(dy) > Math.abs(dx)) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        stage.setPointerCapture(event.pointerId);
+        stage.classList.remove("fan-settling");
+        stage.classList.add("fan-dragging");
+        hovered = -1;
+      }
+      const now = performance.now();
+      const elapsed = Math.max(8, now - drag.time);
+      drag.velocity = .65 * ((event.clientX - drag.lastX) / elapsed) + .35 * drag.velocity;
+      drag.lastX = event.clientX;
+      drag.time = now;
+      position = clamp(drag.start - dx / spacingForDrag());
+      selected = Math.round(position);
+      slider.value = String(selected);
+      draw();
+    });
+    function spacingForDrag() { return step(); }
+    function finish(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      const state = drag;
+      drag = null;
+      stage.classList.remove("fan-dragging");
+      if (state.moved) {
+        suppressClick = true;
+        const velocity = performance.now() - state.time < 90 ? state.velocity : 0;
+        choose(position - velocity * 105 / step());
+        if (selected !== state.index) document.dispatchEvent(new Event("portfolio:media-change"));
+      }
     }
-    stage.addEventListener("pointerleave", () => arrange());
-    stage.addEventListener("focusout", event => {
-      if (!stage.contains(event.relatedTarget)) arrange();
-    });
-    back.addEventListener("click", () => { if (page > 0) { page--; render(); } });
-    forward.addEventListener("click", () => { if (page < pages - 1) { page++; render(); } });
-    smallScreen.addEventListener("change", () => {
-      const first = page * perPage;
-      perPage = smallScreen.matches ? 3 : 5;
-      pages = Math.ceil(items.length / perPage);
-      page = Math.floor(first / perPage);
-      render();
-    });
-    render();
+    stage.addEventListener("pointerup", finish);
+    stage.addEventListener("pointercancel", finish);
+    stage.addEventListener("click", event => {
+      if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; }
+    }, true);
+    back.addEventListener("click", () => choose(selected - 1));
+    forward.addEventListener("click", () => choose(selected + 1));
+    slider.addEventListener("input", () => choose(Number(slider.value)));
+    if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(stage);
+    else window.addEventListener("resize", draw);
+    controls.hidden = items.length < 2;
+    choose(0, false);
     return section;
   }
 

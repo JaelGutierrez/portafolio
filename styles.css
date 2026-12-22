@@ -638,3 +638,86 @@ dialog {
   .fan-card { transition:none }
   .media-dialog[open] { animation:none }
 }
+
+/* Deslizador de cartas */
+.fan-stage { height:clamp(310px,37vw,440px); touch-action:pan-y; overflow:hidden; user-select:none; }
+.fan-card,.fan-card.fan-selected {
+  width:clamp(160px,24vw,250px);
+  transform:translate(-50%,-50%) translate3d(var(--card-x,0px),var(--card-y,0px),0)
+    rotate(var(--card-angle,0deg)) scale(var(--card-scale,1));
+  transition:transform .48s cubic-bezier(.18,.75,.22,1.08),opacity .3s,border-color .3s,box-shadow .3s;
+}
+.fan-dragging .fan-card { transition:none; }
+.fan-card.fan-outside { opacity:0; pointer-events:none; }
+.fan-card.fan-muted:not(.fan-outside) { opacity:.75; }
+.fan-card.fan-selected .fan-art { object-fit:contain; }
+.fan-art { pointer-events:none; }
+.fan-controls { max-width:470px; margin:0 auto; }
+.fan-slider {
+  flex:1; min-width:60px; height:24px; accent-color:#c9baff; cursor:pointer;
+  background:transparent;
+}
+.fan-slider:focus-visible { outline:2px solid #c9baff; outline-offset:4px; border-radius:12px; }
+@media(max-width:620px) {
+  .fan-stage { height:300px; }
+  .fan-card,.fan-card.fan-selected { width:clamp(145px,53vw,220px); }
+  .fan-controls { gap:10px; }
+}
+
+/* Movimiento ambiental y respuesta táctil */
+@keyframes interface-breathe {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -3px; }
+}
+@keyframes glass-ripple {
+  from { opacity:.65; transform:translate(-50%,-50%) scale(.25); }
+  to { opacity:0; transform:translate(-50%,-50%) scale(1.8); }
+}
+.touch-ripple {
+  position:fixed; z-index:10000; width:48px; height:48px; border-radius:50%; pointer-events:none;
+  border:1px solid #e4daff99; background:radial-gradient(circle,#ded2ff40,transparent 70%);
+  animation:glass-ripple .55s var(--ease) both;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .will-reveal.is-visible,.contact-link,.actions .button,.nav-contact,.fan-card {
+    animation:interface-breathe 6s ease-in-out infinite;
+  }
+  .will-reveal.is-visible:nth-child(3n),.contact-link:nth-child(3n),.fan-card:nth-child(3n) { animation-delay:-2.1s; }
+  .will-reveal.is-visible:nth-child(3n + 1),.contact-link:nth-child(3n + 1),.fan-card:nth-child(3n + 1) { animation-delay:-4s; }
+  .actions .button:nth-child(2) { animation-delay:-2.5s; }
+  .fan-dragging .fan-card { animation:none; }
+  .scene-photo {
+    transform:translate3d(calc(var(--px,0) * -24px + var(--touch-x,0) * -14px),
+      calc(var(--py,0) * -16px + var(--touch-y,0) * -10px + var(--scroll-depth,0px) * .45),0) scale(1.12);
+  }
+  .portrait-photo {
+    transform:translate3d(calc(var(--px,0) * 26px + var(--touch-x,0) * 19px),
+      calc(var(--py,0) * 19px + var(--touch-y,0) * 12px),0);
+  }
+  .page-atmosphere::before {
+    translate:calc(var(--touch-x,0) * -9px) calc(var(--touch-y,0) * -7px + var(--scroll-depth,0px) * -.18);
+  }
+  .project-hero .case-art {
+    transform:translate3d(calc(var(--px,0) * 12px + var(--touch-x,0) * 10px),
+      calc(var(--py,0) * 8px + var(--touch-y,0) * 8px + var(--scroll-depth,0px) * .15),0);
+  }
+}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .project-card:hover,.panel:hover,.contact-links .contact-link:hover,.preview-link:hover,.pager-link:hover {
+    transform:translate3d(var(--mag-x,0px),calc(var(--mag-y,0px) - 3px),0)
+      perspective(1100px) rotateX(calc(var(--sy,0) * -1.5deg)) rotateY(calc(var(--sx,0) * 1.8deg));
+  }
+  .actions .button:hover,.nav-contact:hover {
+    transform:translate3d(var(--mag-x,0px),calc(var(--mag-y,0px) - 3px),0);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .touch-ripple { display:none; }
+  .fan-card,.contact-link,.actions .button,.nav-contact { animation:none; }
+}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  .actions .button:active,.nav-contact:active,.contact-link:active {
+    scale:.97;
+  }
+  .fan-card:active { filter:brightness(1.1); }
+}

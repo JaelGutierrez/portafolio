@@ -206,10 +206,8 @@
   }
   document.addEventListener("pointerdown", event => { if (event.isTrusted) unlockAudio(); }, { passive: true });
   document.addEventListener("keydown", event => { if (event.isTrusted) unlockAudio(); });
-  document.addEventListener("pointerover", event => {
-    if (!fine.matches || event.pointerType === "touch" || !soundEnabled || !audioContext || audioContext.state !== "running") return;
-    const target = event.target.closest("a,button,summary");
-    if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+  function playChime() {
+    if (!soundEnabled || !audioContext || audioContext.state !== "running") return;
     const now = performance.now();
     if (now - lastSound < 130) return;
     lastSound = now;
@@ -227,6 +225,20 @@
     oscillator.start(time);
     oscillator.stop(time + .08);
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+  }
+  document.addEventListener("pointerover", event => {
+    if (!fine.matches || event.pointerType === "touch") return;
+    const target = event.target.closest("a,button,summary");
+    if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+    playChime();
+  });
+  document.addEventListener("click", event => {
+    if (!matchMedia("(pointer: coarse)").matches || !event.isTrusted) return;
+    const target = event.target.closest("a,button,summary");
+    if (target && target !== sound) playChime();
+  });
+  document.addEventListener("portfolio:media-change", () => {
+    if (matchMedia("(pointer: coarse)").matches) playChime();
   });
 
   if (fine.matches && !reduced.matches) {
