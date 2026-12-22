@@ -159,12 +159,6 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "gestion-comunidad", title: "Contenido y comunidad", category: "Redes sociales", tone: "#485a87",
-    cover: "", summary: "Publicación diaria y gestión de una comunidad de más de 36 mil seguidores.",
-    paragraphs: ["Gestión de contenido y comunidad de una página de Facebook con más de 36 mil seguidores, con publicaciones diarias."],
-    tags: ["Facebook", "Gestión de comunidad"], gallery: []
-  },
-  {
     id: "contenido-ia", title: "Contenido con IA", category: "Imagen y video", tone: "#6a4d70",
     cover: "", summary: "Imágenes y videos personalizados desde cero para marcas y negocios.",
     paragraphs: ["Creación de imágenes y videos con IA, personalizados desde cero para marcas y negocios."],
