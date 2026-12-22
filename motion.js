@@ -4,6 +4,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const coarse = matchMedia("(pointer: coarse)");
   const fine = matchMedia("(pointer: fine)");
+  const root = document.documentElement;
   const scenes = Array.from(document.querySelectorAll(".hero-scene,.portrait-stage,.project-hero,.page-atmosphere"));
   const visibleScenes = new Set();
   const sceneObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
@@ -45,7 +46,7 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  if (fine.matches) {
+  {
     window.addEventListener("pointermove", event => {
       if (event.pointerType === "touch" || reduced.matches) return;
       targetX = (event.clientX / innerWidth - .5) * 2;
@@ -75,7 +76,7 @@
   document.addEventListener("touchend", endTouch, { passive: true });
   document.addEventListener("touchcancel", endTouch, { passive: true });
 
-  if (fine.matches && !reduced.matches) {
+  if (!reduced.matches) {
     const quiet = ".nav,.footer,.case-section,.case-fact,.project-intro,.project-hero-copy";
     const interactive = ".panel,.contact-link,.preview-link,.pager-link,.actions .button," + quiet;
     const targets = Array.from(document.querySelectorAll(interactive));
@@ -180,6 +181,13 @@
   const field = cards.map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, rect: null }));
   const bounce = impacts.map(el => ({ el, y: 0, velocity: 0, lastTop: null }));
   let fieldFrame = 0, physicsTime = 0, cursor = null, scrollFrame = 0, lastScroll = scrollY;
+  let cursorHalo = null, haloX = 0, haloY = 0, haloReady = false;
+  if (!reduced.matches) {
+    cursorHalo = document.createElement("div");
+    cursorHalo.className = "pointer-field";
+    cursorHalo.setAttribute("aria-hidden", "true");
+    document.body.append(cursorHalo);
+  }
   function measure() {
     field.forEach(item => { item.rect = item.el.getBoundingClientRect(); });
   }
@@ -191,6 +199,12 @@
     const dt = physicsTime ? Math.min(2, Math.max(.5, (time - physicsTime) / 16.67)) : 1;
     physicsTime = time;
     let moving = false;
+    if (cursorHalo && cursor) {
+      haloX += (cursor.x - haloX) * .24;
+      haloY += (cursor.y - haloY) * .24;
+      cursorHalo.style.transform = "translate3d(" + haloX + "px," + haloY + "px,0) translate(-50%,-50%)";
+      if (Math.abs(cursor.x - haloX) + Math.abs(cursor.y - haloY) > .5) moving = true;
+    }
     field.forEach(item => {
       const box = item.rect;
       item.gx = item.gy = 0;
@@ -199,9 +213,9 @@
         const dy = cursor.y - (box.top + box.bottom) / 2;
         const edge = Math.hypot(Math.max(box.left - cursor.x, 0, cursor.x - box.right),
           Math.max(box.top - cursor.y, 0, cursor.y - box.bottom));
-        const strength = Math.max(0, 1 - edge / 105);
-        item.gx = Math.max(-1, Math.min(1, dx / (box.width / 2))) * 17 * strength;
-        item.gy = Math.max(-1, Math.min(1, dy / (box.height / 2))) * 13 * strength;
+        const strength = Math.pow(Math.max(0, 1 - edge / 155), 1.2);
+        item.gx = Math.max(-1, Math.min(1, dx / (box.width / 2))) * 30 * strength;
+        item.gy = Math.max(-1, Math.min(1, dy / (box.height / 2))) * 24 * strength;
       }
       item.vx = (item.vx + (item.gx - item.x) * .14 * dt) * Math.pow(.76, dt);
       item.vy = (item.vy + (item.gy - item.y) * .14 * dt) * Math.pow(.76, dt);
@@ -226,13 +240,29 @@
   }
   if (!reduced.matches) {
     measure();
-    if (fine.matches) {
+    {
       window.addEventListener("pointermove", event => {
         if (event.pointerType === "touch") return;
         cursor = { x: event.clientX, y: event.clientY };
+        if (cursorHalo) {
+          if (!haloReady) { haloX = cursor.x; haloY = cursor.y; haloReady = true; }
+          cursorHalo.classList.add("field-visible");
+          const target = event.target instanceof Element ? event.target.closest("a,button,summary,.case-section") : null;
+          cursorHalo.classList.toggle("field-active", Boolean(target));
+          if (target) {
+            const box = target.getBoundingClientRect();
+            target.style.setProperty("--shine-x", (event.clientX - box.left) + "px");
+            target.style.setProperty("--shine-y", (event.clientY - box.top) + "px");
+          }
+        }
         wakePhysics();
       }, { passive: true });
-      const clear = () => { cursor = null; wakePhysics(); };
+      const clear = () => {
+        cursor = null;
+        haloReady = false;
+        if (cursorHalo) cursorHalo.classList.remove("field-visible", "field-active");
+        wakePhysics();
+      };
       document.documentElement.addEventListener("pointerleave", clear);
       window.addEventListener("blur", clear);
     }

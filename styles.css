@@ -859,3 +859,34 @@ dialog {
 @media(prefers-reduced-motion:reduce) {
   .scroll-soften { filter:none; }
 }
+
+/* Campo del cursor y resaltado de selección */
+.pointer-field {
+  position:fixed; left:0; top:0; width:142px; height:142px; border-radius:50%;
+  z-index:12; pointer-events:none; opacity:0; transition:opacity .25s;
+  background:radial-gradient(circle,#d9caff26 0%,#aa8cff19 28%,#a98aff0d 52%,transparent 72%);
+}
+.pointer-field::after {
+  content:""; position:absolute; inset:30px; border:1px solid #c9b6ff40; border-radius:50%;
+  box-shadow:0 0 18px #a58aff22,inset 0 0 12px #b39aff1a;
+  transition:inset .3s var(--ease),border-color .3s;
+}
+.pointer-field.field-visible { opacity:1; }
+.pointer-field.field-active::after { inset:38px; border-color:#e0d4ff80; }
+.project-card::before,.button::before { opacity:0; }
+.project-card:hover::before,.button:hover::before { opacity:1; }
+@media screen {
+  .project-card:hover,.panel:hover,.contact-link:hover,.preview-link:hover,.pager-link:hover,
+  .fan-card:hover,.actions .button:hover,.nav-socials a:hover,.nav-links a:hover,.round-control:hover {
+    outline:1px solid #bba5ffb0; outline-offset:2px;
+    border-color:#bcaaffb0;
+    box-shadow:0 0 0 3px #b6a0ff19,0 0 25px #9a7dff45,inset 0 1px 0 #ffffff26;
+  }
+}
+.project-card:focus-visible,.fan-card:focus-visible,.pager-link:focus-visible,.nav-socials a:focus-visible {
+  outline:2px solid #d4c5ff; outline-offset:4px;
+  box-shadow:0 0 0 4px #b6a0ff25,0 0 24px #9a7dff40;
+}
+@media(prefers-reduced-motion:reduce) {
+  .pointer-field { display:none; }
+}

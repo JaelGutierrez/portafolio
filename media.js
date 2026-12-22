@@ -195,7 +195,7 @@
         lastX: event.clientX, time: performance.now(), velocity: 0, moved: false };
     });
     stage.addEventListener("pointermove", event => {
-      if (!drag && event.pointerType === "mouse" && matchMedia("(pointer: fine)").matches) {
+      if (!drag && event.pointerType === "mouse") {
         const card = event.target.closest(".fan-card");
         const index = cards.indexOf(card);
         const now = performance.now();
