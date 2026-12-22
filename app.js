@@ -174,8 +174,8 @@
     }
   }, true);
 
-  // Sonido breve, disponible después de una interacción del visitante.
-  let soundEnabled = true, audioContext, lastSound = 0;
+  // Sonidos breves de interfaz. El navegador requiere una primera interacción.
+  let soundEnabled = true, audioContext, lastCue = 0, lastKind = "";
   try { soundEnabled = localStorage.getItem("portfolio-sound-v2") !== "off"; } catch (_) {}
   const nav = document.querySelector(".nav");
   const sound = makeButton("Silenciar sonidos", "sound", "sound-toggle");
@@ -185,16 +185,6 @@
     sound.setAttribute("aria-label", soundEnabled ? "Silenciar sonidos" : "Activar sonidos");
     sound.title = soundEnabled ? "Silenciar sonidos" : "Activar sonidos";
   };
-  if (nav) {
-    updateSound();
-    nav.insertBefore(sound, nav.querySelector(".nav-socials"));
-    sound.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      try { localStorage.setItem("portfolio-sound-v2", soundEnabled ? "on" : "off"); } catch (_) {}
-      updateSound();
-      if (soundEnabled) unlockAudio().then(() => playChime(true));
-    });
-  }
   function unlockAudio() {
     if (!soundEnabled) return Promise.resolve();
     const Audio = window.AudioContext || window.webkitAudioContext;
@@ -205,54 +195,111 @@
     } catch (_) {}
     return Promise.resolve();
   }
-  document.addEventListener("pointerdown", event => { if (event.isTrusted) unlockAudio(); }, { passive: true });
-  document.addEventListener("touchend", event => { if (event.isTrusted) unlockAudio(); }, { passive: true });
-  document.addEventListener("keydown", event => { if (event.isTrusted) unlockAudio(); });
-  function playChime(selection = false) {
+  // Frecuencia inicial, final, duración y volumen de cada gesto.
+  const cues = {
+    hover: [780, 980, .045, .022],
+    select: [620, 960, .09, .045],
+    open: [480, 820, .12, .04],
+    close: [740, 440, .09, .032],
+    tick: [860, 940, .035, .018],
+    play: [520, 900, .105, .038],
+    pause: [650, 450, .075, .03],
+    scroll: [480, 570, .045, .012]
+  };
+  function cue(kind) {
     if (!soundEnabled || !audioContext || audioContext.state !== "running") return;
     const now = performance.now();
-    if (!selection && now - lastSound < 130) return;
-    lastSound = now;
+    const elapsed = now - lastCue;
+    if (elapsed < (kind === "tick" ? 75 : kind === "hover" ? 110 : 45)) return;
+    if (lastKind === kind && elapsed < 100) return;
+    lastCue = now;
+    lastKind = kind;
+    const [start, end, duration, volume] = cues[kind] || cues.select;
     const time = audioContext.currentTime;
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(selection ? 660 : 850, time);
-    oscillator.frequency.exponentialRampToValueAtTime(selection ? 990 : 1120, time + .055);
+    oscillator.frequency.setValueAtTime(start, time);
+    oscillator.frequency.exponentialRampToValueAtTime(end, time + duration);
     gain.gain.setValueAtTime(.0001, time);
-    gain.gain.exponentialRampToValueAtTime(selection ? .05 : .032, time + .008);
-    gain.gain.exponentialRampToValueAtTime(.0001, time + .075);
+    gain.gain.exponentialRampToValueAtTime(volume, time + .008);
+    gain.gain.exponentialRampToValueAtTime(.0001, time + duration);
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
     oscillator.start(time);
-    oscillator.stop(time + .08);
+    oscillator.stop(time + duration + .01);
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
   }
+  if (nav) {
+    updateSound();
+    nav.insertBefore(sound, nav.querySelector(".nav-socials"));
+    sound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem("portfolio-sound-v2", soundEnabled ? "on" : "off"); } catch (_) {}
+      updateSound();
+      if (soundEnabled) unlockAudio().then(() => cue("open"));
+    });
+  }
+  for (const type of ["pointerdown", "touchend", "keydown"]) {
+    document.addEventListener(type, event => {
+      if (event.isTrusted) unlockAudio();
+    }, { passive: true });
+  }
+  const controls = "a,button,summary,input,select,[role='button']";
   document.addEventListener("pointerover", event => {
-    if (event.pointerType === "touch") return;
-    const target = event.target.closest("a,button,summary");
+    if (event.pointerType !== "mouse") return;
+    const target = event.target.closest(controls);
     if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
-    if (audioContext && audioContext.state === "running") playChime();
-    else if (navigator.userActivation && navigator.userActivation.hasBeenActive) unlockAudio().then(() => playChime());
+    if (audioContext && audioContext.state === "running") cue("hover");
+  });
+  document.addEventListener("focusin", event => {
+    if (event.target.matches(controls) && event.target.matches(":focus-visible")) cue("hover");
   });
   document.addEventListener("click", event => {
     if (!event.isTrusted) return;
-    const target = event.target.closest("a,button,summary");
+    const target = event.target.closest(controls);
     if (!target || target === sound || !soundEnabled) return;
-    if (target.matches(".project-card") && event.button === 0 && !event.ctrlKey && !event.metaKey &&
-        !event.shiftKey && !event.altKey && !event.defaultPrevented) {
+    const kind = target.matches("summary") ? (target.parentElement.open ? "close" : "open")
+      : target.matches(".project-card, [aria-haspopup='dialog']") ? "open" : "select";
+    if (target.matches(".project-card") && event.button === 0 && !event.ctrlKey && !event.metaKey
+        && !event.shiftKey && !event.altKey && !event.defaultPrevented) {
       event.preventDefault();
       unlockAudio().then(() => {
-        playChime(true);
+        cue(kind);
         window.setTimeout(() => { location.href = target.href; }, 140);
       });
     } else {
-      unlockAudio().then(() => playChime(true));
+      unlockAudio().then(() => cue(kind));
     }
   });
-  document.addEventListener("portfolio:media-change", () => {
-    if (matchMedia("(pointer: coarse)").matches) playChime();
+  document.addEventListener("input", event => {
+    if (event.target.matches("input[type='range']")) cue("tick");
   });
+  document.addEventListener("change", event => {
+    if (event.target.matches("input,select")) cue("select");
+  });
+  document.addEventListener("portfolio:media-change", () => cue("tick"));
+  for (const [eventName, kind] of Object.entries({ play: "play", pause: "pause", seeked: "tick", volumechange: "tick", ended: "close" })) {
+    document.addEventListener(eventName, event => {
+      if (event.target instanceof HTMLMediaElement) cue(kind);
+    }, true);
+  }
+  document.addEventListener("close", event => {
+    if (event.target instanceof HTMLDialogElement) cue("close");
+  }, true);
+  // Una señal muy suave al detener un desplazamiento largo.
+  let scrollStart = window.scrollY, scrollTimer, lastScrollCue = 0;
+  window.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const now = performance.now();
+      if (Math.abs(window.scrollY - scrollStart) > 180 && now - lastScrollCue > 1200) {
+        cue("scroll");
+        lastScrollCue = now;
+      }
+      scrollStart = window.scrollY;
+    }, 350);
+  }, { passive: true });
 
   if (!reduced.matches && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
