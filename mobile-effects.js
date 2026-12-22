@@ -54,14 +54,14 @@
     const header = document.querySelector(".header");
     const topEdge = header ? Math.max(20, header.getBoundingClientRect().bottom + 5) : 20;
     const bottomEdge = height - 14;
-    const blurEnd = Math.max(topEdge + 60, height * .48);
+    const blurEnd = Math.max(topEdge + 35, height * .24);
     let moving = false;
     visible.forEach(el => {
       const state = states.get(el);
       const box = el.getBoundingClientRect();
       if (dirty && state.top !== null) {
-        if (direction > 0 && state.top > topEdge && box.top <= topEdge) state.v += 3.2;
-        if (direction < 0 && state.top + box.height < bottomEdge && box.bottom >= bottomEdge) state.v -= 3.2;
+        if (direction > 0 && state.top > topEdge && box.top <= topEdge) state.v += 5.2;
+        if (direction < 0 && state.top + box.height < bottomEdge && box.bottom >= bottomEdge) state.v -= 5.2;
       }
       state.top = box.top;
       state.v = (state.v - state.y * .19 * dt) * Math.pow(.72, dt);
