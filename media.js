@@ -269,6 +269,8 @@
       (project.mediaGroups || []).forEach(group => group.items.forEach(item => {
         videos.push({ ...item, type: "video", caption: group.title + " · " + (item.caption || "Video") });
       }));
+      if (project.course) section.append(make("p", "course-label", "Materia · " + project.course));
+      if (project.photoCourse) section.append(make("h3", "course-heading", "Materia · " + project.photoCourse));
       if (photos.length && project.photoIndex) {
         const index = make("div", "photo-index");
         index.setAttribute("aria-label", "Vistas de imágenes");
@@ -280,13 +282,19 @@
           image.alt = "";
           image.loading = "lazy";
           tile.append(image, make("span", "", item.caption || item.alt || "Imagen"));
+          if (item.course) tile.append(make("small", "tile-course", item.course));
           tile.addEventListener("click", () => open(photos, position, tile));
           index.append(tile);
         });
         section.append(index);
       }
       if (photos.length) section.append(shelf("Fotos", photos, "image"));
-      if (videos.length) section.append(shelf("Videos", videos, "video"));
+      if (project.groupedCourses) {
+        (project.mediaGroups || []).forEach(group => {
+          if (group.description) section.append(make("p", "course-label", "Materia · " + group.title + " — " + group.description));
+          section.append(shelf(group.title, group.items.map(item => ({ ...item, type: "video" })), "video"));
+        });
+      } else if (videos.length) section.append(shelf("Videos", videos, "video"));
       return section;
     },
     renderExternal(groups) {

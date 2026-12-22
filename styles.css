@@ -985,3 +985,7 @@ dialog {
 .academic-hub > p { color:var(--muted); margin:16px 0 30px; }
 @media(max-width:1000px) { .academic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) { .academic-grid { grid-template-columns:1fr; } }
+
+.course-label,.course-heading { margin:10px 0; color:var(--muted); font-size:15px; font-weight:500; }
+.course-heading { color:var(--text); font-size:19px; }
+.photo-tile .tile-course { display:block; padding:0 12px 10px; color:var(--muted); font-size:12px; }

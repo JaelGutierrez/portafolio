@@ -156,13 +156,14 @@ window.PORTFOLIO_PROJECTS = [
     tags: ["Generación de imagen", "Video con IA"], gallery: []
   },
   {
-    id: "academico-vfx", group: "academic", title: "VFX", category: "Efectos visuales", tone: "#566681",
+    id: "academico-vfx", group: "academic", title: "VFX", category: "Composición de efectos visuales", tone: "#566681",
+    course: "Composición de efectos visuales",
     cover: "media/academico-vfx/practica-1.jpg", galleryFirst: true, galleryLabel: "Ver videos ↓",
     summary: "Prácticas universitarias de composición e integración de elementos visuales.",
     paragraphs: ["Ejercicios de integración de personajes y fondos mediante composición visual. La selección reúne distintas escenas de la práctica."],
     tags: ["VFX", "Composición visual", "After Effects"],
     mediaGroups: [
-      { title: "Composición visual", items: Array.from({ length: 4 }, (_, i) => ({
+      { title: "Composición de efectos visuales", items: Array.from({ length: 4 }, (_, i) => ({
         src: "media/academico-vfx/practica-" + (i + 1) + ".mp4",
         poster: "media/academico-vfx/practica-" + (i + 1) + ".jpg",
         caption: "Escena " + (i + 1)
@@ -190,20 +191,21 @@ window.PORTFOLIO_PROJECTS = [
     paragraphs: ["Una selección de ejercicios universitarios de composición de imágenes. El póster de El Último Amanecer reúne los elementos visuales en una pieza cinematográfica. El timelapse muestra parte del proceso."],
     tags: ["Composición", "Diseño gráfico", "Póster cinematográfico"],
     gallery: [
-      { type: "image", src: "media/academico-imagen/poster-ultimo-amanecer.jpg", alt: "Póster cinematográfico El Último Amanecer", caption: "El Último Amanecer · póster" },
-      { type: "image", src: "media/academico-imagen/proceso-poster.jpg", alt: "Desglose de elementos del póster", caption: "Proceso del póster" },
+      { type: "image", src: "media/academico-imagen/poster-ultimo-amanecer.jpg", alt: "Póster cinematográfico El Último Amanecer", caption: "El Último Amanecer · póster", course: "Composición de efectos visuales" },
+      { type: "image", src: "media/academico-imagen/proceso-poster.jpg", alt: "Desglose de elementos del póster", caption: "Proceso del póster", course: "Composición de efectos visuales" },
       { type: "image", src: "media/academico-vfx/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Collage" },
       { type: "image", src: "media/academico-vfx/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "SmoothBlend" }
     ],
-    mediaGroups: [{ title: "Proceso", items: [
+    mediaGroups: [{ title: "Proceso · Composición de efectos visuales", items: [
       { src: "media/academico-imagen/timelapse-poster.mp4", poster: "media/academico-imagen/timelapse-poster.jpg", caption: "Timelapse · El Último Amanecer" }
     ] }]
   },
   {
     id: "academico-3d", group: "academic", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
     cover: "media/academico-3d/reloj.jpg", galleryFirst: true, photoIndex: true,
+    photoCourse: "Renderizado", groupedCourses: true,
     summary: "Prácticas universitarias de renderizado y dinámicas en 3D.",
-    paragraphs: ["En los ejercicios de renderizado de Maya trabajé materiales, iluminación y render sobre modelos de terceros utilizados en clase. La selección también incluye prácticas de simulación dinámica."],
+    paragraphs: ["En Renderizado trabajé materiales, iluminación y render sobre modelos proporcionados en clase. En Dinámicos y Fluidos utilicé simulaciones de física sobre modelos proporcionados para las prácticas."],
     tags: ["Maya", "3D", "Materiales", "Iluminación", "Render", "Dinámicas"],
     gallery: [
       { type: "image", src: "media/academico-3d/reloj.jpg", alt: "Render de reloj", caption: "Reloj" },
@@ -212,7 +214,7 @@ window.PORTFOLIO_PROJECTS = [
       { type: "image", src: "media/academico-3d/objetos.jpg", alt: "Render de objetos 3D", caption: "Objetos 3D" }
     ],
     mediaGroups: [
-      { title: "Dinámicas", items: [
+      { title: "Dinámicos y Fluidos", description: "Simulaciones de física con modelos proporcionados en clase.", items: [
         { src: "media/academico-vfx/simulacion-fractura.mp4", poster: "media/academico-vfx/simulacion-fractura.jpg", caption: "Fractura de esfera" },
         { src: "media/academico-vfx/simulacion-cubos.mp4", poster: "media/academico-vfx/simulacion-cubos.jpg", caption: "Colisión de cubos" }
       ] }
