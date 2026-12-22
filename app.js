@@ -82,12 +82,13 @@
       viewer.id = "visor";
       viewer.append(make("h2", "", "Visor 3D interactivo"));
       const frame = make("iframe", "viewer-frame");
-      frame.src = "visor-3d.html?embed=1";
+      const model = project.viewerModel ? "&model=" + encodeURIComponent(project.viewerModel) : "";
+      frame.src = "visor-3d.html?embed=1" + model;
       frame.title = "Visor interactivo de modelos de Maya";
       frame.loading = "lazy";
       viewer.append(frame);
       const link = make("a", "button secondary", "Abrir visor completo ↗");
-      link.href = "visor-3d.html";
+      link.href = "visor-3d.html" + (project.viewerModel ? "?model=" + encodeURIComponent(project.viewerModel) : "");
       viewer.append(link);
       body.append(viewer);
     }

@@ -243,13 +243,16 @@ window.PORTFOLIO_PROJECTS = [
     ] }]
   },
   {
-    id: "academico-3d", cardCover: "media/portadas/3d.jpg", group: "academic", viewer3d: true, title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
+    id: "academico-3d", cardCover: "media/portadas/3d.jpg", group: "academic", viewer3d: true, viewerModel: "labubu-ensamblado", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
     cover: "media/academico-3d/reloj.jpg", galleryFirst: true, galleryLabel: "Explorar visor 3D ↓", photoIndex: true,
     photoCourse: "Renderizado", groupedCourses: true,
     summary: "Prácticas universitarias de renderizado y dinámicas en 3D.",
     paragraphs: ["En Renderizado trabajé materiales, iluminación y render sobre modelos proporcionados en clase. En Dinámicos y Fluidos utilicé simulaciones de física sobre modelos proporcionados para las prácticas."],
     tags: ["Maya", "3D", "Materiales", "Iluminación", "Render", "Dinámicas"],
     gallery: [
+      { type: "image", src: "media/renders-maya/labubu-final.jpg", caption: "Labubu · render final" },
+      { type: "image", src: "media/renders-maya/labubu-perspectiva.jpg", caption: "Labubu · perspectiva" },
+      { type: "image", src: "media/renders-maya/objetos-final.jpg", caption: "Objetos 3D · render final" },
       { type: "image", src: "media/academico-3d/reloj.jpg", alt: "Render de reloj", caption: "Reloj" },
       { type: "image", src: "media/academico-3d/queso-vino.jpg", alt: "Escena de queso y vino", caption: "Queso y vino" },
       { type: "image", src: "media/academico-3d/sala.jpg", alt: "Render de sala de estar", caption: "Sala de estar" },
@@ -596,6 +599,74 @@ window.PORTFOLIO_PROJECTS = [
       "Audition",
       "Audio",
       "Mezcla"
+    ]
+  },
+  {
+    "id": "academico-labubu",
+    "group": "academic",
+    "title": "Labubu",
+    "category": "Modelado y texturizado · Maya",
+    "tone": "#66577d",
+    "cover": "media/renders-maya/labubu-final.jpg",
+    "galleryFirst": true,
+    "galleryLabel": "Explorar visor 3D ↓",
+    "viewer3d": true,
+    "viewerModel": "labubu-ensamblado",
+    "summary": "Práctica de modelado y texturizado de un personaje.",
+    "paragraphs": [
+      "La ficha reúne los renders originales y una vista interactiva de la geometría. El visor utiliza un ensamblaje aproximado y detalles simplificados."
+    ],
+    "gallery": [
+      {
+        "type": "image",
+        "src": "media/renders-maya/labubu-final.jpg",
+        "caption": "Render final"
+      },
+      {
+        "type": "image",
+        "src": "media/renders-maya/labubu-perspectiva.jpg",
+        "caption": "Perspectiva"
+      }
+    ],
+    "photoIndex": true,
+    "tags": [
+      "Maya",
+      "Modelado 3D",
+      "Texturizado"
+    ]
+  },
+  {
+    "id": "academico-stranger",
+    "group": "academic",
+    "title": "Stranger Things",
+    "category": "Escena 3D · texturizado",
+    "tone": "#66577d",
+    "cover": "media/renders-maya/stranger-isometrica.jpg",
+    "galleryFirst": true,
+    "galleryLabel": "Explorar visor 3D ↓",
+    "viewer3d": true,
+    "viewerModel": "stranger-things",
+    "summary": "Habitación inspirada en Stranger Things, con mapas de color y renders de la escena.",
+    "paragraphs": [
+      "La ficha reúne los renders originales y una vista interactiva de la geometría. El visor incorpora el color de las texturas UV de la escena."
+    ],
+    "gallery": [
+      {
+        "type": "image",
+        "src": "media/renders-maya/stranger-isometrica.jpg",
+        "caption": "Vista isométrica"
+      },
+      {
+        "type": "image",
+        "src": "media/renders-maya/stranger-interior.jpg",
+        "caption": "Vista interior"
+      }
+    ],
+    "photoIndex": true,
+    "tags": [
+      "Maya",
+      "Modelado 3D",
+      "Texturizado"
     ]
   }
 ];

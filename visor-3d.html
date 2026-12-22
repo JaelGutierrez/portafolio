@@ -8,6 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:#171923;color:#f3f3f8;font:16px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:20px}a{color:#c4b5fd}h1{margin:18px 0 6px}p{color:#c4c4d2} .stage{position:relative;border:1px solid #444557;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#42475a,#1c1e2a 72%)}canvas{display:block;width:100%;height:clamp(320px,60vh,700px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}button,select{background:#292c3d;color:inherit;border:1px solid #515368;border-radius:10px;padding:10px 14px;font:inherit}button{cursor:pointer}#status{position:absolute;bottom:12px;left:14px;font-size:13px;color:#d5d5df;pointer-events:none}.hint{font-size:14px}
 .embedded .back-link,.embedded h1,.embedded .intro{display:none}
 .embedded main{padding:12px}.embedded .stage canvas{height:clamp(300px,58vh,560px)}
+.renders{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}.renders[hidden],.embedded .renders{display:none}.renders a{display:block;border:1px solid #45485c;border-radius:12px;overflow:hidden;text-decoration:none;background:#252838}.renders img{display:block;width:100%;height:160px;object-fit:cover}.renders span{display:block;padding:10px}
 </style>
 </head>
 <body><main>
@@ -15,9 +16,10 @@
 <h1>Visor de modelos 3D</h1>
 <p class="intro">Explora la geometría de una selección de prácticas de Maya.</p>
 <div class="controls"><label for="model">Modelo</label><select id="model">
-<option value="labubu-cabeza">Labubu · cabeza</option><option value="objetos">Objetos 3D</option><option value="circuito">Circuito</option><option value="esferas">Esferas con materiales</option><option value="paleta">Paleta</option><option value="botella">Botella de agua</option>
+<option value="labubu-ensamblado">Labubu · ensamblado</option><option value="stranger-things">Stranger Things · habitación</option><option value="objetos">Objetos 3D</option><option value="circuito">Circuito</option><option value="esferas">Esferas con materiales</option><option value="paleta">Paleta</option><option value="botella">Botella de agua</option>
 </select><button id="reset" type="button">Restablecer vista</button><button id="wire" type="button" aria-pressed="false">Mostrar malla</button></div>
 <div class="stage"><canvas id="view" tabindex="0" aria-label="Modelo 3D. Usa las flechas para girar y más o menos para acercar."></canvas><span id="status" role="status">Cargando modelo…</span></div>
 <p class="hint">Arrastra para girar. Usa la rueda o pellizca para acercar. También puedes usar las flechas y las teclas + y −.</p>
-<p class="hint">Geometría de escenas de práctica en material neutro. Algunas escenas pueden incluir recursos de clase. Las animaciones, luces y texturas de Maya quedan fuera de esta vista.</p>
-</main><script src="viewer3d.js?v=2"></script></body></html>
+<p class="hint">Labubu combina piezas de Maya, una proyección de su textura y detalles simplificados de ojos, orejas y pies. El pelo se representa con un material aproximado. Stranger Things utiliza el color de sus mapas UV. Las escenas pueden incluir recursos de clase.</p>
+<div id="renders" class="renders" aria-label="Renders originales"></div>
+</main><script src="viewer3d.js?v=5"></script></body></html>
