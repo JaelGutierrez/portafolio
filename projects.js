@@ -8,10 +8,37 @@
 */
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "nove", title: "NOVE", category: "Identidad de marca", tone: "#63558e",
-    cover: "", summary: "Identidad y contenido visual para los lanzamientos de cada drop.",
-    paragraphs: ["Desarrollo de identidad y contenido de marca para NOVE.", "Creación de carruseles de lanzamiento para cada drop."],
-    tags: ["Identidad", "Contenido", "Redes sociales"], gallery: []
+    id: "nove", title: "NOVE", category: "Marca propia · Identidad", tone: "#354762",
+    cover: "media/nove/frente.jpg", summary: "Marca personal de gorras para un público joven y adulto joven.",
+    paragraphs: ["Creé NOVE como una marca personal de gorras. Desarrollé por mi cuenta su identidad visual, los diseños de producto y el contenido de lanzamiento."],
+    tags: ["Identidad de marca", "Diseño de producto", "Dirección visual", "Video", "Shopify", "IA"],
+    preview: {
+      href: "nove-tienda.html", thumbnail: "media/nove/vista-shopify.jpg",
+      title: "Tienda Shopify", description: "Reconstrucción aproximada de la portada a partir del tema Horizon exportado."
+    },
+    caseStudy: {
+      role: "Fundador y diseñador creativo",
+      status: "En pausa",
+      facts: [
+        { label: "Participación", value: "Proyecto individual" },
+        { label: "Modelo vendido", value: "999 · 50 piezas" },
+        { label: "Ventas", value: "50 vendidas en Mexicali" }
+      ],
+      sections: [
+        { heading: "Concepto", text: "Busqué diferenciarme de las gorras que veía en el mercado. Quería que cada diseño tuviera una idea detrás y que los detalles visuales aportaran significado al producto." },
+        { heading: "Identidad y ejecución", text: "Diseñé los logotipos, las gorras y las piezas gráficas y audiovisuales. La 999 fue el único modelo comercializado. Su campaña combinó tipografía de inspiración gótica y composiciones con la Tierra y el espacio." },
+        { heading: "Tienda en Shopify", text: "Usé ChatGPT y la IA de Shopify para crear la web y personalizar el tema Horizon. También recurrí a la IA para mejorar la calidad de imágenes y apoyarme en algunos dibujos." },
+        { heading: "Lanzamiento y resultados", text: "Preparé contenido para redes sociales. La respuesta en redes fue variable. Las 50 piezas de la 999 se vendieron localmente en Mexicali, fuera de las aplicaciones. Los demás diseños quedaron como conceptos sin lanzar." },
+        { heading: "Estado actual", text: "NOVE sigue siendo un proyecto personal y actualmente está en pausa." }
+      ]
+    },
+    gallery: [
+      { type: "image", src: "media/nove/lanzamiento.jpg", alt: "Composición de lanzamiento de las gorras NOVE sobre la Tierra", caption: "Pieza de lanzamiento" },
+      { type: "image", src: "media/nove/frente.jpg", alt: "Vista frontal de la gorra negra NOVE", caption: "Vista frontal" },
+      { type: "image", src: "media/nove/perfil.jpg", alt: "Vista lateral de la gorra con tipografía blanca", caption: "Vista lateral" },
+      { type: "image", src: "media/nove/trasera.jpg", alt: "Vista trasera de la gorra con el símbolo de NOVE", caption: "Vista trasera" },
+      { type: "video", src: "media/nove/campana.mp4", poster: "media/nove/video-portada.jpg", caption: "Video de campaña" }
+    ]
   },
   {
     id: "fumigaciones-rosas", title: "Fumigaciones Rosas", category: "Video y animación", tone: "#405f79",

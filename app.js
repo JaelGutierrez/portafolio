@@ -10,10 +10,19 @@
   };
   const projectUrl = project => "proyecto.html?id=" + encodeURIComponent(project.id);
   function cover(project, detail = false) {
-    const el = make("div", "cover" + (detail ? " detail-cover" : ""));
+    const feature = detail && project.caseStudy && project.cover;
+    const el = make("div", "cover" + (detail ? " detail-cover" : "") + (feature ? " case-cover" : ""));
     el.style.setProperty("--tone", project.tone || "#63558e");
     if (project.cover) {
+      if (feature) {
+        const backdrop = make("img", "case-backdrop");
+        backdrop.src = project.cover;
+        backdrop.alt = "";
+        backdrop.setAttribute("aria-hidden", "true");
+        el.append(backdrop);
+      }
       const img = make("img");
+      if (feature) img.className = "case-art";
       img.src = project.cover;
       img.alt = detail ? "Portada de " + project.title : "";
       img.loading = detail ? "eager" : "lazy";
@@ -26,6 +35,106 @@
     (items || []).forEach(item => el.append(make("span", "", item)));
     return el;
   }
+  let lightbox, lightboxImage, lightboxCaption, lightboxPrev, lightboxNext;
+  let lightboxItems = [], lightboxIndex = 0;
+  function showImage(items, index) {
+    if (!lightbox) {
+      lightbox = make("dialog", "lightbox");
+      lightbox.setAttribute("aria-label", "Galería de imágenes");
+      const frame = make("div", "lightbox-frame");
+      const close = make("button", "lightbox-close", "×");
+      close.type = "button";
+      close.setAttribute("aria-label", "Cerrar imagen");
+      close.addEventListener("click", () => lightbox.close());
+      lightboxImage = make("img");
+      lightboxCaption = make("p", "lightbox-caption");
+      const controls = make("div", "lightbox-controls");
+      lightboxPrev = make("button", "", "←");
+      lightboxNext = make("button", "", "→");
+      lightboxPrev.type = lightboxNext.type = "button";
+      lightboxPrev.setAttribute("aria-label", "Imagen anterior");
+      lightboxNext.setAttribute("aria-label", "Imagen siguiente");
+      lightboxPrev.addEventListener("click", () => displayImage(lightboxIndex - 1));
+      lightboxNext.addEventListener("click", () => displayImage(lightboxIndex + 1));
+      controls.append(lightboxPrev, lightboxCaption, lightboxNext);
+      frame.append(close, lightboxImage, controls);
+      lightbox.append(frame);
+      lightbox.addEventListener("click", event => { if (event.target === lightbox) lightbox.close(); });
+      lightbox.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); displayImage(lightboxIndex - 1); }
+        if (event.key === "ArrowRight") { event.preventDefault(); displayImage(lightboxIndex + 1); }
+      });
+      document.body.append(lightbox);
+    }
+    lightboxItems = items;
+    displayImage(index);
+    lightbox.showModal();
+  }
+  function displayImage(index) {
+    lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+    const item = lightboxItems[lightboxIndex];
+    lightboxImage.src = item.src;
+    lightboxImage.alt = item.alt || item.caption || "";
+    lightboxCaption.textContent = (item.caption || "Imagen") + " · " + (lightboxIndex + 1) + " / " + lightboxItems.length;
+    lightboxPrev.disabled = lightboxNext.disabled = lightboxItems.length < 2;
+  }
+  function caseGallery(project) {
+    const section = make("section", "case-gallery");
+    section.append(make("h3", "", "Galería de campaña"));
+    const images = project.gallery.filter(item => item.type === "image" && item.src);
+    if (images.length) {
+      const track = make("div", "gallery-track");
+      track.setAttribute("aria-label", "Imágenes de campaña");
+      images.forEach((item, index) => {
+        const figure = make("figure");
+        const button = make("button", "gallery-image-button");
+        button.type = "button";
+        button.setAttribute("aria-label", "Ampliar " + (item.caption || "imagen"));
+        const img = make("img");
+        img.src = item.src;
+        img.alt = item.alt || item.caption || project.title;
+        img.loading = "lazy";
+        button.append(img);
+        button.addEventListener("click", () => showImage(images, index));
+        figure.append(button);
+        if (item.caption) figure.append(make("figcaption", "", item.caption));
+        track.append(figure);
+      });
+      const controls = make("div", "gallery-controls");
+      const prev = make("button", "", "←");
+      const next = make("button", "", "→");
+      prev.type = next.type = "button";
+      prev.setAttribute("aria-label", "Desplazar galería hacia atrás");
+      next.setAttribute("aria-label", "Desplazar galería hacia adelante");
+      const move = direction => track.scrollBy({
+        left: direction * track.clientWidth * .8,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+      prev.addEventListener("click", () => move(-1));
+      next.addEventListener("click", () => move(1));
+      const update = () => {
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      };
+      track.addEventListener("scroll", update, { passive: true });
+      requestAnimationFrame(update);
+      controls.append(prev, next);
+      section.append(track, controls);
+    }
+    project.gallery.filter(item => item.type === "video" && item.src).forEach(item => {
+      const figure = make("figure", "case-video");
+      const video = make("video");
+      video.src = item.src;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "none";
+      if (item.poster) video.poster = item.poster;
+      figure.append(video);
+      if (item.caption) figure.append(make("figcaption", "", item.caption));
+      section.append(figure);
+    });
+    return section;
+  }
   function detailContent(project, inDialog) {
     const fragment = document.createDocumentFragment();
     fragment.append(cover(project, true));
@@ -35,8 +144,44 @@
     if (inDialog) title.id = "dialog-title";
     copy.append(title);
     (project.paragraphs || [project.summary]).forEach(p => copy.append(make("p", "", p)));
+    if (project.caseStudy) {
+      const study = project.caseStudy;
+      const facts = make("div", "case-facts");
+      [{ label: "Rol", value: study.role }, ...(study.facts || []), { label: "Estado", value: study.status }]
+        .filter(fact => fact.value).forEach(fact => {
+          const cell = make("div", "case-fact glass");
+          cell.append(make("small", "", fact.label), make("strong", "", fact.value));
+          facts.append(cell);
+        });
+      copy.append(facts);
+      const sections = make("div", "case-sections");
+      (study.sections || []).forEach(section => {
+        const block = make("section");
+        block.append(make("h3", "", section.heading), make("p", "", section.text));
+        sections.append(block);
+      });
+      copy.append(sections);
+    }
     copy.append(tags(project.tags));
-    if (project.gallery && project.gallery.length) {
+    if (project.preview) {
+      const preview = make("a", "preview-link glass");
+      preview.href = project.preview.href;
+      if (project.preview.thumbnail) {
+        const thumbnail = make("img", "preview-thumbnail");
+        thumbnail.src = project.preview.thumbnail;
+        thumbnail.alt = "";
+        thumbnail.loading = "lazy";
+        preview.append(thumbnail);
+      }
+      const label = make("div");
+      label.append(make("small", "eyebrow", "Vista previa"), make("strong", "", project.preview.title),
+        make("p", "", project.preview.description));
+      preview.append(label, make("span", "preview-arrow", "↗"));
+      copy.append(preview);
+    }
+    if (project.caseStudy && project.gallery && project.gallery.length) {
+      copy.append(caseGallery(project));
+    } else if (project.gallery && project.gallery.length) {
       const gallery = make("div", "gallery");
       project.gallery.forEach(item => {
         if (!item.src || !["image", "video"].includes(item.type)) return;
