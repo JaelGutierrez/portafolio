@@ -178,7 +178,7 @@
   /* Las tarjetas responden a la proximidad del cursor con un resorte propio. */
   const cards = Array.from(document.querySelectorAll(".project-card"));
   const impacts = Array.from(document.querySelectorAll(".project-card,.actions .button,.pager-link"));
-  const field = cards.map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, rect: null }));
+  const field = cards.map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, focus: 0, nx: 0, ny: 0, rect: null }));
   const bounce = impacts.map(el => ({ el, y: 0, velocity: 0, lastTop: null }));
   let fieldFrame = 0, physicsTime = 0, cursor = null, scrollFrame = 0, lastScroll = scrollY;
   let cursorHalo = null, haloX = 0, haloY = 0, haloReady = false;
@@ -207,6 +207,7 @@
     }
     field.forEach(item => {
       const box = item.rect;
+      let targetFocus = 0;
       item.gx = item.gy = 0;
       if (cursor && box && box.width && box.bottom > 0 && box.top < innerHeight) {
         const dx = cursor.x - (box.left + box.right) / 2;
@@ -214,9 +215,13 @@
         const edge = Math.hypot(Math.max(box.left - cursor.x, 0, cursor.x - box.right),
           Math.max(box.top - cursor.y, 0, cursor.y - box.bottom));
         const strength = Math.pow(Math.max(0, 1 - edge / 155), 1.2);
-        item.gx = Math.max(-1, Math.min(1, dx / (box.width / 2))) * 30 * strength;
-        item.gy = Math.max(-1, Math.min(1, dy / (box.height / 2))) * 24 * strength;
+        item.nx = Math.max(-1, Math.min(1, dx / (box.width / 2)));
+        item.ny = Math.max(-1, Math.min(1, dy / (box.height / 2)));
+        item.gx = item.nx * 36 * strength;
+        item.gy = (item.ny * 25 - 10) * strength;
+        targetFocus = strength;
       }
+      item.focus += (targetFocus - item.focus) * .16 * dt;
       if (cursor && box && box.width) {
         const lightX = haloX - box.left, lightY = haloY - box.top;
         const distance = Math.hypot(Math.max(0, -lightX, lightX - box.width),
@@ -233,6 +238,12 @@
       if (Math.abs(item.x - item.gx) + Math.abs(item.y - item.gy) + Math.abs(item.vx) + Math.abs(item.vy) > .12) moving = true;
       item.el.style.setProperty("--field-x", item.x.toFixed(2) + "px");
       item.el.style.setProperty("--field-y", item.y.toFixed(2) + "px");
+      item.el.style.setProperty("--field-focus", item.focus.toFixed(3));
+      item.el.style.setProperty("--field-rx", (-item.ny * 4 * item.focus).toFixed(2) + "deg");
+      item.el.style.setProperty("--field-ry", (item.nx * 5 * item.focus).toFixed(2) + "deg");
+      item.el.style.setProperty("--art-x", (-item.nx * 9 * item.focus).toFixed(2) + "px");
+      item.el.style.setProperty("--art-y", (-item.ny * 7 * item.focus).toFixed(2) + "px");
+      if (Math.abs(targetFocus - item.focus) > .005) moving = true;
     });
     bounce.forEach(item => {
       item.velocity = (item.velocity - item.y * .19 * dt) * Math.pow(.72, dt);

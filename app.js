@@ -196,29 +196,30 @@
     });
   }
   function unlockAudio() {
-    if (!soundEnabled) return;
+    if (!soundEnabled) return Promise.resolve();
     const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
+    if (!Audio) return Promise.resolve();
     try {
       if (!audioContext) audioContext = new Audio();
-      if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+      if (audioContext.state === "suspended") return audioContext.resume().catch(() => {});
     } catch (_) {}
+    return Promise.resolve();
   }
   document.addEventListener("pointerdown", event => { if (event.isTrusted) unlockAudio(); }, { passive: true });
   document.addEventListener("keydown", event => { if (event.isTrusted) unlockAudio(); });
-  function playChime() {
+  function playChime(selection = false) {
     if (!soundEnabled || !audioContext || audioContext.state !== "running") return;
     const now = performance.now();
-    if (now - lastSound < 130) return;
+    if (!selection && now - lastSound < 130) return;
     lastSound = now;
     const time = audioContext.currentTime;
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(850, time);
-    oscillator.frequency.exponentialRampToValueAtTime(1120, time + .055);
+    oscillator.frequency.setValueAtTime(selection ? 660 : 850, time);
+    oscillator.frequency.exponentialRampToValueAtTime(selection ? 990 : 1120, time + .055);
     gain.gain.setValueAtTime(.0001, time);
-    gain.gain.exponentialRampToValueAtTime(.014, time + .008);
+    gain.gain.exponentialRampToValueAtTime(selection ? .035 : .023, time + .008);
     gain.gain.exponentialRampToValueAtTime(.0001, time + .075);
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
@@ -227,15 +228,25 @@
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
   }
   document.addEventListener("pointerover", event => {
-    if (!fine.matches || event.pointerType === "touch") return;
+    if (event.pointerType === "touch") return;
     const target = event.target.closest("a,button,summary");
     if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
     playChime();
   });
   document.addEventListener("click", event => {
-    if (!matchMedia("(pointer: coarse)").matches || !event.isTrusted) return;
+    if (!event.isTrusted) return;
     const target = event.target.closest("a,button,summary");
-    if (target && target !== sound) playChime();
+    if (!target || target === sound || !soundEnabled) return;
+    if (target.matches(".project-card") && event.button === 0 && !event.ctrlKey && !event.metaKey &&
+        !event.shiftKey && !event.altKey && !event.defaultPrevented) {
+      event.preventDefault();
+      unlockAudio().then(() => {
+        playChime(true);
+        window.setTimeout(() => { location.href = target.href; }, 140);
+      });
+    } else if (event.pointerType === "touch" || matchMedia("(pointer: coarse)").matches) {
+      unlockAudio().then(() => playChime(true));
+    }
   });
   document.addEventListener("portfolio:media-change", () => {
     if (matchMedia("(pointer: coarse)").matches) playChime();

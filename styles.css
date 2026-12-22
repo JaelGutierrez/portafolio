@@ -912,3 +912,13 @@ dialog {
 @media(prefers-reduced-motion:reduce) {
   .project-card::before,.project-card:hover::before { opacity:0; }
 }
+@media(prefers-reduced-motion:no-preference) {
+  .magnetic-ready .project-card,.magnetic-ready .project-card:hover {
+    transform:perspective(950px) translate3d(var(--field-x,0px),calc(var(--field-y,0px) + var(--impact-y,0px)),0)
+      rotateX(var(--field-rx,0deg)) rotateY(var(--field-ry,0deg)) scale(calc(1 + var(--field-focus,0) * .025));
+  }
+  .project-card .cover img,.project-card:hover .cover img {
+    transform:translate3d(var(--art-x,0px),var(--art-y,0px),0) scale(calc(1.065 + var(--field-focus,0) * .035));
+    transition:none;
+  }
+}
