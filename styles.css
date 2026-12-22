@@ -816,9 +816,9 @@ dialog {
   .project-card:hover .cover img { transform:scale(1.065); }
 }
 @media(pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .magnetic-ready :is(.project-card,.panel,.contact-link,.preview-link,.pager-link,.actions .button,
+  .magnetic-ready :is(.panel,.contact-link,.preview-link,.pager-link,.actions .button,
     .nav,.footer,.case-section,.case-fact,.project-intro,.project-hero-copy),
-  .magnetic-ready :is(.project-card,.panel,.contact-link,.preview-link,.pager-link,.actions .button,
+  .magnetic-ready :is(.panel,.contact-link,.preview-link,.pager-link,.actions .button,
     .nav,.footer,.case-section,.case-fact,.project-intro,.project-hero-copy):hover {
     transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0)
       perspective(900px) rotateX(var(--mag-rx,0deg)) rotateY(var(--mag-ry,0deg));
@@ -917,6 +917,7 @@ dialog {
     transform:perspective(950px) translate3d(var(--field-x,0px),calc(var(--field-y,0px) + var(--impact-y,0px)),0)
       rotateX(var(--field-rx,0deg)) rotateY(var(--field-ry,0deg)) scale(calc(1 + var(--field-focus,0) * .025));
   }
+  .magnetic-ready .project-card:hover,.magnetic-ready .project-card:focus-visible { z-index:3; }
   .project-card .cover img,.project-card:hover .cover img {
     transform:translate3d(var(--art-x,0px),var(--art-y,0px),0) scale(calc(1.065 + var(--field-focus,0) * .035));
     transition:none;
