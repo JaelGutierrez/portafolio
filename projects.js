@@ -160,9 +160,33 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "contenido-ia", title: "Contenido con IA", category: "Imagen y video", tone: "#6a4d70",
-    cover: "", summary: "Imágenes y videos personalizados desde cero para marcas y negocios.",
-    paragraphs: ["Creación de imágenes y videos con IA, personalizados desde cero para marcas y negocios."],
-    tags: ["Generación de imagen", "Video con IA"], gallery: []
+    cardCover: "media/portadas/contenido-ia.jpg", cover: "media/contenido-ia/gorra-en-contexto.jpg",
+    galleryFirst: true, galleryLabel: "Ver ejemplos ↓", photoIndex: true,
+    summary: "Imágenes, videos y recursos visuales creados con IA para explorar conceptos y apoyar proyectos.",
+    paragraphs: [
+      "He utilizado herramientas de IA para visualizar ideas de producto, generar recursos y anticipar cómo puede verse una escena antes de producirla.",
+      "Esta selección reúne visualizaciones de gorras, una propuesta de camiseta y un recurso realizado durante mi estadía. Los diseños de las gorras se muestran difuminados por privacidad."
+    ],
+    caseStudy: {
+      role: "Dirección visual y generación de recursos",
+      facts: [{ label: "Aplicaciones", value: "Producto, video y recursos visuales" }],
+      sections: [
+        { heading: "Visualización de producto", text: "Exploré imágenes de producto con apariencia realista a partir de referencias de gorras. Las zonas con diseños se difuminaron para esta publicación." },
+        { heading: "Concepto audiovisual", text: "Generé una visualización de una camiseta para explorar la presentación de una idea de indumentaria que quedó como prueba." },
+        { heading: "Recursos para producción", text: "Durante mi estadía utilicé IA para generar recursos visuales. El rompecabezas de Escenario 2 forma parte de ese trabajo." }
+      ]
+    },
+    tags: ["Generación de imagen", "Video con IA", "Previsualización"],
+    gallery: [
+      { type: "image", src: "media/contenido-ia/gorra-en-contexto.jpg", caption: "Visualización de gorra en contexto · diseño difuminado" },
+      { type: "image", src: "media/contenido-ia/base.jpg", caption: "Base de gorra para explorar visualizaciones" },
+      { type: "image", src: "media/contenido-ia/gorra-blanco-frente.jpg", caption: "Gorra · vista frontal, bordado difuminado" },
+      { type: "image", src: "media/contenido-ia/gorra-blanco-lateral.jpg", caption: "Gorra · vista lateral, bordado difuminado" },
+      { type: "image", src: "media/contenido-ia/gorra-negro-frente.jpg", caption: "Gorra · variante negra frontal, bordado difuminado" },
+      { type: "image", src: "media/contenido-ia/gorra-negro-trasero.jpg", caption: "Gorra · vista trasera, bordado difuminado" },
+      { type: "image", src: "media/contenido-ia/rompecabezas.jpg", caption: "Rompecabezas · recurso de Escenario 2, Estancias" },
+      { type: "video", src: "media/contenido-ia/camiseta-concepto.mp4", poster: "media/contenido-ia/camiseta-concepto.jpg", caption: "Camiseta · visualización de concepto con IA" }
+    ]
   },
   {
     id: "academico-vfx", cardCover: "media/portadas/vfx.jpg", group: "academic", title: "VFX", category: "Composición de efectos visuales", tone: "#566681",
