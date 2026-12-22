@@ -4,7 +4,7 @@
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) el.textContent = window.portfolioT ? window.portfolioT(text) : text;
     return el;
   };
   const icon = name => window.PortfolioIcons ? window.PortfolioIcons.create(name) : make("span");
@@ -179,7 +179,7 @@
     });
   }
   function renderDiscipline(discipline, container) {
-    document.title = discipline.title + " académico — Jael Gutierrez";
+    document.title = discipline.title + " — " + window.portfolioT("Proyectos académicos") + " — Jael Gutierrez";
     const header = make("section", "discipline-header project-width");
     const back = make("a", "button secondary", "← Todos los rubros");
     back.href = "proyecto.html?id=proyectos-academicos";
@@ -247,7 +247,7 @@
       renderDiscipline(discipline, standalone);
       if (requested !== discipline.id && !location.hash) requestAnimationFrame(() => document.getElementById(requested)?.scrollIntoView());
     } else if (requested === "proyectos-academicos") {
-      document.title = "Proyectos académicos — Jael Gutierrez";
+      document.title = window.portfolioT("Proyectos académicos") + " — Jael Gutierrez";
       const hub = make("section", "project-width academic-hub");
       hub.append(make("h1", "", "Proyectos académicos"), make("p", "", "Explora los proyectos por rubro."));
       const grid = make("div", "project-grid");
@@ -315,11 +315,11 @@
   document.querySelectorAll(".copy-contact").forEach(button => {
     button.addEventListener("click", async () => {
       const copied = await copyContact(button.dataset.copy);
-      button.textContent = copied ? "Copiado" : "No se pudo copiar";
-      if (copyStatus) copyStatus.textContent = copied ? "Copiado al portapapeles." : "Selecciona el dato para copiarlo manualmente.";
+      button.textContent = window.portfolioT(copied ? "Copiado" : "No se pudo copiar");
+      if (copyStatus) copyStatus.textContent = window.portfolioT(copied ? "Copiado al portapapeles." : "Selecciona el dato para copiarlo manualmente.");
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
-        document.querySelectorAll(".copy-contact").forEach(item => { item.textContent = "Copiar"; });
+        document.querySelectorAll(".copy-contact").forEach(item => { item.textContent = window.portfolioT("Copiar"); });
         if (copyStatus) copyStatus.textContent = "";
       }, 2200);
     });
@@ -333,7 +333,7 @@
   const updateSound = () => {
     sound.replaceChildren(icon(soundEnabled ? "sound" : "mute"));
     sound.setAttribute("aria-pressed", String(soundEnabled));
-    sound.setAttribute("aria-label", soundEnabled ? "Silenciar sonidos" : "Activar sonidos");
+    sound.setAttribute("aria-label", window.portfolioT(soundEnabled ? "Silenciar sonidos" : "Activar sonidos"));
     sound.title = soundEnabled ? "Silenciar sonidos" : "Activar sonidos";
   };
   function unlockAudio() {

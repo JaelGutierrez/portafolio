@@ -1,0 +1,8 @@
+.language-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;border:1px solid #ffffff28;border-radius:11px;background:#ffffff0a;color:#c8c6d4;padding:8px 9px;font:700 12px/1 system-ui,sans-serif;cursor:pointer;min-height:36px}
+.language-toggle span+span{border-left:1px solid #ffffff35;padding-left:5px}
+.language-toggle .language-current{color:#d7c9ff}
+.language-toggle .language-other{color:#a8a8b6}
+.language-toggle:hover,.language-toggle:focus-visible{border-color:#b8a7ff;color:white}
+.preview-header .language-toggle{margin-left:auto}
+@media(max-width:1000px) and (min-width:851px){.nav-links{display:none}.mobile-menu{display:block}.nav .brand{margin-right:auto}}
+@media(max-width:520px){.language-toggle{padding:7px 6px;gap:3px;min-height:32px;font-size:11px}.language-toggle span+span{padding-left:3px}}

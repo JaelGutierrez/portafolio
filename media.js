@@ -4,14 +4,14 @@
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (text) el.textContent = text;
+    if (text) el.textContent = window.portfolioT ? window.portfolioT(text) : text;
     return el;
   };
   const icon = name => window.PortfolioIcons.create(name);
   const button = (label, glyph, className = "round-control") => {
     const el = make("button", className);
     el.type = "button";
-    el.setAttribute("aria-label", label);
+    el.setAttribute("aria-label", window.portfolioT ? window.portfolioT(label) : label);
     el.append(icon(glyph));
     return el;
   };
@@ -27,13 +27,13 @@
       const frame = make("iframe", "viewer-embed");
       const address = new URL(item.url);
       frame.src = address.origin + address.pathname.replace(/\/$/, "") + "/embed/";
-      frame.title = item.caption || "Publicación de Instagram";
+      frame.title = window.portfolioT(item.caption || "Publicación de Instagram");
       const link = make("a", "publication-fallback", "Abrir en Instagram ↗");
       link.href = item.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       content.replaceChildren(frame, link);
-      caption.textContent = (item.caption || "Publicación") + " · " + (current + 1) + " / " + activeItems.length;
+      caption.textContent = window.portfolioT(item.caption || "Publicación") + " · " + (current + 1) + " / " + activeItems.length;
       previous.hidden = next.hidden = activeItems.length < 2;
       return;
     }
@@ -43,13 +43,13 @@
       media.playsInline = true;
       media.preload = "metadata";
       if (item.poster) media.poster = item.poster;
-      media.setAttribute("aria-label", item.caption || "Video del proyecto");
+      media.setAttribute("aria-label", window.portfolioT(item.caption || "Video del proyecto"));
     } else {
       media.alt = item.alt || item.caption || "Imagen del proyecto";
     }
     media.src = item.src;
     content.replaceChildren(media);
-    caption.textContent = (item.caption || (item.type === "video" ? "Video" : "Foto")) +
+    caption.textContent = window.portfolioT(item.caption || (item.type === "video" ? "Video" : "Foto")) +
       " · " + (current + 1) + " / " + activeItems.length;
     previous.hidden = next.hidden = activeItems.length < 2;
     if (item.type === "video") media.play().catch(() => {});
@@ -58,7 +58,7 @@
   function ensureDialog() {
     if (dialog) return;
     dialog = make("dialog", "media-dialog");
-    dialog.setAttribute("aria-label", "Visor de fotos y videos");
+    dialog.setAttribute("aria-label", window.portfolioT("Visor de fotos y videos"));
     const shell = make("div", "media-dialog-shell");
     close = button("Cerrar visor", "close", "round-control media-close");
     content = make("div", "media-dialog-content");
@@ -103,7 +103,7 @@
     const section = make("section", "media-shelf");
     section.append(make("h3", "", title));
     const stage = make("div", "fan-stage");
-    stage.setAttribute("aria-label", title + ". Desliza para explorar.");
+    stage.setAttribute("aria-label", window.portfolioT(title + ". Desliza para explorar."));
     const controls = make("div", "fan-controls");
     const back = button("Anterior · " + title, "back");
     const forward = button("Siguiente · " + title, "next");
@@ -112,7 +112,7 @@
     slider.min = "0";
     slider.max = String(items.length - 1);
     slider.step = "1";
-    slider.setAttribute("aria-label", "Explorar " + title);
+    slider.setAttribute("aria-label", window.portfolioT("Explorar " + title));
     const sliderWrap = make("div", "fan-slider-wrap");
     const sliderTrack = make("span", "fan-slider-track");
     const sliderThumb = make("span", "fan-slider-thumb");
@@ -164,7 +164,7 @@
     items.forEach((item, index) => {
       const card = make("button", "fan-card");
       card.type = "button";
-      card.setAttribute("aria-label", "Abrir " + (item.caption || title));
+      card.setAttribute("aria-label", window.portfolioT("Abrir " + (item.caption || title)));
       const poster = type === "image" ? item.src : item.poster;
       if (poster) {
         const art = make("img", "fan-art");
@@ -273,7 +273,7 @@
       if (project.photoCourse) section.append(make("h3", "course-heading", "Materia · " + project.photoCourse));
       if (photos.length && project.photoIndex) {
         const index = make("div", "photo-index");
-        index.setAttribute("aria-label", "Vistas de imágenes");
+        index.setAttribute("aria-label", window.portfolioT("Vistas de imágenes"));
         photos.forEach((item, position) => {
           const tile = make("button", "photo-tile");
           tile.type = "button";
