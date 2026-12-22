@@ -200,8 +200,8 @@
     physicsTime = time;
     let moving = false;
     if (cursorHalo && cursor) {
-      haloX += (cursor.x - haloX) * .24;
-      haloY += (cursor.y - haloY) * .24;
+      haloX += (cursor.x - haloX) * .12;
+      haloY += (cursor.y - haloY) * .12;
       cursorHalo.style.transform = "translate3d(" + haloX + "px," + haloY + "px,0) translate(-50%,-50%)";
       if (Math.abs(cursor.x - haloX) + Math.abs(cursor.y - haloY) > .5) moving = true;
     }
@@ -216,6 +216,16 @@
         const strength = Math.pow(Math.max(0, 1 - edge / 155), 1.2);
         item.gx = Math.max(-1, Math.min(1, dx / (box.width / 2))) * 30 * strength;
         item.gy = Math.max(-1, Math.min(1, dy / (box.height / 2))) * 24 * strength;
+      }
+      if (cursor && box && box.width) {
+        const lightX = haloX - box.left, lightY = haloY - box.top;
+        const distance = Math.hypot(Math.max(0, -lightX, lightX - box.width),
+          Math.max(0, -lightY, lightY - box.height));
+        item.el.style.setProperty("--card-light", Math.max(0, 1 - distance / 100).toFixed(2));
+        item.el.style.setProperty("--shine-x", lightX.toFixed(1) + "px");
+        item.el.style.setProperty("--shine-y", lightY.toFixed(1) + "px");
+      } else {
+        item.el.style.setProperty("--card-light", "0");
       }
       item.vx = (item.vx + (item.gx - item.x) * .14 * dt) * Math.pow(.76, dt);
       item.vy = (item.vy + (item.gy - item.y) * .14 * dt) * Math.pow(.76, dt);
