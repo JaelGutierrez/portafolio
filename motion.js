@@ -200,8 +200,8 @@
     physicsTime = time;
     let moving = false;
     if (cursorHalo && cursor) {
-      haloX += (cursor.x - haloX) * .12;
-      haloY += (cursor.y - haloY) * .12;
+      haloX += (cursor.x - haloX) * .28;
+      haloY += (cursor.y - haloY) * .28;
       cursorHalo.style.transform = "translate3d(" + haloX + "px," + haloY + "px,0) translate(-50%,-50%)";
       if (Math.abs(cursor.x - haloX) + Math.abs(cursor.y - haloY) > .5) moving = true;
     }
