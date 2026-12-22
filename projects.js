@@ -41,6 +41,40 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    id: "cenit-studios", cardCover: "media/portadas/cenit.jpg", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
+    cover: "media/cenit/portada-equipo.jpg", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
+    paragraphs: ["Colaboré con Cenit Studios en distintos proyectos audiovisuales. Mi participación incluyó iluminación, efectos visuales, trabajo detrás de cámaras y dirección de VFX."],
+    tags: ["VFX", "Dirección de VFX", "Iluminación", "Detrás de cámaras"],
+    caseStudy: {
+      role: "Director de VFX y colaborador audiovisual",
+      facts: [
+        { label: "Áreas", value: "VFX e iluminación" },
+        { label: "Material público", value: "7 publicaciones" }
+      ],
+      sections: [
+        { heading: "Iluminación", text: "Participé en la iluminación de una de las producciones compartidas en la galería." },
+        { heading: "Dirección de VFX", text: "En una producción realizada durante varios días participé como director de VFX. Las publicaciones de proceso y el producto final se enlazan abajo." },
+        { heading: "Colaboración en el set", text: "También colaboré en efectos visuales y detrás de cámaras en trabajos del estudio, incluidos proyectos realizados durante la universidad." }
+      ]
+    },
+    gallery: [
+      { type: "image", src: "media/cenit/equipo-rodaje.png", alt: "Equipo de rodaje reunido frente a la pantalla verde", caption: "Equipo de rodaje · día 1" }
+    ],
+    externalGroups: [
+      { title: "Publicaciones del estudio", items: [
+        { title: "Mamá, te extraño · publicación", poster: "media/cenit/corto.jpg", url: "https://www.instagram.com/p/C9V-29IP0Sw/?img_index=1" },
+        { title: "Participación en iluminación", poster: "media/cenit/iluminacion.jpg", url: "https://www.instagram.com/p/CzFZHYppQtf/" }
+      ] },
+      { title: "Dirección de VFX", items: [
+        { title: "Día 1 de rodaje", poster: "media/cenit/dia-1.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVPRt6CCc8y/" },
+        { title: "Día 2 de rodaje", poster: "media/cenit/dia-2.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVZfImLiTzJ/" },
+        { title: "Día 3 de rodaje", poster: "media/cenit/dia-3.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVewT_SCUr8/" },
+        { title: "Día 4 de rodaje", poster: "media/cenit/dia-4.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVj5xDDiUQN/" },
+        { title: "Producto final", poster: "media/cenit/final.jpg", url: "https://www.instagram.com/cenitestudios/reel/DYDqpyvJoZf/" }
+      ] }
+    ]
+  },
+  {
     id: "fumigaciones-rosas", cardCover: "media/portadas/fumigaciones.jpg", title: "Fumigaciones Rosas", category: "Motion graphics y producción", tone: "#405f79",
     cover: "media/fumigaciones/portada.jpg",
     summary: "Campañas audiovisuales para impulsar las ventas del servicio y comunicar información a clientes.",
@@ -80,37 +114,26 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "cenit-studios", cardCover: "media/portadas/cenit.jpg", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
-    cover: "media/cenit/portada-equipo.jpg", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
-    paragraphs: ["Colaboré con Cenit Studios en distintos proyectos audiovisuales. Mi participación incluyó iluminación, efectos visuales, trabajo detrás de cámaras y dirección de VFX."],
-    tags: ["VFX", "Dirección de VFX", "Iluminación", "Detrás de cámaras"],
+    id: "fusion-print", cardCover: "media/portadas/fusion-print-blur.jpg", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
+    cover: "media/fusion-print/restaurante-recreacion-blur.jpg", galleryFirst: true, photoIndex: true,
+    summary: "Reconstrucción y adaptación de diseños para impresión en distintos formatos.",
+    paragraphs: ["Trabajé como diseñador temporal en noviembre de 2026. Preparé diseños para lonas, coroplast y tabloides, ajustando medidas para aprovechar el material."],
+    tags: ["Diseño gráfico", "Impresión", "Reconstrucción", "IA"],
     caseStudy: {
-      role: "Director de VFX y colaborador audiovisual",
+      role: "Diseñador temporal",
       facts: [
-        { label: "Áreas", value: "VFX e iluminación" },
-        { label: "Material público", value: "7 publicaciones" }
+        { label: "Materiales", value: "Lonas, coroplast y tabloides" },
+        { label: "Periodo", value: "Noviembre de 2026" }
       ],
       sections: [
-        { heading: "Iluminación", text: "Participé en la iluminación de una de las producciones compartidas en la galería." },
-        { heading: "Dirección de VFX", text: "En una producción realizada durante varios días participé como director de VFX. Las publicaciones de proceso y el producto final se enlazan abajo." },
-        { heading: "Colaboración en el set", text: "También colaboré en efectos visuales y detrás de cámaras en trabajos del estudio, incluidos proyectos realizados durante la universidad." }
+        { heading: "Letrero veterinario", text: "El cliente había perdido los archivos. Reconstruí el diseño desde cero para un letrero de lona de gran formato, con apoyo de IA para recuperar la referencia visual. La foto de referencia se presenta con la marca y los datos de contacto difuminados." },
+        { heading: "Letrero para restaurante", text: "Recreé el diseño siguiendo las indicaciones del cliente y utilizando los recursos que proporcionó. El logotipo se muestra difuminado en esta vista pública." },
+        { heading: "Ajuste de medidas", text: "Adapté las dimensiones de los diseños al material disponible para aprovecharlo mejor y reducir el desperdicio." }
       ]
     },
     gallery: [
-      { type: "image", src: "media/cenit/equipo-rodaje.png", alt: "Equipo de rodaje reunido frente a la pantalla verde", caption: "Equipo de rodaje · día 1" }
-    ],
-    externalGroups: [
-      { title: "Publicaciones del estudio", items: [
-        { title: "Mamá, te extraño · publicación", poster: "media/cenit/corto.jpg", url: "https://www.instagram.com/p/C9V-29IP0Sw/?img_index=1" },
-        { title: "Participación en iluminación", poster: "media/cenit/iluminacion.jpg", url: "https://www.instagram.com/p/CzFZHYppQtf/" }
-      ] },
-      { title: "Dirección de VFX", items: [
-        { title: "Día 1 de rodaje", poster: "media/cenit/dia-1.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVPRt6CCc8y/" },
-        { title: "Día 2 de rodaje", poster: "media/cenit/dia-2.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVZfImLiTzJ/" },
-        { title: "Día 3 de rodaje", poster: "media/cenit/dia-3.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVewT_SCUr8/" },
-        { title: "Día 4 de rodaje", poster: "media/cenit/dia-4.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVj5xDDiUQN/" },
-        { title: "Producto final", poster: "media/cenit/final.jpg", url: "https://www.instagram.com/cenitestudios/reel/DYDqpyvJoZf/" }
-      ] }
+      { type: "image", src: "media/fusion-print/letrero-veterinario-blur.jpg", alt: "Referencia del letrero veterinario con marca difuminada", caption: "Letrero veterinario · referencia" },
+      { type: "image", src: "media/fusion-print/restaurante-recreacion-blur.jpg", alt: "Recreación de letrero de restaurante con logotipo difuminado", caption: "Restaurante · logotipo difuminado" }
     ]
   },
   {
@@ -133,29 +156,6 @@ window.PORTFOLIO_PROJECTS = [
     gallery: [
       { type: "image", src: "media/mockups/nove-vistas.jpg", alt: "Vistas del diseño NOVE 999", caption: "NOVE 999 · vistas" },
       { type: "image", src: "media/mockups/aether-gothic.jpg", alt: "Mockup de la prenda Gothic Aether", caption: "Aether · Gothic" }
-    ]
-  },
-  {
-    id: "fusion-print", cardCover: "media/portadas/fusion-print-blur.jpg", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
-    cover: "media/fusion-print/restaurante-recreacion-blur.jpg", galleryFirst: true, photoIndex: true,
-    summary: "Reconstrucción y adaptación de diseños para impresión en distintos formatos.",
-    paragraphs: ["Trabajé como diseñador temporal en noviembre de 2026. Preparé diseños para lonas, coroplast y tabloides, ajustando medidas para aprovechar el material."],
-    tags: ["Diseño gráfico", "Impresión", "Reconstrucción", "IA"],
-    caseStudy: {
-      role: "Diseñador temporal",
-      facts: [
-        { label: "Materiales", value: "Lonas, coroplast y tabloides" },
-        { label: "Periodo", value: "Noviembre de 2026" }
-      ],
-      sections: [
-        { heading: "Letrero veterinario", text: "El cliente había perdido los archivos. Reconstruí el diseño desde cero para un letrero de lona de gran formato, con apoyo de IA para recuperar la referencia visual. La foto de referencia se presenta con la marca y los datos de contacto difuminados." },
-        { heading: "Letrero para restaurante", text: "Recreé el diseño siguiendo las indicaciones del cliente y utilizando los recursos que proporcionó. El logotipo se muestra difuminado en esta vista pública." },
-        { heading: "Ajuste de medidas", text: "Adapté las dimensiones de los diseños al material disponible para aprovecharlo mejor y reducir el desperdicio." }
-      ]
-    },
-    gallery: [
-      { type: "image", src: "media/fusion-print/letrero-veterinario-blur.jpg", alt: "Referencia del letrero veterinario con marca difuminada", caption: "Letrero veterinario · referencia" },
-      { type: "image", src: "media/fusion-print/restaurante-recreacion-blur.jpg", alt: "Recreación de letrero de restaurante con logotipo difuminado", caption: "Restaurante · logotipo difuminado" }
     ]
   },
   {
@@ -243,8 +243,8 @@ window.PORTFOLIO_PROJECTS = [
     ] }]
   },
   {
-    id: "academico-3d", cardCover: "media/portadas/3d.jpg", group: "academic", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
-    cover: "media/academico-3d/reloj.jpg", galleryFirst: true, photoIndex: true,
+    id: "academico-3d", cardCover: "media/portadas/3d.jpg", group: "academic", viewer3d: true, title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
+    cover: "media/academico-3d/reloj.jpg", galleryFirst: true, galleryLabel: "Explorar visor 3D ↓", photoIndex: true,
     photoCourse: "Renderizado", groupedCourses: true,
     summary: "Prácticas universitarias de renderizado y dinámicas en 3D.",
     paragraphs: ["En Renderizado trabajé materiales, iluminación y render sobre modelos proporcionados en clase. En Dinámicos y Fluidos utilicé simulaciones de física sobre modelos proporcionados para las prácticas."],
@@ -260,6 +260,342 @@ window.PORTFOLIO_PROJECTS = [
         { src: "media/academico-vfx/simulacion-fractura.mp4", poster: "media/academico-vfx/simulacion-fractura.jpg", caption: "Fractura de esfera" },
         { src: "media/academico-vfx/simulacion-cubos.mp4", poster: "media/academico-vfx/simulacion-cubos.jpg", caption: "Colisión de cubos" }
       ] }
+    ]
+  },
+  {
+    "id": "academico-tecnicas-vfx",
+    "group": "academic",
+    "title": "Técnicas de composición",
+    "category": "VFX · prácticas",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/poster-animado.jpg",
+    "galleryFirst": true,
+    "summary": "Prácticas de composición, seguimiento y rotoscopia.",
+    "paragraphs": [
+      "Ejercicios de modos de fusión, seguimiento de cámara, rotoscopia y animación de un póster cinematográfico."
+    ],
+    "mediaGroups": [
+      {
+        "title": "Prácticas de VFX",
+        "items": [
+          {
+            "src": "media/academicos-extra/fusion.mp4",
+            "poster": "media/academicos-extra/fusion.jpg",
+            "caption": "Días de Soledad · modos de fusión"
+          },
+          {
+            "src": "media/academicos-extra/tracking.mp4",
+            "poster": "media/academicos-extra/tracking.jpg",
+            "caption": "Seguimiento de cámara"
+          },
+          {
+            "src": "media/academicos-extra/rotoscopia.mp4",
+            "poster": "media/academicos-extra/rotoscopia.jpg",
+            "caption": "Pequeñas Acciones · rotoscopia"
+          },
+          {
+            "src": "media/academicos-extra/poster-animado.mp4",
+            "poster": "media/academicos-extra/poster-animado.jpg",
+            "caption": "El Último Amanecer · póster animado"
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "After Effects",
+      "Composición",
+      "Rotoscopia"
+    ]
+  },
+  {
+    "id": "academico-animacion-3d",
+    "group": "academic",
+    "title": "Animación 3D",
+    "category": "Maya · movimiento",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/mujer-mexicana.jpg",
+    "galleryFirst": true,
+    "summary": "Prácticas de animación y presentación de personajes en Maya.",
+    "paragraphs": [
+      "Selección de ejercicios de personajes y ciclos de movimiento. Los recursos de base pueden haber sido proporcionados para la práctica."
+    ],
+    "mediaGroups": [
+      {
+        "title": "Animación de personajes",
+        "items": [
+          {
+            "src": "media/academicos-extra/mujer-mexicana.mp4",
+            "poster": "media/academicos-extra/mujer-mexicana.jpg",
+            "caption": "Mujer mexicana"
+          },
+          {
+            "src": "media/academicos-extra/perro.mp4",
+            "poster": "media/academicos-extra/perro.jpg",
+            "caption": "Ciclo de caminata · perro"
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "Maya",
+      "Animación 3D"
+    ]
+  },
+  {
+    "id": "academico-rig",
+    "group": "academic",
+    "title": "Rig facial",
+    "category": "Maya · controles y expresiones",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/rig-facial.jpg",
+    "galleryFirst": true,
+    "summary": "Ejercicios de controles faciales y blendshapes.",
+    "paragraphs": [
+      "Exploración de expresiones y controles de un rig facial en Maya."
+    ],
+    "mediaGroups": [
+      {
+        "title": "Rig y expresiones",
+        "items": [
+          {
+            "src": "media/academicos-extra/rig-facial.mp4",
+            "poster": "media/academicos-extra/rig-facial.jpg",
+            "caption": "Expresiones faciales"
+          },
+          {
+            "src": "media/academicos-extra/blendshape.mp4",
+            "poster": "media/academicos-extra/blendshape.jpg",
+            "caption": "Blendshapes"
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "Maya",
+      "Rig facial",
+      "Blendshapes"
+    ]
+  },
+  {
+    "id": "academico-ncloth",
+    "group": "academic",
+    "title": "Simulación de tela",
+    "category": "Maya · nCloth",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/puente.jpg",
+    "galleryFirst": true,
+    "summary": "Prácticas de tela y deformación con nCloth.",
+    "paragraphs": [
+      "Ejercicios de simulación aplicados a prendas y a un puente de tela."
+    ],
+    "mediaGroups": [
+      {
+        "title": "Dinámicas de tela",
+        "items": [
+          {
+            "src": "media/academicos-extra/puente.mp4",
+            "poster": "media/academicos-extra/puente.jpg",
+            "caption": "Puente nCloth"
+          },
+          {
+            "src": "media/academicos-extra/camisa.mp4",
+            "poster": "media/academicos-extra/camisa.jpg",
+            "caption": "Camisa"
+          },
+          {
+            "src": "media/academicos-extra/faldas.mp4",
+            "poster": "media/academicos-extra/faldas.jpg",
+            "caption": "Faldas"
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "Maya",
+      "nCloth",
+      "Simulación"
+    ]
+  },
+  {
+    "id": "academico-fluidos",
+    "group": "academic",
+    "title": "Dinámicos y Fluidos",
+    "category": "Maya · partículas y fluidos",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/botella.jpg",
+    "galleryFirst": true,
+    "summary": "Simulaciones de partículas, fuego y líquidos en Maya.",
+    "paragraphs": [
+      "Prácticas de dinámica y fluidos realizadas sobre modelos de clase. La selección incluye simulaciones de fuego, líquidos y materiales viscosos."
+    ],
+    "mediaGroups": [
+      {
+        "title": "Fuego y partículas",
+        "items": [
+          {
+            "src": "media/academicos-extra/cafe.mp4",
+            "poster": "media/academicos-extra/cafe.jpg",
+            "caption": "Taza de café"
+          },
+          {
+            "src": "media/academicos-extra/chimenea.mp4",
+            "poster": "media/academicos-extra/chimenea.jpg",
+            "caption": "Chimenea"
+          },
+          {
+            "src": "media/academicos-extra/vela.mp4",
+            "poster": "media/academicos-extra/vela.jpg",
+            "caption": "Vela"
+          },
+          {
+            "src": "media/academicos-extra/fogata.mp4",
+            "poster": "media/academicos-extra/fogata.jpg",
+            "caption": "Fogata"
+          }
+        ]
+      },
+      {
+        "title": "Líquidos",
+        "items": [
+          {
+            "src": "media/academicos-extra/botella.mp4",
+            "poster": "media/academicos-extra/botella.jpg",
+            "caption": "Botella de agua"
+          },
+          {
+            "src": "media/academicos-extra/miel.mp4",
+            "poster": "media/academicos-extra/miel.jpg",
+            "caption": "Miel"
+          },
+          {
+            "src": "media/academicos-extra/paleta.mp4",
+            "poster": "media/academicos-extra/paleta.jpg",
+            "caption": "Paleta"
+          },
+          {
+            "src": "media/academicos-extra/lavabo.mp4",
+            "poster": "media/academicos-extra/lavabo.jpg",
+            "caption": "Lavabo"
+          }
+        ]
+      }
+    ],
+    "groupedCourses": true,
+    "tags": [
+      "Maya",
+      "Dinámicos",
+      "Fluidos"
+    ]
+  },
+  {
+    "id": "academico-diseno",
+    "group": "academic",
+    "title": "Composición gráfica",
+    "category": "Diseño · piezas visuales",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/sombra-del-caos.jpg",
+    "galleryFirst": true,
+    "summary": "Selección de composiciones y piezas gráficas universitarias.",
+    "paragraphs": [
+      "Exploraciones de composición visual, color y montaje para piezas gráficas."
+    ],
+    "gallery": [
+      {
+        "type": "image",
+        "src": "media/academicos-extra/sombra-del-caos.jpg",
+        "caption": "La Sombra del Caos"
+      },
+      {
+        "type": "image",
+        "src": "media/academicos-extra/paraiso.jpg",
+        "caption": "Paraíso"
+      },
+      {
+        "type": "image",
+        "src": "media/academicos-extra/renovacion.jpg",
+        "caption": "Renovación"
+      },
+      {
+        "type": "image",
+        "src": "media/academicos-extra/juntos.jpg",
+        "caption": "Juntos"
+      },
+      {
+        "type": "image",
+        "src": "media/academicos-extra/cartel.jpg",
+        "caption": "Cartel"
+      }
+    ],
+    "photoIndex": true,
+    "tags": [
+      "Composición",
+      "Diseño gráfico"
+    ]
+  },
+  {
+    "id": "academico-espacios",
+    "group": "academic",
+    "title": "Render de espacios",
+    "category": "Maya · iluminación y materiales",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/sala-front.jpg",
+    "galleryFirst": true,
+    "summary": "Práctica de visualización de una sala de estar.",
+    "paragraphs": [
+      "Trabajo de materiales, iluminación y renderizado en una escena de interiores con recursos de clase."
+    ],
+    "gallery": [
+      {
+        "type": "image",
+        "src": "media/academicos-extra/sala-front.jpg",
+        "caption": "Sala de estar · vista frontal"
+      },
+      {
+        "type": "image",
+        "src": "media/academicos-extra/sala-side.jpg",
+        "caption": "Sala de estar · vista lateral"
+      }
+    ],
+    "photoIndex": true,
+    "tags": [
+      "Maya",
+      "Render",
+      "Iluminación"
+    ]
+  },
+  {
+    "id": "academico-audio",
+    "group": "academic",
+    "title": "Edición de audio",
+    "category": "Adobe Audition · mezcla",
+    "tone": "#566681",
+    "cover": "media/academicos-extra/audio-comercial.jpg",
+    "galleryFirst": false,
+    "summary": "Prácticas de edición, ecualización y mezcla de audio.",
+    "paragraphs": [
+      "Selección de ejercicios de Audition con mezcla y ecualización."
+    ],
+    "audioTracks": [
+      {
+        "src": "media/academicos-extra/audio-comercial.mp3",
+        "poster": "media/academicos-extra/audio-comercial.jpg",
+        "title": "Comercial"
+      },
+      {
+        "src": "media/academicos-extra/audio-eq.mp3",
+        "poster": "media/academicos-extra/audio-eq.jpg",
+        "title": "Ecualización"
+      },
+      {
+        "src": "media/academicos-extra/audio-rutina.mp3",
+        "poster": "media/academicos-extra/audio-rutina.jpg",
+        "title": "Morning Routine"
+      }
+    ],
+    "tags": [
+      "Audition",
+      "Audio",
+      "Mezcla"
     ]
   }
 ];

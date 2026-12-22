@@ -1006,3 +1006,11 @@ dialog {
   .section-head p { flex-basis:100%; }
   .project-hero h1 { font-size:clamp(32px,9vw,58px); }
 }
+
+.embedded-viewer,.audio-tracks { margin: 20px 0 32px; }
+.viewer-frame { display:block; width:100%; height:clamp(440px,72vh,760px); border:1px solid #444557; border-radius:18px; margin:16px 0; background:#171923; }
+.audio-track { display:flex; align-items:center; gap:16px; padding:14px; margin:12px 0; border-radius:16px; }
+.audio-track img { width:120px; border-radius:8px; }
+.audio-track > div { flex:1; min-width:0; }
+.audio-track audio { width:min(100%,480px); }
+@media(max-width:620px) { .audio-track img { width:70px; } .viewer-frame { height:470px; } }

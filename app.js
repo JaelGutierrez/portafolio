@@ -69,7 +69,7 @@
     heading.append(make("h1", "", project.title), make("p", "", project.summary));
     if (project.galleryFirst) {
       const jump = make("a", "button secondary gallery-jump", project.galleryLabel || "Ver imágenes ↓");
-      jump.href = "#galeria";
+      jump.href = project.viewer3d ? "#visor" : "#galeria";
       heading.append(jump);
     }
     hero.append(art, heading);
@@ -77,6 +77,20 @@
     const intro = make("section", "project-intro");
     intro.append(make("h2", "", "El proyecto"));
     (project.paragraphs || [project.summary]).forEach(p => intro.append(make("p", "", p)));
+    if (project.viewer3d) {
+      const viewer = make("section", "embedded-viewer");
+      viewer.id = "visor";
+      viewer.append(make("h2", "", "Visor 3D interactivo"));
+      const frame = make("iframe", "viewer-frame");
+      frame.src = "visor-3d.html?embed=1";
+      frame.title = "Visor interactivo de modelos de Maya";
+      frame.loading = "lazy";
+      viewer.append(frame);
+      const link = make("a", "button secondary", "Abrir visor completo ↗");
+      link.href = "visor-3d.html";
+      viewer.append(link);
+      body.append(viewer);
+    }
     if (project.galleryFirst) {
       const gallery = window.PortfolioMedia.render(project);
       gallery.id = "galeria";
@@ -100,6 +114,27 @@
         sections.append(block);
       });
       body.append(sections);
+    }
+    if (project.audioTracks) {
+      const section = make("section", "audio-tracks");
+      section.append(make("h2", "", "Escuchar prácticas"));
+      project.audioTracks.forEach(track => {
+        const item = make("div", "audio-track glass");
+        const image = make("img");
+        image.src = track.poster;
+        image.alt = "";
+        const copy = make("div");
+        copy.append(make("h3", "", track.title));
+        const audio = make("audio");
+        audio.controls = true;
+        audio.preload = "none";
+        audio.src = track.src;
+        audio.setAttribute("aria-label", track.title);
+        copy.append(audio);
+        item.append(image, copy);
+        section.append(item);
+      });
+      body.append(section);
     }
     body.append(tags(project.tags));
     if (project.preview) body.append(previewCard(project.preview));
