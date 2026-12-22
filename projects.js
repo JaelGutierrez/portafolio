@@ -171,31 +171,40 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "academico-video", group: "academic", title: "Edición de video", category: "Montaje audiovisual", tone: "#66577d",
-    cover: "media/academico-video/demoreel.jpg", galleryFirst: true, galleryLabel: "Ver video ↓",
-    summary: "Selección de ejercicios universitarios de edición y montaje de video.",
-    paragraphs: ["Demoreel universitario de Jael Gutierrez."],
-    tags: ["Edición de video", "Montaje"],
-    mediaGroups: [{ title: "Demoreel", items: [
+    cover: "media/academico-video/nuestra-gran-huella.jpg", galleryFirst: true, galleryLabel: "Ver videos ↓",
+    summary: "Edición y montaje de tres trabajos audiovisuales universitarios.",
+    paragraphs: ["Realicé y edité Nuestra gran huella, El Último Amanecer y Psicodélica durante la universidad. Utilicé Premiere Pro y After Effects en estos trabajos."],
+    tags: ["Premiere Pro", "After Effects", "Edición", "Montaje"],
+    mediaGroups: [{ title: "Trabajos audiovisuales", items: [
+      { src: "media/academico-video/nuestra-gran-huella.mp4", poster: "media/academico-video/nuestra-gran-huella.jpg", caption: "Nuestra gran huella" },
+      { src: "media/academico-video/el-ultimo-amanecer.mp4", poster: "media/academico-video/el-ultimo-amanecer.jpg", caption: "El Último Amanecer" },
+      { src: "media/academico-video/psicodelica.mp4", poster: "media/academico-video/psicodelica.jpg", caption: "Psicodélica" }
+    ] }, { title: "Demoreel", items: [
       { src: "media/academico-video/demoreel.mp4", poster: "media/academico-video/demoreel.jpg", caption: "Demoreel universitario" }
     ] }]
   },
   {
     id: "academico-imagen", group: "academic", title: "Composición de imágenes", category: "Diseño y composición", tone: "#76604e",
-    cover: "media/academico-vfx/smoothblend.jpg", galleryFirst: true, photoIndex: true,
-    summary: "Ejercicios universitarios de composición y presentación gráfica.",
-    paragraphs: ["Collage y SmoothBlend forman parte de mis ejercicios universitarios de composición de imágenes."],
-    tags: ["Composición", "Photoshop", "Diseño gráfico"],
+    cover: "media/academico-imagen/poster-ultimo-amanecer.jpg", galleryFirst: true, galleryLabel: "Ver imágenes y video ↓", photoIndex: true,
+    summary: "Composición gráfica, collage y diseño de un póster cinematográfico.",
+    paragraphs: ["Una selección de ejercicios universitarios de composición de imágenes. El póster de El Último Amanecer reúne los elementos visuales en una pieza cinematográfica. El timelapse muestra parte del proceso."],
+    tags: ["Composición", "Diseño gráfico", "Póster cinematográfico"],
     gallery: [
+      { type: "image", src: "media/academico-imagen/poster-ultimo-amanecer.jpg", alt: "Póster cinematográfico El Último Amanecer", caption: "El Último Amanecer · póster" },
+      { type: "image", src: "media/academico-imagen/proceso-poster.jpg", alt: "Desglose de elementos del póster", caption: "Proceso del póster" },
       { type: "image", src: "media/academico-vfx/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Collage" },
       { type: "image", src: "media/academico-vfx/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "SmoothBlend" }
-    ]
+    ],
+    mediaGroups: [{ title: "Proceso", items: [
+      { src: "media/academico-imagen/timelapse-poster.mp4", poster: "media/academico-imagen/timelapse-poster.jpg", caption: "Timelapse · El Último Amanecer" }
+    ] }]
   },
   {
     id: "academico-3d", group: "academic", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
     cover: "media/academico-3d/reloj.jpg", galleryFirst: true, photoIndex: true,
-    summary: "Prácticas universitarias de modelado, render y dinámicas en 3D.",
-    paragraphs: ["Selección de ejercicios de Maya y simulación dinámica realizados durante la universidad."],
-    tags: ["Maya", "3D", "Render", "Dinámicas"],
+    summary: "Prácticas universitarias de renderizado y dinámicas en 3D.",
+    paragraphs: ["En los ejercicios de renderizado de Maya trabajé materiales, iluminación y render sobre modelos de terceros utilizados en clase. La selección también incluye prácticas de simulación dinámica."],
+    tags: ["Maya", "3D", "Materiales", "Iluminación", "Render", "Dinámicas"],
     gallery: [
       { type: "image", src: "media/academico-3d/reloj.jpg", alt: "Render de reloj", caption: "Reloj" },
       { type: "image", src: "media/academico-3d/queso-vino.jpg", alt: "Escena de queso y vino", caption: "Queso y vino" },
