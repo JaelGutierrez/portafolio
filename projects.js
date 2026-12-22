@@ -115,9 +115,9 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "mockups", title: "Diseño y mockups", category: "Diseño gráfico", tone: "#76604e",
-    cover: "media/mockups/nove-frente.jpg", galleryFirst: true, photoIndex: true, summary: "Diseño gráfico, mockups y piezas promocionales para NOVE y Aether.",
+    cover: "media/mockups/nove-vistas.jpg", galleryFirst: true, photoIndex: true, summary: "Mockups de producto para NOVE y Aether.",
     paragraphs: ["Desarrollé diseños y presentaciones visuales principalmente en Photoshop. La selección reúne diseños de producto para NOVE y Aether."],
-    tags: ["Photoshop", "Composición", "Tipografía", "Mockups", "Promocionales"],
+    tags: ["Photoshop", "Composición", "Tipografía", "Mockups"],
     caseStudy: {
       role: "Diseño gráfico y creación de mockups",
       facts: [
@@ -125,15 +125,13 @@ window.PORTFOLIO_PROJECTS = [
         { label: "Producción", value: "NOVE 999 y Gothic Aether" }
       ],
       sections: [
-        { heading: "Diseño y presentación", text: "Trabajé composiciones, tipografía y simulaciones de bordado para presentar diseños de producto mediante mockups. También preparé piezas promocionales." },
+        { heading: "Diseño y presentación", text: "Trabajé composiciones, tipografía y simulaciones de bordado para presentar diseños de producto mediante mockups. " },
         { heading: "NOVE 999", text: "Diseñé la gorra 999 de mi marca NOVE y preparé sus vistas de presentación. El modelo llegó a producirse." },
         { heading: "Gothic Aether", text: "La marca proporcionó los recursos visuales. Mi trabajo consistió en integrarlos en una propuesta y entregar la presentación del diseño. Gothic fue el modelo que llegó a producirse." },
       ]
     },
     gallery: [
       { type: "image", src: "media/mockups/nove-vistas.jpg", alt: "Vistas del diseño NOVE 999", caption: "NOVE 999 · vistas" },
-      { type: "image", src: "media/mockups/nove-frente.jpg", alt: "Vista frontal de la gorra 999", caption: "NOVE 999 · frente" },
-      { type: "image", src: "media/mockups/nove-mockup.jpg", alt: "Mockup de la gorra 999", caption: "NOVE 999 · mockup" },
       { type: "image", src: "media/mockups/aether-gothic.jpg", alt: "Mockup de la prenda Gothic Aether", caption: "Aether · Gothic" }
     ]
   },
