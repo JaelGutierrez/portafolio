@@ -138,12 +138,12 @@
         card.type = "button";
         card.setAttribute("aria-label", "Abrir " + (item.caption || (type === "video" ? "video" : "foto")));
         const art = make("img", "fan-art");
-        const poster = type === "video" ? item.poster : item.src;
+        const poster = type === "image" ? item.src : item.poster;
         if (poster) art.src = poster;
         art.alt = "";
         art.loading = "lazy";
         const label = make("span", "fan-label", item.caption || (type === "video" ? "Video" : "Foto"));
-        if (type === "external") {
+        if (type === "external" && !poster) {
           const placeholder = make("span", "fan-external-art");
           placeholder.append(icon("instagram"));
           card.append(placeholder);
@@ -201,7 +201,7 @@
       const section = make("section", "media-collection");
       section.append(make("h2", "", "Publicaciones del estudio"));
       groups.forEach(group => {
-        const items = group.items.map(item => ({ url: item.url, caption: item.title }));
+        const items = group.items.map(item => ({ url: item.url, poster: item.poster, caption: item.title }));
         if (items.length) section.append(shelf(group.title, items, "external"));
       });
       return section;

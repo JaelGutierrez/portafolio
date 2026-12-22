@@ -81,7 +81,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "cenit-studios", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
-    cover: "", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
+    cover: "media/cenit/dia-1.jpg", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
     paragraphs: ["Colaboré con Cenit Studios en distintos proyectos audiovisuales. Mi participación incluyó iluminación, efectos visuales, trabajo detrás de cámaras y dirección de VFX."],
     tags: ["VFX", "Dirección de VFX", "Iluminación", "Detrás de cámaras"],
     caseStudy: {
@@ -98,15 +98,15 @@ window.PORTFOLIO_PROJECTS = [
     },
     externalGroups: [
       { title: "Publicaciones del estudio", items: [
-        { title: "Publicación compartida", url: "https://www.instagram.com/p/C9V-29IP0Sw/?img_index=1" },
-        { title: "Participación en iluminación", url: "https://www.instagram.com/p/CzFZHYppQtf/" }
+        { title: "Mamá, te extraño · publicación", poster: "media/cenit/corto.jpg", url: "https://www.instagram.com/p/C9V-29IP0Sw/?img_index=1" },
+        { title: "Participación en iluminación", poster: "media/cenit/iluminacion.jpg", url: "https://www.instagram.com/p/CzFZHYppQtf/" }
       ] },
       { title: "Dirección de VFX", items: [
-        { title: "Publicación 1", url: "https://www.instagram.com/cenitestudios/reel/DVPRt6CCc8y/" },
-        { title: "Publicación 2", url: "https://www.instagram.com/cenitestudios/reel/DVZfImLiTzJ/" },
-        { title: "Publicación 3", url: "https://www.instagram.com/cenitestudios/reel/DVewT_SCUr8/" },
-        { title: "Publicación 4", url: "https://www.instagram.com/cenitestudios/reel/DVj5xDDiUQN/" },
-        { title: "Producto final", url: "https://www.instagram.com/cenitestudios/reel/DYDqpyvJoZf/" }
+        { title: "Día 1 de rodaje", poster: "media/cenit/dia-1.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVPRt6CCc8y/" },
+        { title: "Día 2 de rodaje", poster: "media/cenit/dia-2.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVZfImLiTzJ/" },
+        { title: "Día 3 de rodaje", poster: "media/cenit/dia-3.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVewT_SCUr8/" },
+        { title: "Día 4 de rodaje", poster: "media/cenit/dia-4.jpg", url: "https://www.instagram.com/cenitestudios/reel/DVj5xDDiUQN/" },
+        { title: "Producto final", poster: "media/cenit/final.jpg", url: "https://www.instagram.com/cenitestudios/reel/DYDqpyvJoZf/" }
       ] }
     ]
   },
