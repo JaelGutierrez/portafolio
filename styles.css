@@ -969,3 +969,12 @@ dialog {
 .contact-item:has(.copy-contact) .contact-arrow { display:none; }
 .contact-item:has(.copy-contact) .contact-link { min-width:0; }
 .copy-contact { flex:none; margin:0; }
+
+.gallery-jump { display:inline-flex; margin-top:16px; }
+#galeria { scroll-margin-top:100px; }
+.photo-index { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.photo-tile { min-width:0; overflow:hidden; padding:0; border:1px solid var(--line); border-radius:17px; background:#171923; color:var(--text); text-align:left; cursor:pointer; transition:border-color .2s,transform .25s; }
+.photo-tile img { display:block; width:100%; height:clamp(110px,15vw,210px); object-fit:contain; background:#23252b; }
+.photo-tile span { display:block; padding:10px 12px; font-size:14px; font-weight:600; }
+.photo-tile:hover,.photo-tile:focus-visible { border-color:#b8a7ff99; transform:translateY(-3px); }
+@media(max-width:700px) { .photo-index { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } }

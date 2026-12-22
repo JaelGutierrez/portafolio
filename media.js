@@ -269,6 +269,22 @@
       (project.mediaGroups || []).forEach(group => group.items.forEach(item => {
         videos.push({ ...item, type: "video", caption: group.title + " · " + (item.caption || "Video") });
       }));
+      if (photos.length && project.photoIndex) {
+        const index = make("div", "photo-index");
+        index.setAttribute("aria-label", "Vistas de imágenes");
+        photos.forEach((item, position) => {
+          const tile = make("button", "photo-tile");
+          tile.type = "button";
+          const image = make("img");
+          image.src = item.src;
+          image.alt = "";
+          image.loading = "lazy";
+          tile.append(image, make("span", "", item.caption || item.alt || "Imagen"));
+          tile.addEventListener("click", () => open(photos, position, tile));
+          index.append(tile);
+        });
+        section.append(index);
+      }
       if (photos.length) section.append(shelf("Fotos", photos, "image"));
       if (videos.length) section.append(shelf("Videos", videos, "video"));
       return section;

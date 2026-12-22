@@ -66,11 +66,21 @@
     art.setAttribute("aria-hidden", "true");
     const heading = make("div", "project-hero-copy project-width");
     heading.append(make("h1", "", project.title), make("p", "", project.summary));
+    if (project.galleryFirst) {
+      const jump = make("a", "button secondary gallery-jump", "Ver imágenes ↓");
+      jump.href = "#galeria";
+      heading.append(jump);
+    }
     hero.append(art, heading);
     const body = make("div", "project-body project-width");
     const intro = make("section", "project-intro");
     intro.append(make("h2", "", "El proyecto"));
     (project.paragraphs || [project.summary]).forEach(p => intro.append(make("p", "", p)));
+    if (project.galleryFirst) {
+      const gallery = window.PortfolioMedia.render(project);
+      gallery.id = "galeria";
+      body.append(gallery);
+    }
     body.append(intro);
     if (project.caseStudy) {
       const study = project.caseStudy;
@@ -94,7 +104,7 @@
     if (project.preview) body.append(previewCard(project.preview));
 
     if (project.externalGroups) body.append(window.PortfolioMedia.renderExternal(project.externalGroups));
-    if ((project.gallery && project.gallery.length) || (project.mediaGroups && project.mediaGroups.length)) body.append(window.PortfolioMedia.render(project));
+    if (!project.galleryFirst && ((project.gallery && project.gallery.length) || (project.mediaGroups && project.mediaGroups.length))) body.append(window.PortfolioMedia.render(project));
     const index = projects.indexOf(project);
     const pager = make("nav", "project-pager");
     pager.setAttribute("aria-label", "Otros proyectos");
