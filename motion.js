@@ -1,54 +1,96 @@
-/* Movimiento de interfaz sin acceso a sensores del dispositivo. */
+/* Movimiento limitado a las superficies visibles y los elementos interactivos. */
 (() => {
   "use strict";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const coarse = matchMedia("(pointer: coarse)");
   const fine = matchMedia("(pointer: fine)");
-  const root = document.documentElement;
-  let frame = 0, touchX = 0, touchY = 0, targetX = 0, targetY = 0, scroll = 0;
-  let touchStart = null, magnetic = null;
-  const interactive = ".project-card,.panel,.contact-link,.preview-link,.pager-link,.actions .button,.nav-contact";
-  const schedule = () => { if (!frame && !reduced.matches) frame = requestAnimationFrame(update); };
+  const scenes = Array.from(document.querySelectorAll(".hero-scene,.portrait-stage,.project-hero,.page-atmosphere"));
+  const visibleScenes = new Set();
+  const sceneObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) visibleScenes.add(entry.target);
+      else visibleScenes.delete(entry.target);
+    });
+  }, { rootMargin: "80px" }) : null;
+  scenes.forEach(scene => {
+    if (sceneObserver) sceneObserver.observe(scene);
+    else visibleScenes.add(scene);
+  });
+  let frame = 0, x = 0, y = 0, targetX = 0, targetY = 0;
+  let touchX = 0, touchY = 0, touchTargetX = 0, touchTargetY = 0, touchStart = null;
+  let scroll = 0;
+  function schedule() {
+    if (!frame && !reduced.matches) frame = requestAnimationFrame(update);
+  }
   function update() {
     frame = 0;
     if (reduced.matches) return;
-    touchX += (targetX - touchX) * .13;
-    touchY += (targetY - touchY) * .13;
-    root.style.setProperty("--touch-x", touchX.toFixed(3));
-    root.style.setProperty("--touch-y", touchY.toFixed(3));
-    root.style.setProperty("--scroll-depth", scroll.toFixed(2) + "px");
-    if (Math.abs(targetX - touchX) + Math.abs(targetY - touchY) > .003) schedule();
+    x += (targetX - x) * .16;
+    y += (targetY - y) * .16;
+    touchX += (touchTargetX - touchX) * .16;
+    touchY += (touchTargetY - touchY) * .16;
+    visibleScenes.forEach(scene => {
+      scene.style.setProperty("--px", x.toFixed(3));
+      scene.style.setProperty("--py", y.toFixed(3));
+      scene.style.setProperty("--touch-x", touchX.toFixed(3));
+      scene.style.setProperty("--touch-y", touchY.toFixed(3));
+      scene.style.setProperty("--scroll-depth", scroll.toFixed(1) + "px");
+    });
+    if (Math.abs(targetX - x) + Math.abs(targetY - y) +
+        Math.abs(touchTargetX - touchX) + Math.abs(touchTargetY - touchY) > .006) schedule();
   }
-  function scrollUpdate() {
+  function onScroll() {
     scroll = Math.min(window.scrollY, window.innerHeight) * .065;
     schedule();
   }
-  window.addEventListener("scroll", scrollUpdate, { passive: true });
-  scrollUpdate();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (fine.matches) {
+    window.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch" || reduced.matches) return;
+      targetX = (event.clientX / innerWidth - .5) * 2;
+      targetY = (event.clientY / innerHeight - .5) * 2;
+      schedule();
+    }, { passive: true });
+    const reset = () => { targetX = targetY = 0; schedule(); };
+    document.documentElement.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+  }
   document.addEventListener("touchstart", event => {
     if (!coarse.matches || reduced.matches || event.touches.length !== 1) return;
     touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
   }, { passive: true });
   document.addEventListener("touchmove", event => {
     if (!touchStart || event.touches.length !== 1) return;
-    targetX = Math.max(-1, Math.min(1, (event.touches[0].clientX - touchStart.x) / 100));
-    targetY = Math.max(-1, Math.min(1, (event.touches[0].clientY - touchStart.y) / 140));
+    touchTargetX = Math.max(-1, Math.min(1, (event.touches[0].clientX - touchStart.x) / 100));
+    touchTargetY = Math.max(-1, Math.min(1, (event.touches[0].clientY - touchStart.y) / 140));
     schedule();
   }, { passive: true });
   function endTouch() {
+    if (!touchStart) return;
     touchStart = null;
-    targetX = targetY = 0;
+    touchTargetX = touchTargetY = 0;
     schedule();
   }
   document.addEventListener("touchend", endTouch, { passive: true });
   document.addEventListener("touchcancel", endTouch, { passive: true });
 
   if (fine.matches && !reduced.matches) {
-    root.classList.add("magnetic-ready");
+    const quiet = ".nav,.footer,.case-section,.case-fact,.project-intro,.project-hero-copy";
+    const interactive = ".project-card,.panel,.contact-link,.preview-link,.pager-link,.actions .button," + quiet;
     const targets = Array.from(document.querySelectorAll(interactive));
+    const nearby = new Set(targets);
+    const visibility = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) nearby.add(entry.target);
+        else nearby.delete(entry.target);
+      });
+    }, { rootMargin: "40px" }) : null;
+    if (visibility) targets.forEach(el => visibility.observe(el));
+    root.classList.add("magnetic-ready");
     const springs = new Map();
-    let pointer = null, magnetFrame = 0, lastTime = 0;
     const keys = ["x", "y", "rx", "ry"];
+    let magnetic = null, magnetFrame = 0, pointerFrame = 0, lastTime = 0, pending = null;
     function stateFor(el) {
       if (!springs.has(el)) springs.set(el, {
         value: [0, 0, 0, 0], velocity: [0, 0, 0, 0], goal: [0, 0, 0, 0]
@@ -65,7 +107,7 @@
         keys.forEach((key, i) => {
           state.velocity[i] = (state.velocity[i] + (state.goal[i] - state.value[i]) * .17 * dt) * Math.pow(.73, dt);
           state.value[i] += state.velocity[i] * dt;
-          if (Math.abs(state.goal[i] - state.value[i]) > .035 || Math.abs(state.velocity[i]) > .035) settled = false;
+          if (Math.abs(state.goal[i] - state.value[i]) > .04 || Math.abs(state.velocity[i]) > .04) settled = false;
           el.style.setProperty("--mag-" + key, state.value[i].toFixed(2) + (i < 2 ? "px" : "deg"));
         });
         if (!settled) moving = true;
@@ -77,67 +119,61 @@
       if (moving) magnetFrame = requestAnimationFrame(tick);
       else lastTime = 0;
     }
-    function wake() {
-      if (!magnetFrame) magnetFrame = requestAnimationFrame(tick);
-    }
+    function wake() { if (!magnetFrame) magnetFrame = requestAnimationFrame(tick); }
     function release() {
       if (!magnetic) return;
       stateFor(magnetic).goal = [0, 0, 0, 0];
       magnetic = null;
       wake();
     }
-    window.addEventListener("pointermove", event => {
-      if (event.pointerType === "touch" || reduced.matches) return;
-      pointer = { x: event.clientX, y: event.clientY };
-      let target = event.target.closest(interactive);
+    function processPointer() {
+      pointerFrame = 0;
+      if (!pending || reduced.matches) return;
+      const { x, y, target: node } = pending;
+      let target = node.closest(interactive);
       let rect = target ? target.getBoundingClientRect() : null;
       let gap = 0;
       if (!target) {
         let best = 30;
-        targets.forEach(el => {
+        nearby.forEach(el => {
           const box = el.getBoundingClientRect();
-          if (!box.width || !box.height || box.bottom < 0 || box.top > innerHeight) return;
-          const dx = Math.max(box.left - pointer.x, 0, pointer.x - box.right);
-          const dy = Math.max(box.top - pointer.y, 0, pointer.y - box.bottom);
+          const dx = Math.max(box.left - x, 0, x - box.right);
+          const dy = Math.max(box.top - y, 0, y - box.bottom);
           const distance = Math.hypot(dx, dy);
-          if (distance < best) { best = distance; target = el; rect = box; gap = distance; }
+          if (box.width && box.height && distance < best) {
+            best = distance; target = el; rect = box; gap = distance;
+          }
         });
       }
       if (target !== magnetic) release();
       if (!target || !rect || !rect.width || !rect.height) return;
       magnetic = target;
-      const x = Math.max(-1, Math.min(1, (pointer.x - rect.left - rect.width / 2) / (rect.width / 2)));
-      const y = Math.max(-1, Math.min(1, (pointer.y - rect.top - rect.height / 2) / (rect.height / 2)));
+      const nx = Math.max(-1, Math.min(1, (x - rect.left - rect.width / 2) / (rect.width / 2)));
+      const ny = Math.max(-1, Math.min(1, (y - rect.top - rect.height / 2) / (rect.height / 2)));
       const strength = 1 - gap / 40;
-      stateFor(target).goal = [x * 20 * strength, (y * 14 - 5) * strength, -y * 3.5 * strength, x * 4.5 * strength];
+      if (target.matches(quiet)) {
+        const bar = target.matches(".nav,.footer");
+        stateFor(target).goal = [nx * (bar ? 3 : 1.1) * strength, ny * (bar ? 2 : .7) * strength, 0, 0];
+      } else {
+        stateFor(target).goal = [nx * 20 * strength, (ny * 14 - 5) * strength, -ny * 3.5 * strength, nx * 4.5 * strength];
+      }
       wake();
+    }
+    window.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch" || reduced.matches || !(event.target instanceof Element)) return;
+      pending = { x: event.clientX, y: event.clientY, target: event.target };
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(processPointer);
     }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", release);
-    window.addEventListener("blur", release);
-    window.addEventListener("scroll", release, { passive: true });
+    function reset() {
+      pending = null;
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      release();
+    }
+    document.documentElement.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+    window.addEventListener("scroll", reset, { passive: true });
   }
-
-  const floatSelector = [
-    ".hero-copy h1", ".hero-role", ".intro", ".section-title", ".section-head > p",
-    ".panel h3", ".panel p", ".panel-icon", ".title-icon", ".card-title h3", ".card-category",
-    ".project-hero-copy h1", ".project-hero-copy p", ".project-intro h2", ".project-intro p",
-    ".case-section h3", ".case-section p", ".case-fact strong", ".media-shelf h3",
-    ".media-collection h2", ".contact-panel > p", ".contact-link strong", ".contact-link small",
-    ".contact-icon", ".brand", ".nav-links a", ".fan-label", ".fan-play", ".footer span"
-  ].join(",");
-  const floating = Array.from(document.querySelectorAll(floatSelector));
-  const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.target.classList.toggle("float-visible", entry.isIntersecting));
-  }, { rootMargin: "80px" }) : null;
-  floating.forEach((el, index) => {
-    el.classList.add("ambient-float");
-    el.style.setProperty("--float-delay", -(index * .83 % 6).toFixed(2) + "s");
-    el.style.setProperty("--float-duration", (5.2 + index % 5 * .48).toFixed(2) + "s");
-    el.style.setProperty("--float-depth", (.65 + index % 4 * .22).toFixed(2));
-    if (observer) observer.observe(el);
-    else el.classList.add("float-visible");
-  });
-
   document.addEventListener("pointerdown", event => {
     if (reduced.matches || event.pointerType !== "touch" ||
         !event.target.closest("a,button,summary")) return;

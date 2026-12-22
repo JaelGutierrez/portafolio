@@ -187,7 +187,7 @@
   };
   if (nav) {
     updateSound();
-    nav.insertBefore(sound, nav.querySelector(".nav-contact"));
+    nav.insertBefore(sound, nav.querySelector(".nav-socials"));
     sound.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       try { localStorage.setItem("portfolio-sound", soundEnabled ? "on" : "off"); } catch (_) {}
@@ -241,51 +241,6 @@
     if (matchMedia("(pointer: coarse)").matches) playChime();
   });
 
-  if (fine.matches && !reduced.matches) {
-    const root = document.documentElement;
-    const glow = make("div", "cursor-glow");
-    glow.setAttribute("aria-hidden", "true");
-    document.body.prepend(glow);
-    let frame = 0, x = 0, y = 0, targetX = 0, targetY = 0, gx = 0, gy = 0, surface = null;
-    const update = () => {
-      x += (targetX - x) * .09;
-      y += (targetY - y) * .09;
-      const rect = surface ? surface.getBoundingClientRect() : null;
-      root.style.setProperty("--px", x.toFixed(3));
-      root.style.setProperty("--py", y.toFixed(3));
-      glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
-      if (rect && rect.width && rect.height) {
-        surface.style.setProperty("--sx", Math.max(-1, Math.min(1, ((gx - rect.left) / rect.width - .5) * 2)).toFixed(2));
-        surface.style.setProperty("--sy", Math.max(-1, Math.min(1, ((gy - rect.top) / rect.height - .5) * 2)).toFixed(2));
-        surface.style.setProperty("--shine-x", (gx - rect.left) + "px");
-        surface.style.setProperty("--shine-y", (gy - rect.top) + "px");
-      }
-      if (Math.abs(targetX - x) + Math.abs(targetY - y) > .002) frame = requestAnimationFrame(update);
-      else frame = 0;
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    window.addEventListener("pointermove", event => {
-      if (event.pointerType === "touch" || reduced.matches) return;
-      gx = event.clientX; gy = event.clientY;
-      targetX = (gx / window.innerWidth - .5) * 2;
-      targetY = (gy / window.innerHeight - .5) * 2;
-      const nextSurface = event.target.closest(".project-card,.panel,.contact-link,.preview-link,.pager-link,.button,.nav,.case-section,.gallery-image-button");
-      if (surface !== nextSurface) {
-        if (surface) { surface.style.setProperty("--sx", "0"); surface.style.setProperty("--sy", "0"); }
-        surface = nextSurface;
-      }
-      glow.style.opacity = "1";
-      schedule();
-    }, { passive: true });
-    const reset = () => {
-      targetX = targetY = 0;
-      if (surface) { surface.style.setProperty("--sx", "0"); surface.style.setProperty("--sy", "0"); surface = null; }
-      glow.style.opacity = "0";
-      schedule();
-    };
-    document.documentElement.addEventListener("pointerleave", reset);
-    window.addEventListener("blur", reset);
-  }
   if (!reduced.matches && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {

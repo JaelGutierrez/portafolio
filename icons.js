@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const paths = {
+    portfolio: '<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
     user: '<path d="M20 21v-2a7 7 0 0 0-7-7h-2a7 7 0 0 0-7 7v2"/><circle cx="12" cy="6" r="4"/>',
     book: '<path d="M12 7v14M12 7C9 4 5 4 2 5v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2Z"/>',
     hammer: '<path d="m14 4 6 6-2 2-2-2-3 3-3-3 3-3-2-2 2-2 1 1ZM11 13l-7 7a1.4 1.4 0 0 1-2-2l7-7"/>',
