@@ -1,32 +1,33 @@
 (() => {
   "use strict";
   const projects = window.PORTFOLIO_PROJECTS || [];
-  const byId = id => projects.find(project => project.id === id);
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
     if (text !== undefined) el.textContent = text;
     return el;
   };
-  const projectUrl = project => "proyecto.html?id=" + encodeURIComponent(project.id);
-  function cover(project, detail = false) {
-    const feature = detail && project.caseStudy && project.cover;
-    const el = make("div", "cover" + (detail ? " detail-cover" : "") + (feature ? " case-cover" : ""));
+  const icon = name => window.PortfolioIcons ? window.PortfolioIcons.create(name) : make("span");
+  const url = project => "proyecto.html?id=" + encodeURIComponent(project.id);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = window.matchMedia("(pointer: fine)");
+
+  function cover(project, hero = false) {
+    const el = make("div", "cover" + (hero ? " detail-cover" : "") + (hero && project.cover ? " case-cover" : ""));
     el.style.setProperty("--tone", project.tone || "#63558e");
     if (project.cover) {
-      if (feature) {
+      if (hero) {
         const backdrop = make("img", "case-backdrop");
         backdrop.src = project.cover;
         backdrop.alt = "";
         backdrop.setAttribute("aria-hidden", "true");
         el.append(backdrop);
       }
-      const img = make("img");
-      if (feature) img.className = "case-art";
-      img.src = project.cover;
-      img.alt = detail ? "Portada de " + project.title : "";
-      img.loading = detail ? "eager" : "lazy";
-      el.append(img);
+      const art = make("img", hero ? "case-art" : "");
+      art.src = project.cover;
+      art.alt = "";
+      art.loading = hero ? "eager" : "lazy";
+      el.append(art);
     }
     return el;
   }
@@ -35,139 +36,152 @@
     (items || []).forEach(item => el.append(make("span", "", item)));
     return el;
   }
-  let lightbox, lightboxImage, lightboxCaption, lightboxPrev, lightboxNext;
-  let lightboxItems = [], lightboxIndex = 0;
-  function showImage(items, index) {
-    if (!lightbox) {
-      lightbox = make("dialog", "lightbox");
-      lightbox.setAttribute("aria-label", "Galería de imágenes");
-      const frame = make("div", "lightbox-frame");
-      const close = make("button", "lightbox-close", "×");
-      close.type = "button";
-      close.setAttribute("aria-label", "Cerrar imagen");
-      close.addEventListener("click", () => lightbox.close());
-      lightboxImage = make("img");
-      lightboxCaption = make("p", "lightbox-caption");
-      const controls = make("div", "lightbox-controls");
-      lightboxPrev = make("button", "", "←");
-      lightboxNext = make("button", "", "→");
-      lightboxPrev.type = lightboxNext.type = "button";
-      lightboxPrev.setAttribute("aria-label", "Imagen anterior");
-      lightboxNext.setAttribute("aria-label", "Imagen siguiente");
-      lightboxPrev.addEventListener("click", () => displayImage(lightboxIndex - 1));
-      lightboxNext.addEventListener("click", () => displayImage(lightboxIndex + 1));
-      controls.append(lightboxPrev, lightboxCaption, lightboxNext);
-      frame.append(close, lightboxImage, controls);
-      lightbox.append(frame);
-      lightbox.addEventListener("click", event => { if (event.target === lightbox) lightbox.close(); });
-      lightbox.addEventListener("keydown", event => {
-        if (event.key === "ArrowLeft") { event.preventDefault(); displayImage(lightboxIndex - 1); }
-        if (event.key === "ArrowRight") { event.preventDefault(); displayImage(lightboxIndex + 1); }
-      });
-      document.body.append(lightbox);
-    }
-    lightboxItems = items;
-    displayImage(index);
-    lightbox.showModal();
+  function makeButton(label, iconName, className) {
+    const button = make("button", className);
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    button.append(icon(iconName));
+    return button;
   }
-  function displayImage(index) {
-    lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
-    const item = lightboxItems[lightboxIndex];
-    lightboxImage.src = item.src;
-    lightboxImage.alt = item.alt || item.caption || "";
-    lightboxCaption.textContent = (item.caption || "Imagen") + " · " + (lightboxIndex + 1) + " / " + lightboxItems.length;
-    lightboxPrev.disabled = lightboxNext.disabled = lightboxItems.length < 2;
-  }
-  function caseGallery(project) {
+  function imageGallery(project) {
     const section = make("section", "case-gallery");
-    section.append(make("h3", "", "Galería de campaña"));
+    section.append(make("h2", "", "Galería de campaña"));
     const images = project.gallery.filter(item => item.type === "image" && item.src);
     if (images.length) {
+      const viewer = make("div", "inline-viewer glass");
+      viewer.hidden = true;
+      const image = make("img", "viewer-image");
+      const caption = make("p", "viewer-caption");
+      const controls = make("div", "viewer-controls");
+      const previous = makeButton("Imagen anterior", "back", "round-control");
+      const next = makeButton("Imagen siguiente", "next", "round-control");
+      const close = makeButton("Cerrar imagen ampliada", "close", "round-control");
+      controls.append(previous, caption, next, close);
+      viewer.append(image, controls);
+      let current = 0;
+      const buttons = [];
+      const display = index => {
+        current = (index + images.length) % images.length;
+        const item = images[current];
+        image.src = item.src;
+        image.alt = item.alt || item.caption || project.title;
+        caption.textContent = (item.caption || "Imagen") + " · " + (current + 1) + " / " + images.length;
+        buttons.forEach((button, i) => button.setAttribute("aria-expanded", String(i === current)));
+      };
+      const open = index => {
+        viewer.hidden = false;
+        display(index);
+        viewer.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "nearest" });
+        close.focus({ preventScroll: true });
+      };
+      previous.addEventListener("click", () => display(current - 1));
+      next.addEventListener("click", () => display(current + 1));
+      close.addEventListener("click", () => {
+        viewer.hidden = true;
+        buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
+        buttons[current].focus({ preventScroll: true });
+      });
+      viewer.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); display(current - 1); }
+        if (event.key === "ArrowRight") { event.preventDefault(); display(current + 1); }
+        if (event.key === "Escape") close.click();
+      });
       const track = make("div", "gallery-track");
-      track.setAttribute("aria-label", "Imágenes de campaña");
       images.forEach((item, index) => {
         const figure = make("figure");
         const button = make("button", "gallery-image-button");
         button.type = "button";
         button.setAttribute("aria-label", "Ampliar " + (item.caption || "imagen"));
-        const img = make("img");
-        img.src = item.src;
-        img.alt = item.alt || item.caption || project.title;
-        img.loading = "lazy";
-        button.append(img);
-        button.addEventListener("click", () => showImage(images, index));
+        button.setAttribute("aria-expanded", "false");
+        const thumb = make("img");
+        thumb.src = item.src;
+        thumb.alt = item.alt || item.caption || project.title;
+        thumb.loading = "lazy";
+        button.append(thumb);
+        button.addEventListener("click", () => open(index));
+        buttons.push(button);
         figure.append(button);
         if (item.caption) figure.append(make("figcaption", "", item.caption));
         track.append(figure);
       });
-      const controls = make("div", "gallery-controls");
-      const prev = make("button", "", "←");
-      const next = make("button", "", "→");
-      prev.type = next.type = "button";
-      prev.setAttribute("aria-label", "Desplazar galería hacia atrás");
-      next.setAttribute("aria-label", "Desplazar galería hacia adelante");
-      const move = direction => track.scrollBy({
-        left: direction * track.clientWidth * .8,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-      });
-      prev.addEventListener("click", () => move(-1));
-      next.addEventListener("click", () => move(1));
-      const update = () => {
-        prev.disabled = track.scrollLeft <= 1;
-        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-      };
-      track.addEventListener("scroll", update, { passive: true });
-      requestAnimationFrame(update);
-      controls.append(prev, next);
-      section.append(track, controls);
+      track.tabIndex = 0;
+      track.setAttribute("aria-label", "Imágenes de la galería");
+      section.append(track);
+      if (images.length > 1) {
+        const controls = make("div", "gallery-controls");
+        const back = makeButton("Desplazar galería hacia atrás", "back", "round-control");
+        const forward = makeButton("Desplazar galería hacia adelante", "next", "round-control");
+        const move = direction => track.scrollBy({
+          left: direction * track.clientWidth * .8,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+        });
+        back.addEventListener("click", () => move(-1));
+        forward.addEventListener("click", () => move(1));
+        controls.append(back, forward);
+        section.append(controls);
+      }
+      section.append(viewer);
     }
-    project.gallery.filter(item => item.type === "video" && item.src).forEach(item => {
-      const figure = make("figure", "case-video");
-      const video = make("video");
-      video.src = item.src;
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "none";
-      if (item.poster) video.poster = item.poster;
-      figure.append(video);
-      if (item.caption) figure.append(make("figcaption", "", item.caption));
-      section.append(figure);
+    (project.gallery || []).filter(item => item.type === "video" && item.src).forEach(item => {
+      section.append(videoFigure(item, "case-video"));
     });
     return section;
   }
+  function videoFigure(item, className) {
+    const figure = make("figure", className);
+    const video = make("video");
+    video.src = item.src;
+    if (item.poster) video.poster = item.poster;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.setAttribute("aria-label", item.caption || "Video del proyecto");
+    figure.append(video);
+    if (item.caption) figure.append(make("figcaption", "", item.caption));
+    return figure;
+  }
   function groupedVideos(groups) {
     const section = make("section", "grouped-videos");
-    section.append(make("h3", "", "Piezas audiovisuales"));
+    section.append(make("h2", "", "Piezas audiovisuales"));
     groups.forEach(group => {
       const block = make("section", "video-group");
-      block.append(make("h4", "", group.title));
+      block.append(make("h3", "", group.title));
       const grid = make("div", "video-grid " + (group.format === "vertical" ? "vertical" : "horizontal"));
-      group.items.forEach(item => {
-        const figure = make("figure");
-        const video = make("video");
-        video.src = item.src;
-        video.poster = item.poster;
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "none";
-        video.setAttribute("aria-label", item.caption);
-        figure.append(video, make("figcaption", "", item.caption));
-        grid.append(figure);
-      });
+      group.items.forEach(item => grid.append(videoFigure(item, "video-figure")));
       block.append(grid);
       section.append(block);
     });
     return section;
   }
-  function detailContent(project, inDialog) {
-    const fragment = document.createDocumentFragment();
-    fragment.append(cover(project, true));
-    const copy = make("div", "dialog-copy");
-    copy.append(make("div", "eyebrow", project.category));
-    const title = make("h2", "", project.title);
-    if (inDialog) title.id = "dialog-title";
-    copy.append(title);
-    (project.paragraphs || [project.summary]).forEach(p => copy.append(make("p", "", p)));
+  function previewCard(preview) {
+    const link = make("a", "preview-link glass");
+    link.href = preview.href;
+    if (preview.thumbnail) {
+      const thumbnail = make("img", "preview-thumbnail");
+      thumbnail.src = preview.thumbnail;
+      thumbnail.alt = "";
+      thumbnail.loading = "lazy";
+      link.append(thumbnail);
+    }
+    const label = make("div");
+    label.append(make("strong", "", preview.title), make("p", "", preview.description));
+    const arrow = make("span", "preview-arrow");
+    arrow.append(icon("arrow"));
+    link.append(label, arrow);
+    return link;
+  }
+  function renderProject(project, container) {
+    const hero = make("section", "project-hero");
+    const art = cover(project, true);
+    art.setAttribute("aria-hidden", "true");
+    const heading = make("div", "project-hero-copy project-width");
+    heading.append(make("h1", "", project.title), make("p", "", project.summary));
+    hero.append(art, heading);
+    const body = make("div", "project-body project-width");
+    const intro = make("section", "project-intro");
+    intro.append(make("h2", "", "El proyecto"));
+    (project.paragraphs || [project.summary]).forEach(p => intro.append(make("p", "", p)));
+    body.append(intro);
     if (project.caseStudy) {
       const study = project.caseStudy;
       const facts = make("div", "case-facts");
@@ -177,165 +191,174 @@
           cell.append(make("small", "", fact.label), make("strong", "", fact.value));
           facts.append(cell);
         });
-      copy.append(facts);
+      body.append(facts);
       const sections = make("div", "case-sections");
-      (study.sections || []).forEach(section => {
-        const block = make("section");
-        block.append(make("h3", "", section.heading), make("p", "", section.text));
+      (study.sections || []).forEach(item => {
+        const block = make("section", "case-section glass");
+        block.append(make("h3", "", item.heading), make("p", "", item.text));
         sections.append(block);
       });
-      copy.append(sections);
+      body.append(sections);
     }
-    copy.append(tags(project.tags));
-    if (project.preview) {
-      const preview = make("a", "preview-link glass");
-      preview.href = project.preview.href;
-      if (project.preview.thumbnail) {
-        const thumbnail = make("img", "preview-thumbnail");
-        thumbnail.src = project.preview.thumbnail;
-        thumbnail.alt = "";
-        thumbnail.loading = "lazy";
-        preview.append(thumbnail);
-      }
-      const label = make("div");
-      label.append(make("small", "eyebrow", "Vista previa"), make("strong", "", project.preview.title),
-        make("p", "", project.preview.description));
-      preview.append(label, make("span", "preview-arrow", "↗"));
-      copy.append(preview);
-    }
-    if (project.mediaGroups && project.mediaGroups.length) {
-      copy.append(groupedVideos(project.mediaGroups));
-    } else if (project.caseStudy && project.gallery && project.gallery.length) {
-      copy.append(caseGallery(project));
-    } else if (project.gallery && project.gallery.length) {
-      const gallery = make("div", "gallery");
-      project.gallery.forEach(item => {
-        if (!item.src || !["image", "video"].includes(item.type)) return;
-        const figure = make("figure");
-        const media = make(item.type === "video" ? "video" : "img");
-        media.src = item.src;
-        if (item.type === "video") {
-          media.controls = true;
-          media.playsInline = true;
-          media.preload = "none";
-          if (item.poster) media.poster = item.poster;
-        } else {
-          media.alt = item.alt || item.caption || project.title;
-          media.loading = "lazy";
-        }
-        figure.append(media);
-        if (item.caption) figure.append(make("figcaption", "", item.caption));
-        gallery.append(figure);
-      });
-      copy.append(gallery);
-    }
-    if (inDialog) {
-      const link = make("a", "detail-link", "Abrir página del proyecto ↗");
-      link.href = projectUrl(project);
-      copy.append(link);
-    }
-    fragment.append(copy);
-    return fragment;
+    body.append(tags(project.tags));
+    if (project.preview) body.append(previewCard(project.preview));
+    if (project.mediaGroups) body.append(groupedVideos(project.mediaGroups));
+    if (project.gallery && project.gallery.length) body.append(imageGallery(project));
+    const index = projects.indexOf(project);
+    const pager = make("nav", "project-pager");
+    pager.setAttribute("aria-label", "Otros proyectos");
+    [
+      [projects[(index - 1 + projects.length) % projects.length], "Anterior", "back"],
+      [projects[(index + 1) % projects.length], "Siguiente", "next"]
+    ].forEach(([item, label, glyph]) => {
+      const link = make("a", "pager-link glass");
+      link.href = url(item);
+      const text = make("span");
+      text.append(make("small", "", label), make("strong", "", item.title));
+      link.append(icon(glyph), text);
+      pager.append(link);
+    });
+    body.append(pager);
+    container.append(hero, body);
   }
+
   const grid = document.getElementById("project-grid");
-  const dialog = document.getElementById("project-dialog");
   if (grid) {
     projects.forEach((project, index) => {
       const card = make("a", "project-card");
-      card.href = projectUrl(project);
+      card.href = url(project);
       const art = cover(project);
       art.append(make("span", "cover-number", String(index + 1).padStart(2, "0")));
-      card.append(art);
       const copy = make("div", "card-copy");
-      copy.append(make("small", "", project.category));
       const row = make("div", "card-title");
-      row.append(make("h3", "", project.title), make("span", "", "↗"));
-      copy.append(row);
-      card.append(copy);
-      card.addEventListener("click", event => {
-        if (!dialog || typeof dialog.showModal !== "function" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const content = document.getElementById("dialog-content");
-        content.replaceChildren(detailContent(project, true));
-        dialog.showModal();
-        dialog.scrollTop = 0;
-        document.body.style.overflow = "hidden";
-      });
+      row.append(make("h3", "", project.title), icon("arrow"));
+      copy.append(row, make("p", "card-category", project.category));
+      card.append(art, copy);
       grid.append(card);
-    });
-  }
-  if (dialog) {
-    dialog.querySelector(".close").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", event => {
-      if (event.target === dialog) {
-        const r = dialog.getBoundingClientRect();
-        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-      }
-    });
-    dialog.addEventListener("close", () => {
-      dialog.querySelectorAll("video").forEach(video => video.pause());
-      document.body.style.overflow = "";
     });
   }
   const standalone = document.getElementById("standalone-project");
   if (standalone) {
-    const project = byId(new URLSearchParams(location.search).get("id"));
+    const project = projects.find(item => item.id === new URLSearchParams(location.search).get("id"));
     if (project) {
       document.title = project.title + " — Jael Gutierrez";
-      standalone.append(detailContent(project, false));
+      renderProject(project, standalone);
     } else {
-      const copy = make("div", "dialog-copy");
-      copy.append(make("h2", "", "Proyecto no encontrado"));
-      const link = make("a", "back-link", "← Volver a proyectos");
+      const message = make("div", "project-width missing-project");
+      const link = make("a", "button secondary", "Volver a proyectos");
       link.href = "index.html#proyectos";
-      copy.append(link);
-      standalone.append(copy);
+      message.append(make("h1", "", "Proyecto no encontrado"), link);
+      standalone.append(message);
     }
   }
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+
   const images = window.HERO_IMAGES || {};
   const scene = document.querySelector(".scene-image");
   const stage = document.querySelector(".portrait-stage");
-  if (scene && images.background) {
-    const image = new Image();
-    image.onload = () => {
-      image.className = "scene-photo";
-      image.alt = "";
-      scene.append(image);
+  function loadHero(src, target, className, alt, loadedClass) {
+    if (!src || !target) return;
+    const img = new Image();
+    img.onload = () => {
+      img.className = className;
+      img.alt = alt;
+      target.append(img);
+      if (loadedClass) target.classList.add(loadedClass);
     };
-    image.src = images.background;
+    img.src = src;
   }
-  if (stage && images.portrait) {
-    const image = new Image();
-    image.onload = () => {
-      image.className = "portrait-photo";
-      image.alt = "Retrato de Jael Gutierrez";
-      stage.append(image);
-      stage.classList.add("has-portrait");
-    };
-    image.src = images.portrait;
+  loadHero(images.background, scene, "scene-photo", "");
+  loadHero(images.portrait, stage, "portrait-photo", "Retrato de Jael Gutierrez", "has-portrait");
+
+  const menu = document.querySelector(".mobile-menu");
+  if (menu) {
+    menu.addEventListener("click", event => { if (event.target.closest("a")) menu.open = false; });
+    document.addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false; });
+    menu.addEventListener("keydown", event => { if (event.key === "Escape") menu.open = false; });
   }
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const fine = window.matchMedia("(pointer: fine)");
+  document.addEventListener("play", event => {
+    if (event.target.tagName === "VIDEO") {
+      document.querySelectorAll("video").forEach(video => { if (video !== event.target) video.pause(); });
+    }
+  }, true);
+
+  // Sonido breve, disponible después de una interacción del visitante.
+  let soundEnabled = true, audioContext, lastSound = 0;
+  try { soundEnabled = localStorage.getItem("portfolio-sound") !== "off"; } catch (_) {}
+  const nav = document.querySelector(".nav");
+  const sound = makeButton("Silenciar sonidos", "sound", "sound-toggle");
+  const updateSound = () => {
+    sound.replaceChildren(icon(soundEnabled ? "sound" : "mute"));
+    sound.setAttribute("aria-pressed", String(soundEnabled));
+    sound.setAttribute("aria-label", soundEnabled ? "Silenciar sonidos" : "Activar sonidos");
+    sound.title = soundEnabled ? "Silenciar sonidos" : "Activar sonidos";
+  };
+  if (nav) {
+    updateSound();
+    nav.insertBefore(sound, nav.querySelector(".nav-contact"));
+    sound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem("portfolio-sound", soundEnabled ? "on" : "off"); } catch (_) {}
+      updateSound();
+      if (soundEnabled) unlockAudio();
+    });
+  }
+  function unlockAudio() {
+    if (!soundEnabled) return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    try {
+      if (!audioContext) audioContext = new Audio();
+      if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+    } catch (_) {}
+  }
+  document.addEventListener("pointerdown", event => { if (event.isTrusted) unlockAudio(); }, { passive: true });
+  document.addEventListener("keydown", event => { if (event.isTrusted) unlockAudio(); });
+  document.addEventListener("pointerover", event => {
+    if (!fine.matches || event.pointerType === "touch" || !soundEnabled || !audioContext || audioContext.state !== "running") return;
+    const target = event.target.closest("a,button,summary");
+    if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+    const now = performance.now();
+    if (now - lastSound < 130) return;
+    lastSound = now;
+    const time = audioContext.currentTime;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(850, time);
+    oscillator.frequency.exponentialRampToValueAtTime(1120, time + .055);
+    gain.gain.setValueAtTime(.0001, time);
+    gain.gain.exponentialRampToValueAtTime(.014, time + .008);
+    gain.gain.exponentialRampToValueAtTime(.0001, time + .075);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(time);
+    oscillator.stop(time + .08);
+    oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+  });
+
   if (fine.matches && !reduced.matches) {
     const root = document.documentElement;
     const glow = make("div", "cursor-glow");
     glow.setAttribute("aria-hidden", "true");
     document.body.prepend(glow);
-    let frame = 0, x = 0, y = 0, targetX = 0, targetY = 0;
-    let gx = 0, gy = 0;
+    let frame = 0, x = 0, y = 0, targetX = 0, targetY = 0, gx = 0, gy = 0, surface = null;
     const update = () => {
       x += (targetX - x) * .09;
       y += (targetY - y) * .09;
+      const rect = surface ? surface.getBoundingClientRect() : null;
       root.style.setProperty("--px", x.toFixed(3));
       root.style.setProperty("--py", y.toFixed(3));
       glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
-      if (Math.abs(targetX - x) + Math.abs(targetY - y) > .002) {
-        frame = requestAnimationFrame(update);
-      } else {
-        frame = 0;
+      if (rect && rect.width && rect.height) {
+        surface.style.setProperty("--sx", Math.max(-1, Math.min(1, ((gx - rect.left) / rect.width - .5) * 2)).toFixed(2));
+        surface.style.setProperty("--sy", Math.max(-1, Math.min(1, ((gy - rect.top) / rect.height - .5) * 2)).toFixed(2));
+        surface.style.setProperty("--shine-x", (gx - rect.left) + "px");
+        surface.style.setProperty("--shine-y", (gy - rect.top) + "px");
       }
+      if (Math.abs(targetX - x) + Math.abs(targetY - y) > .002) frame = requestAnimationFrame(update);
+      else frame = 0;
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     window.addEventListener("pointermove", event => {
@@ -343,22 +366,33 @@
       gx = event.clientX; gy = event.clientY;
       targetX = (gx / window.innerWidth - .5) * 2;
       targetY = (gy / window.innerHeight - .5) * 2;
+      const nextSurface = event.target.closest(".project-card,.panel,.contact-link,.preview-link,.pager-link,.button,.nav,.case-section,.gallery-image-button");
+      if (surface !== nextSurface) {
+        if (surface) { surface.style.setProperty("--sx", "0"); surface.style.setProperty("--sy", "0"); }
+        surface = nextSurface;
+      }
       glow.style.opacity = "1";
       schedule();
-    }, { passive:true });
+    }, { passive: true });
     const reset = () => {
-      targetX = 0; targetY = 0;
+      targetX = targetY = 0;
+      if (surface) { surface.style.setProperty("--sx", "0"); surface.style.setProperty("--sy", "0"); surface = null; }
       glow.style.opacity = "0";
       schedule();
     };
     document.documentElement.addEventListener("pointerleave", reset);
     window.addEventListener("blur", reset);
-    document.addEventListener("pointermove", event => {
-      const surface = event.target.closest(".glass,.button,.project-card,.nav-contact");
-      if (!surface) return;
-      const rect = surface.getBoundingClientRect();
-      surface.style.setProperty("--shine-x", (event.clientX - rect.left) + "px");
-      surface.style.setProperty("--shine-y", (event.clientY - rect.top) + "px");
-    }, { passive:true });
+  }
+  if (!reduced.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .06 });
+    document.querySelectorAll(".section-head,.project-card,.panel,.contact-panel,.case-fact,.case-section,.case-gallery,.video-group,.preview-link,.project-pager")
+      .forEach(el => { el.classList.add("will-reveal"); observer.observe(el); });
   }
 })();
