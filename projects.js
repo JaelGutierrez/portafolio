@@ -115,21 +115,30 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "mockups", title: "Diseño y mockups", category: "Diseño gráfico", tone: "#76604e",
-    cover: "", summary: "Diseño gráfico, mockups y piezas promocionales para proyectos personales, marcas emergentes y la universidad.",
-    paragraphs: ["Desarrollé diseños y presentaciones visuales en Photoshop para proyectos personales, marcas emergentes y trabajos universitarios."],
+    cover: "media/mockups/smoothblend.jpg", summary: "Diseño gráfico, mockups y piezas promocionales para proyectos personales, marcas emergentes y la universidad.",
+    paragraphs: ["Desarrollé diseños y presentaciones visuales principalmente en Photoshop. La selección reúne propuestas de producto y ejercicios gráficos universitarios."],
     tags: ["Photoshop", "Composición", "Tipografía", "Mockups", "Promocionales"],
     caseStudy: {
       role: "Diseño gráfico y creación de mockups",
       facts: [
         { label: "Herramienta principal", value: "Photoshop" },
-        { label: "Producción", value: "NOVE 999 y Aether" }
+        { label: "Producción", value: "NOVE 999 y Gothic Aether" }
       ],
       sections: [
-        { heading: "Diseño y presentación", text: "Trabajé composiciones, tipografía y simulaciones de bordado para presentar diseños de gorras mediante mockups. También preparé piezas promocionales." },
-        { heading: "Proyectos realizados", text: "El modelo 999 de mi marca NOVE y el modelo básico de la marca emergente Aether llegaron a producirse. La selección incluye también propuestas personales y universitarias." }
+        { heading: "Diseño y presentación", text: "Trabajé composiciones, tipografía y simulaciones de bordado para presentar diseños de producto mediante mockups. También preparé piezas promocionales." },
+        { heading: "NOVE 999", text: "Diseñé la gorra 999 de mi marca NOVE y preparé sus vistas de presentación. El modelo llegó a producirse." },
+        { heading: "Gothic Aether", text: "La marca proporcionó los recursos visuales. Mi trabajo consistió en integrarlos en una propuesta y entregar la presentación del diseño. Gothic fue el modelo que llegó a producirse." },
+        { heading: "Ejercicios universitarios", text: "Collage y SmoothBlend forman parte de mis trabajos de composición y presentación gráfica realizados en la universidad." }
       ]
     },
-    gallery: []
+    gallery: [
+      { type: "image", src: "media/mockups/nove-vistas.jpg", alt: "Vistas del diseño NOVE 999", caption: "NOVE 999 · vistas" },
+      { type: "image", src: "media/mockups/nove-frente.jpg", alt: "Vista frontal de la gorra 999", caption: "NOVE 999 · frente" },
+      { type: "image", src: "media/mockups/nove-mockup.jpg", alt: "Mockup de la gorra 999", caption: "NOVE 999 · mockup" },
+      { type: "image", src: "media/mockups/aether-gothic.jpg", alt: "Mockup de la prenda Gothic Aether", caption: "Aether · Gothic" },
+      { type: "image", src: "media/mockups/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Universidad · Collage" },
+      { type: "image", src: "media/mockups/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "Universidad · SmoothBlend" }
+    ]
   },
   {
     id: "fusion-print", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
@@ -148,5 +157,31 @@ window.PORTFOLIO_PROJECTS = [
     cover: "", summary: "Imágenes y videos personalizados desde cero para marcas y negocios.",
     paragraphs: ["Creación de imágenes y videos con IA, personalizados desde cero para marcas y negocios."],
     tags: ["Generación de imagen", "Video con IA"], gallery: []
+  },
+  {
+    id: "proyectos-academicos", title: "Proyectos académicos", category: "VFX y simulación", tone: "#566681",
+    cover: "media/academico-vfx/practica-1.jpg",
+    summary: "Selección de prácticas universitarias de composición visual y simulación dinámica.",
+    paragraphs: ["Durante la universidad trabajé ejercicios de composición de efectos visuales y dinámicas. Esta selección reúne resultados de esas prácticas."],
+    tags: ["Composición visual", "VFX", "Dinámicas", "Simulación"],
+    caseStudy: {
+      role: "Prácticas universitarias",
+      facts: [{ label: "Áreas", value: "Composición y dinámicas" }],
+      sections: [
+        { heading: "Composición de efectos visuales", text: "Ejercicios de integración de personajes y fondos mediante composición visual. Las piezas muestran distintas escenas de la práctica." },
+        { heading: "Simulación dinámica", text: "Prácticas de movimiento, fractura y colisión de objetos para explorar su comportamiento en una escena." }
+      ]
+    },
+    mediaGroups: [
+      { title: "Composición visual", items: Array.from({ length: 4 }, (_, i) => ({
+        src: "media/academico-vfx/practica-" + (i + 1) + ".mp4",
+        poster: "media/academico-vfx/practica-" + (i + 1) + ".jpg",
+        caption: "Escena " + (i + 1)
+      })) },
+      { title: "Dinámicas", items: [
+        { src: "media/academico-vfx/simulacion-fractura.mp4", poster: "media/academico-vfx/simulacion-fractura.jpg", caption: "Fractura de esfera" },
+        { src: "media/academico-vfx/simulacion-cubos.mp4", poster: "media/academico-vfx/simulacion-cubos.jpg", caption: "Colisión de cubos" }
+      ] }
+    ]
   }
 ];
