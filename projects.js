@@ -81,9 +81,34 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "cenit-studios", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
-    cover: "", summary: "Colaboración como director de VFX en proyectos del estudio.",
-    paragraphs: ["Colaboré como director de VFX en varios proyectos de Cenit Studios."],
-    tags: ["VFX", "Dirección"], gallery: []
+    cover: "", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
+    paragraphs: ["Colaboré con Cenit Studios en distintos proyectos audiovisuales. Mi participación incluyó iluminación, efectos visuales, trabajo detrás de cámaras y dirección de VFX."],
+    tags: ["VFX", "Dirección de VFX", "Iluminación", "Detrás de cámaras"],
+    caseStudy: {
+      role: "Director de VFX y colaborador audiovisual",
+      facts: [
+        { label: "Áreas", value: "VFX e iluminación" },
+        { label: "Material público", value: "7 publicaciones" }
+      ],
+      sections: [
+        { heading: "Iluminación", text: "Participé en la iluminación de una de las producciones compartidas en la galería." },
+        { heading: "Dirección de VFX", text: "En una producción realizada durante varios días participé como director de VFX. Las publicaciones de proceso y el producto final se enlazan abajo." },
+        { heading: "Colaboración en el set", text: "También colaboré en efectos visuales y detrás de cámaras en trabajos del estudio, incluidos proyectos realizados durante la universidad." }
+      ]
+    },
+    externalGroups: [
+      { title: "Publicaciones del estudio", items: [
+        { title: "Publicación compartida", url: "https://www.instagram.com/p/C9V-29IP0Sw/?img_index=1" },
+        { title: "Participación en iluminación", url: "https://www.instagram.com/p/CzFZHYppQtf/" }
+      ] },
+      { title: "Dirección de VFX", items: [
+        { title: "Publicación 1", url: "https://www.instagram.com/cenitestudios/reel/DVPRt6CCc8y/" },
+        { title: "Publicación 2", url: "https://www.instagram.com/cenitestudios/reel/DVZfImLiTzJ/" },
+        { title: "Publicación 3", url: "https://www.instagram.com/cenitestudios/reel/DVewT_SCUr8/" },
+        { title: "Publicación 4", url: "https://www.instagram.com/cenitestudios/reel/DVj5xDDiUQN/" },
+        { title: "Producto final", url: "https://www.instagram.com/cenitestudios/reel/DYDqpyvJoZf/" }
+      ] }
+    ]
   },
   {
     id: "mockups", title: "Diseño y mockups", category: "Diseño gráfico", tone: "#76604e",

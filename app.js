@@ -153,6 +153,66 @@
     });
     return section;
   }
+  function externalPublications(groups) {
+    const section = make("section", "external-publications");
+    section.append(make("h2", "", "Publicaciones"));
+    const preview = make("div", "publication-preview glass");
+    preview.hidden = true;
+    const previewTitle = make("strong");
+    const close = makeButton("Cerrar vista previa", "close", "round-control");
+    const header = make("div", "publication-preview-header");
+    header.append(previewTitle, close);
+    const frame = make("iframe");
+    frame.title = "Vista previa de Instagram";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    const fallback = make("a", "publication-fallback", "Abrir en Instagram ↗");
+    fallback.target = "_blank";
+    fallback.rel = "noopener noreferrer";
+    preview.append(header, frame, fallback);
+    let activeButton;
+    close.addEventListener("click", () => {
+      preview.hidden = true;
+      frame.removeAttribute("src");
+      if (activeButton) {
+        activeButton.setAttribute("aria-expanded", "false");
+        activeButton.focus({ preventScroll: true });
+      }
+      activeButton = null;
+    });
+    groups.forEach(group => {
+      const block = make("section", "publication-group");
+      block.append(make("h3", "", group.title));
+      const grid = make("div", "publication-grid");
+      group.items.forEach(item => {
+        const card = make("div", "publication-card glass");
+        const button = make("button", "publication-open");
+        button.type = "button";
+        button.setAttribute("aria-expanded", "false");
+        button.append(icon("instagram"), make("strong", "", item.title), make("span", "", "Vista previa"));
+        button.addEventListener("click", () => {
+          if (activeButton) activeButton.setAttribute("aria-expanded", "false");
+          activeButton = button;
+          button.setAttribute("aria-expanded", "true");
+          previewTitle.textContent = item.title;
+          const address = new URL(item.url);
+          frame.src = address.origin + address.pathname.replace(/\/$/, "") + "/embed/";
+          fallback.href = item.url;
+          preview.hidden = false;
+          preview.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "nearest" });
+        });
+        const link = make("a", "publication-link", "Ver en Instagram ↗");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        card.append(button, link);
+        grid.append(card);
+      });
+      block.append(grid);
+      section.append(block);
+    });
+    section.append(preview);
+    return section;
+  }
   function previewCard(preview) {
     const link = make("a", "preview-link glass");
     link.href = preview.href;
@@ -203,6 +263,7 @@
     body.append(tags(project.tags));
     if (project.preview) body.append(previewCard(project.preview));
     if (project.mediaGroups) body.append(groupedVideos(project.mediaGroups));
+    if (project.externalGroups) body.append(externalPublications(project.externalGroups));
     if (project.gallery && project.gallery.length) body.append(imageGallery(project));
     const index = projects.indexOf(project);
     const pager = make("nav", "project-pager");
