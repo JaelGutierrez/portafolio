@@ -77,7 +77,7 @@
 
   if (fine.matches && !reduced.matches) {
     const quiet = ".nav,.footer,.case-section,.case-fact,.project-intro,.project-hero-copy";
-    const interactive = ".project-card,.panel,.contact-link,.preview-link,.pager-link,.actions .button," + quiet;
+    const interactive = ".panel,.contact-link,.preview-link,.pager-link,.actions .button," + quiet;
     const targets = Array.from(document.querySelectorAll(interactive));
     const nearby = new Set(targets);
     const visibility = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
@@ -174,6 +174,118 @@
     window.addEventListener("blur", reset);
     window.addEventListener("scroll", reset, { passive: true });
   }
+  /* Las tarjetas responden a la proximidad del cursor con un resorte propio. */
+  const cards = Array.from(document.querySelectorAll(".project-card"));
+  const impacts = Array.from(document.querySelectorAll(".project-card,.actions .button,.pager-link"));
+  const field = cards.map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, rect: null }));
+  const bounce = impacts.map(el => ({ el, y: 0, velocity: 0, lastTop: null }));
+  let fieldFrame = 0, physicsTime = 0, cursor = null, scrollFrame = 0, lastScroll = scrollY;
+  function measure() {
+    field.forEach(item => { item.rect = item.el.getBoundingClientRect(); });
+  }
+  function wakePhysics() {
+    if (!fieldFrame && !reduced.matches) fieldFrame = requestAnimationFrame(physics);
+  }
+  function physics(time) {
+    fieldFrame = 0;
+    const dt = physicsTime ? Math.min(2, Math.max(.5, (time - physicsTime) / 16.67)) : 1;
+    physicsTime = time;
+    let moving = false;
+    field.forEach(item => {
+      const box = item.rect;
+      item.gx = item.gy = 0;
+      if (cursor && box && box.width && box.bottom > 0 && box.top < innerHeight) {
+        const dx = cursor.x - (box.left + box.right) / 2;
+        const dy = cursor.y - (box.top + box.bottom) / 2;
+        const edge = Math.hypot(Math.max(box.left - cursor.x, 0, cursor.x - box.right),
+          Math.max(box.top - cursor.y, 0, cursor.y - box.bottom));
+        const strength = Math.max(0, 1 - edge / 105);
+        item.gx = Math.max(-1, Math.min(1, dx / (box.width / 2))) * 17 * strength;
+        item.gy = Math.max(-1, Math.min(1, dy / (box.height / 2))) * 13 * strength;
+      }
+      item.vx = (item.vx + (item.gx - item.x) * .14 * dt) * Math.pow(.76, dt);
+      item.vy = (item.vy + (item.gy - item.y) * .14 * dt) * Math.pow(.76, dt);
+      item.x += item.vx * dt; item.y += item.vy * dt;
+      if (Math.abs(item.x - item.gx) + Math.abs(item.y - item.gy) + Math.abs(item.vx) + Math.abs(item.vy) > .12) moving = true;
+      item.el.style.setProperty("--field-x", item.x.toFixed(2) + "px");
+      item.el.style.setProperty("--field-y", item.y.toFixed(2) + "px");
+    });
+    bounce.forEach(item => {
+      item.velocity = (item.velocity - item.y * .19 * dt) * Math.pow(.72, dt);
+      item.y += item.velocity * dt;
+      if (Math.abs(item.y) + Math.abs(item.velocity) > .1) {
+        moving = true;
+        item.el.style.setProperty("--impact-y", item.y.toFixed(2) + "px");
+      } else {
+        item.y = item.velocity = 0;
+        item.el.style.removeProperty("--impact-y");
+      }
+    });
+    if (moving) wakePhysics();
+    else physicsTime = 0;
+  }
+  if (!reduced.matches) {
+    measure();
+    if (fine.matches) {
+      window.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        cursor = { x: event.clientX, y: event.clientY };
+        wakePhysics();
+      }, { passive: true });
+      const clear = () => { cursor = null; wakePhysics(); };
+      document.documentElement.addEventListener("pointerleave", clear);
+      window.addEventListener("blur", clear);
+    }
+    window.addEventListener("resize", measure, { passive: true });
+    window.addEventListener("load", measure, { once: true });
+    if ("ResizeObserver" in window) {
+      const sizes = new ResizeObserver(measure);
+      cards.forEach(el => sizes.observe(el));
+    }
+  }
+  /* Rebote al alcanzar los límites del desplazamiento. */
+  const mobileBlur = coarse.matches ? Array.from(document.querySelectorAll(".project-card,.panel,.case-section,.case-fact")) : [];
+  let wasTop = scrollY <= 1, wasBottom = false, settleTimer = 0, scrollSpeed = 0;
+  function scrollPhysics() {
+    scrollFrame = 0;
+    const y = scrollY, max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const top = y <= 1, bottom = y >= max - 2;
+    const hit = (!wasTop && top) || (!wasBottom && bottom);
+    if (hit && !reduced.matches && max > 0) {
+      const direction = top ? 1 : -1;
+      bounce.forEach(item => {
+        const box = item.el.getBoundingClientRect();
+        if (box.bottom > 0 && box.top < innerHeight) item.velocity = direction * (3 + Math.min(3, Math.abs(y - lastScroll) * .12));
+      });
+      wakePhysics();
+    }
+    scrollSpeed = y - lastScroll;
+    wasTop = top; wasBottom = bottom; lastScroll = y;
+    measure();
+    if (!reduced.matches) mobileBlur.forEach(el => {
+      const box = el.getBoundingClientRect();
+      const fade = box.bottom > 0 && box.top < 110 ? Math.min(1, (110 - box.top) / 110) : 0;
+      if (fade > 0) {
+        el.style.setProperty("--exit-blur", (fade * 2.5).toFixed(2) + "px");
+        el.classList.add("scroll-soften");
+      } else {
+        el.classList.remove("scroll-soften");
+        el.style.removeProperty("--exit-blur");
+      }
+    });
+  }
+  window.addEventListener("scroll", () => {
+    if (!scrollFrame && !reduced.matches) scrollFrame = requestAnimationFrame(scrollPhysics);
+    clearTimeout(settleTimer);
+    if (!reduced.matches) settleTimer = setTimeout(() => {
+      if (wasTop || wasBottom || Math.abs(scrollSpeed) < 1) return;
+      bounce.forEach(item => {
+        const box = item.el.getBoundingClientRect();
+        if (box.bottom > 0 && box.top < innerHeight) item.velocity = Math.max(-3, Math.min(3, -scrollSpeed * .12));
+      });
+      wakePhysics();
+    }, 160);
+  }, { passive: true });
   document.addEventListener("pointerdown", event => {
     if (reduced.matches || event.pointerType !== "touch" ||
         !event.target.closest("a,button,summary")) return;
