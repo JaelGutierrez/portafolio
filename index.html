@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#08090d">
   <meta name="description" content="Portafolio de Jael Gutierrez. Diseño visual, animación 3D y contenido digital.">
   <title>Jael Gutierrez — Portafolio creativo</title>
-  <link rel="stylesheet" href="styles.css?v=audio21">
+  <link rel="stylesheet" href="styles.css?v=contact22">
   <script src="hero-config.js?v=suave1" defer></script>
-  <script src="projects.js?v=audio21" defer></script>
-  <script src="icons.js?v=audio21" defer></script>
-  <script src="app.js?v=audio21" defer></script>
-  <script src="motion.js?v=audio21" defer></script>
-  <script src="mobile-effects.js?v=audio21" defer></script>
+  <script src="projects.js?v=contact22" defer></script>
+  <script src="icons.js?v=contact22" defer></script>
+  <script src="app.js?v=contact22" defer></script>
+  <script src="motion.js?v=contact22" defer></script>
+  <script src="mobile-effects.js?v=contact22" defer></script>
 </head>
 <body>
   <div class="page-atmosphere" aria-hidden="true"></div>
@@ -28,9 +28,8 @@
         <div><a href="#proyectos"><span data-icon="grid" aria-hidden="true"></span>Proyectos</a><a href="#sobre-mi"><span data-icon="user" aria-hidden="true"></span>Sobre mí</a><a href="#habilidades"><span data-icon="hammer" aria-hidden="true"></span>Habilidades</a></div>
       </details>
       <div class="nav-socials" aria-label="Contacto">
-        <a href="#contacto" aria-label="Ir al contacto por correo" title="Correo"><span data-icon="gmail" aria-hidden="true"></span></a>
-        <a href="#contacto" aria-label="Ir al contacto por teléfono" title="Teléfono"><span data-icon="phone" aria-hidden="true"></span></a>
-        <a href="https://www.instagram.com/jaelgtzl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><span data-icon="instagram" aria-hidden="true"></span></a>
+        <a href="#contacto-correo" aria-label="Ir al contacto por correo" title="Correo"><span data-icon="gmail" aria-hidden="true"></span></a>
+        <a href="#contacto-telefono" aria-label="Ir al contacto por teléfono" title="Teléfono"><span data-icon="phone" aria-hidden="true"></span></a>
         <a href="https://www.linkedin.com/in/jaelgtzl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><span data-icon="linkedin" aria-hidden="true"></span></a>
       </div>
     </nav>
@@ -64,11 +63,19 @@
     <section id="contacto" class="section wrap">
       <div class="contact-panel glass"><h2 class="section-title"><span class="title-icon" data-icon="send" aria-hidden="true"></span>Conectemos</h2><p>Mexicali, Baja California</p>
         <div class="contact-links">
-          <a class="contact-link" href="mailto:jaelgtzlara@gmail.com"><span class="contact-icon" data-icon="gmail" aria-hidden="true"></span><span><strong>Correo</strong><small>jaelgtzlara@gmail.com</small></span><span class="contact-arrow" data-icon="arrow" aria-hidden="true"></span></a>
-          <a class="contact-link" href="tel:+526861372504"><span class="contact-icon" data-icon="phone" aria-hidden="true"></span><span><strong>Teléfono</strong><small>686 137 2504</small></span><span class="contact-arrow" data-icon="arrow" aria-hidden="true"></span></a>
-          <a class="contact-link" href="https://www.instagram.com/jaelgtzl/" target="_blank" rel="noopener noreferrer"><span class="contact-icon" data-icon="instagram" aria-hidden="true"></span><span><strong>Instagram</strong><small>@jaelgtzl</small></span><span class="contact-arrow" data-icon="arrow" aria-hidden="true"></span></a>
-          <a class="contact-link" href="https://www.linkedin.com/in/jaelgtzl" target="_blank" rel="noopener noreferrer"><span class="contact-icon" data-icon="linkedin" aria-hidden="true"></span><span><strong>LinkedIn</strong><small>Jael Gutierrez</small></span><span class="contact-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+          <div class="contact-item" id="contacto-correo">
+            <a class="contact-link" href="mailto:jaelgtzlara@gmail.com"><span class="contact-icon" data-icon="gmail" aria-hidden="true"></span><span><strong>Correo</strong><small>jaelgtzlara@gmail.com</small></span><span class="contact-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+            <button class="copy-contact" type="button" data-copy="jaelgtzlara@gmail.com" aria-label="Copiar correo">Copiar</button>
+          </div>
+          <div class="contact-item" id="contacto-telefono">
+            <a class="contact-link" href="tel:+526861372504"><span class="contact-icon" data-icon="phone" aria-hidden="true"></span><span><strong>Teléfono</strong><small>686 137 2504</small></span><span class="contact-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+            <button class="copy-contact" type="button" data-copy="6861372504" aria-label="Copiar teléfono">Copiar</button>
+          </div>
+          <div class="contact-item">
+            <a class="contact-link" href="https://www.linkedin.com/in/jaelgtzl" target="_blank" rel="noopener noreferrer"><span class="contact-icon" data-icon="linkedin" aria-hidden="true"></span><span><strong>LinkedIn</strong><small>Jael Gutierrez</small></span><span class="contact-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+          </div>
         </div>
+        <span class="copy-status" role="status" aria-live="polite"></span>
       </div>
     </section>
   </main>

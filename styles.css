@@ -955,3 +955,17 @@ dialog {
   }
   .mobile-blur-veil.veil-visible { opacity:1; }
 }
+
+/* Contacto y controles de copia */
+.contact-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.contact-item { min-width:0; padding:10px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,#ffffff12,#ffffff05); scroll-margin-top:110px; }
+.contact-links .contact-item .contact-link { border:0; background:transparent; padding:5px; border-radius:12px; }
+.copy-contact { display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:5px 13px; margin:8px 0 0 5px; border:1px solid #ffffff24; border-radius:10px; background:#ffffff0d; color:var(--text,#f4f4f8); font:inherit; font-size:13px; cursor:pointer; transition:background .2s,border-color .2s; }
+.copy-contact:hover,.copy-contact:focus-visible { background:#ffffff20; border-color:#b8a7ff88; }
+.copy-status { display:block; min-height:1.4em; margin-top:6px; color:var(--muted); font-size:13px; }
+@media(max-width:850px) { .contact-links { grid-template-columns:1fr; } }
+
+.contact-item:has(.copy-contact) { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+.contact-item:has(.copy-contact) .contact-arrow { display:none; }
+.contact-item:has(.copy-contact) .contact-link { min-width:0; }
+.copy-contact { flex:none; margin:0; }

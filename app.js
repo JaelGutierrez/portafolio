@@ -174,6 +174,36 @@
     }
   }, true);
 
+  const copyStatus = document.querySelector(".copy-status");
+  let copyTimer;
+  async function copyContact(value) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(value); return true; } catch (_) {}
+    }
+    const field = document.createElement("textarea");
+    field.value = value;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (_) {}
+    field.remove();
+    return copied;
+  }
+  document.querySelectorAll(".copy-contact").forEach(button => {
+    button.addEventListener("click", async () => {
+      const copied = await copyContact(button.dataset.copy);
+      button.textContent = copied ? "Copiado" : "No se pudo copiar";
+      if (copyStatus) copyStatus.textContent = copied ? "Copiado al portapapeles." : "Selecciona el dato para copiarlo manualmente.";
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        document.querySelectorAll(".copy-contact").forEach(item => { item.textContent = "Copiar"; });
+        if (copyStatus) copyStatus.textContent = "";
+      }, 2200);
+    });
+  });
+
   // Sonidos breves de interfaz. El navegador requiere una primera interacción.
   let soundEnabled = true, audioContext, lastCue = 0, lastKind = "";
   try { soundEnabled = localStorage.getItem("portfolio-sound-v2") !== "off"; } catch (_) {}
@@ -254,13 +284,13 @@
     if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
     if (audioContext && audioContext.state === "running") {
       cue(target.matches(".project-card, .pager-link") ? "project" :
-        target.matches(".contact-link, .nav-socials a") ? "contact" : "hover");
+        target.matches(".contact-link, .copy-contact, .nav-socials a") ? "contact" : "hover");
     }
   });
   document.addEventListener("focusin", event => {
     if (event.target.matches(controls) && event.target.matches(":focus-visible")) {
       cue(event.target.matches(".project-card, .pager-link") ? "project" :
-        event.target.matches(".contact-link, .nav-socials a") ? "contact" : "hover");
+        event.target.matches(".contact-link, .copy-contact, .nav-socials a") ? "contact" : "hover");
     }
   });
   document.addEventListener("click", event => {
@@ -268,7 +298,7 @@
     const target = event.target.closest(controls);
     if (!target || target === sound || !soundEnabled) return;
     const kind = target.matches("summary") ? (target.parentElement.open ? "close" : "open")
-      : target.matches(".contact-link, .nav-socials a") ? "contact"
+      : target.matches(".contact-link, .copy-contact, .nav-socials a") ? "contact"
       : target.matches(".project-card, .pager-link") ? "project"
       : target.matches("[aria-haspopup='dialog']") ? "open" : "select";
     if (target.matches(".project-card") && event.button === 0 && !event.ctrlKey && !event.metaKey
