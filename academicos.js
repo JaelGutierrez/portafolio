@@ -7,14 +7,15 @@ window.ACADEMIC_DISCIPLINES = [
       ] },
       { title: "Render e iluminación", entries: [
         { id: "academico-espacios" },
+        { id: "academico-examen-render" }, { id: "academico-colorlock" },
         { id: "academico-3d", photos: [2, 3, 4, 5, 6, 7, 8, 9] }
       ] },
       { title: "Animación y rig", entries: [
-        { id: "academico-animacion-3d" }, { id: "academico-rig" },
-        { id: "academico-among-us" }, { id: "academico-animales" }
+        { id: "academico-animales" }, { id: "academico-animacion-3d" },
+        { id: "academico-rig" }, { id: "academico-among-us" }
       ] },
       { title: "Simulación", entries: [
-        { id: "academico-ncloth" }, { id: "academico-fluidos" },
+        { id: "academico-ncloth" }, { id: "academico-bandera" }, { id: "academico-fluidos" },
         { id: "academico-3d", groups: [0], photos: [] }
       ] }
     ]

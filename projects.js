@@ -533,9 +533,9 @@ window.PORTFOLIO_PROJECTS = [
               "caption": "Mujer mexicana"
             },
             {
-              "src": "media/academicos-extra/perro.mp4",
-              "poster": "media/academicos-extra/perro.jpg",
-              "caption": "Ciclo de caminata · perro"
+              "src": "media/academicos-extra/caminado-rig.mp4",
+              "poster": "media/academicos-extra/caminado-rig.jpg",
+              "caption": "Caminado · ciclo de personaje"
             }
           ]
         }
@@ -569,6 +569,11 @@ window.PORTFOLIO_PROJECTS = [
               "src": "media/academicos-extra/blendshape.mp4",
               "poster": "media/academicos-extra/blendshape.jpg",
               "caption": "Blendshapes"
+            },
+            {
+              "src": "media/academicos-extra/rig-playblast.mp4",
+              "poster": "media/academicos-extra/rig-playblast.jpg",
+              "caption": "Rig facial · playblast de controles"
             }
           ]
         }
@@ -859,7 +864,7 @@ window.PORTFOLIO_PROJECTS = [
     {
       "id": "academico-among-us",
       "group": "academic",
-      "title": "Among Us · sala médica",
+      "title": "Among Us",
       "category": "Animación 3D · Maya",
       "tone": "#66577d",
       "cover": "media/academicos-extra/among-us-sala-medica.jpg",
@@ -875,6 +880,11 @@ window.PORTFOLIO_PROJECTS = [
               "src": "media/academicos-extra/among-us-sala-medica.mp4",
               "poster": "media/academicos-extra/among-us-sala-medica.jpg",
               "caption": "Sala médica · escena de Jael"
+            },
+            {
+              "src": "media/academicos-extra/among-us-empujon.mp4",
+              "poster": "media/academicos-extra/among-us-empujon.jpg",
+              "caption": "Empujón · playblast"
             }
           ]
         }
@@ -916,7 +926,7 @@ window.PORTFOLIO_PROJECTS = [
     {
       "id": "academico-animales",
       "group": "academic",
-      "title": "Animación de animales",
+      "title": "Animación de animales y criaturas",
       "category": "Animación 3D · Maya",
       "tone": "#66577d",
       "cover": "media/academicos-extra/dragon-vuelo.jpg",
@@ -926,17 +936,27 @@ window.PORTFOLIO_PROJECTS = [
       ],
       "mediaGroups": [
         {
-          "title": "Videos",
+          "title": "Ciclos y vuelo",
           "items": [
             {
-              "src": "media/academicos-extra/dragon-vuelo.mp4",
-              "poster": "media/academicos-extra/dragon-vuelo.jpg",
-              "caption": "Dragón · emprende el vuelo"
+              "src": "media/academicos-extra/dragon-volando-playblast.mp4",
+              "poster": "media/academicos-extra/dragon-volando-playblast.jpg",
+              "caption": "Dragón volando · playblast"
             },
             {
               "src": "media/academicos-extra/dragon-volando.mp4",
               "poster": "media/academicos-extra/dragon-volando.jpg",
-              "caption": "Dragón · vuelo"
+              "caption": "Dragón volando · render"
+            },
+            {
+              "src": "media/academicos-extra/perro.mp4",
+              "poster": "media/academicos-extra/perro.jpg",
+              "caption": "Perrito · animación"
+            },
+            {
+              "src": "media/academicos-extra/dragon-vuelo.mp4",
+              "poster": "media/academicos-extra/dragon-vuelo.jpg",
+              "caption": "Dragón · emprende el vuelo"
             },
             {
               "src": "media/academicos-extra/caballo-carrera.mp4",
@@ -950,6 +970,90 @@ window.PORTFOLIO_PROJECTS = [
         "Maya",
         "Animación 3D",
         "Ciclos"
+      ]
+    },
+    {
+      "id": "academico-bandera",
+      "group": "academic",
+      "title": "Bandera",
+      "category": "Simulación · nCloth",
+      "tone": "#66577d",
+      "cover": "media/academicos-extra/bandera-ncloth.jpg",
+      "summary": "Simulación de bandera en nCloth",
+      "paragraphs": [
+        "Simulación de bandera en nCloth"
+      ],
+      "mediaGroups": [
+        {
+          "title": "Videos",
+          "items": [
+            {
+              "src": "media/academicos-extra/bandera-ncloth.mp4",
+              "poster": "media/academicos-extra/bandera-ncloth.jpg",
+              "caption": "Simulación de bandera en nCloth"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "3D"
+      ]
+    },
+    {
+      "id": "academico-examen-render",
+      "group": "academic",
+      "title": "Render de personaje",
+      "category": "Render · Maya",
+      "tone": "#66577d",
+      "cover": "media/academicos-extra/examen-render.jpg",
+      "summary": "Render de personaje · examen",
+      "paragraphs": [
+        "Render de personaje · examen"
+      ],
+      "mediaGroups": [
+        {
+          "title": "Videos",
+          "items": [
+            {
+              "src": "media/academicos-extra/examen-render.mp4",
+              "poster": "media/academicos-extra/examen-render.jpg",
+              "caption": "Render de personaje · examen"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "3D"
+      ]
+    },
+    {
+      "id": "academico-colorlock",
+      "group": "academic",
+      "title": "ColorLock",
+      "category": "Animación y render 3D",
+      "tone": "#66577d",
+      "cover": "media/academicos-extra/colorlock.jpg",
+      "summary": "ColorLock · animación, render y edición",
+      "paragraphs": [
+        "ColorLock · animación, render y edición"
+      ],
+      "mediaGroups": [
+        {
+          "title": "Videos",
+          "items": [
+            {
+              "src": "media/academicos-extra/colorlock.mp4",
+              "poster": "media/academicos-extra/colorlock.jpg",
+              "caption": "ColorLock · animación, render y edición"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "3D"
       ]
     }
 ];
