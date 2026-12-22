@@ -181,7 +181,7 @@
   const field = cards.map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, focus: 0, nx: 0, ny: 0, rect: null }));
   const bounce = impacts.map(el => ({ el, y: 0, velocity: 0, lastTop: null }));
   let fieldFrame = 0, physicsTime = 0, cursor = null, scrollFrame = 0, lastScroll = scrollY;
-  let cursorHalo = null, haloX = 0, haloY = 0, haloReady = false;
+  let cursorHalo = null, haloX = 0, haloY = 0, haloReady = false, activeCard = null;
   if (!reduced.matches) {
     cursorHalo = document.createElement("div");
     cursorHalo.className = "pointer-field";
@@ -209,7 +209,7 @@
       const box = item.rect;
       let targetFocus = 0;
       item.gx = item.gy = 0;
-      if (cursor && box && box.width && box.bottom > 0 && box.top < innerHeight) {
+      if (cursor && (!activeCard || activeCard === item.el) && box && box.width && box.bottom > 0 && box.top < innerHeight) {
         const dx = cursor.x - (box.left + box.right) / 2;
         const dy = cursor.y - (box.top + box.bottom) / 2;
         const edge = Math.hypot(Math.max(box.left - cursor.x, 0, cursor.x - box.right),
@@ -265,6 +265,13 @@
       window.addEventListener("pointermove", event => {
         if (event.pointerType === "touch") return;
         cursor = { x: event.clientX, y: event.clientY };
+        const entered = event.target instanceof Element ? event.target.closest(".project-card") : null;
+        if (entered) activeCard = entered;
+        else if (activeCard) {
+          const box = field.find(item => item.el === activeCard)?.rect;
+          if (!box || cursor.x < box.left - 12 || cursor.x > box.right + 12 ||
+              cursor.y < box.top - 12 || cursor.y > box.bottom + 12) activeCard = null;
+        }
         if (cursorHalo) {
           if (!haloReady) { haloX = cursor.x; haloY = cursor.y; haloReady = true; }
           cursorHalo.classList.add("field-visible");
@@ -280,6 +287,7 @@
       }, { passive: true });
       const clear = () => {
         cursor = null;
+        activeCard = null;
         haloReady = false;
         if (cursorHalo) cursorHalo.classList.remove("field-visible", "field-active");
         wakePhysics();
