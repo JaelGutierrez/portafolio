@@ -1,6 +1,7 @@
 window.PORTFOLIO_EN = {
   "Sobre mí": "About me",
   "Descargar CV (PDF) ↓": "Download CV (PDF) ↓",
+  "Descargar CV (PDF)": "Download CV (PDF)",
   "Profesionales": "Professional work",
   "Académicos": "Academic work",
   "Habilidades": "Skills",
