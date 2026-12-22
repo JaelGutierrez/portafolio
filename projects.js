@@ -148,14 +148,14 @@ window.PORTFOLIO_PROJECTS = [
         { label: "Periodo", value: "Noviembre de 2026" }
       ],
       sections: [
-        { heading: "Letrero veterinario", text: "El cliente había perdido los archivos. Reconstruí el diseño desde cero para un letrero de lona de gran formato, con apoyo de IA para recuperar la referencia visual. La foto de referencia se presenta con la marca y los datos de contacto omitidos." },
-        { heading: "Letrero para restaurante", text: "Recreé el diseño siguiendo las indicaciones del cliente y utilizando los recursos que proporcionó. El logotipo se ha omitido en esta vista pública." },
+        { heading: "Letrero veterinario", text: "El cliente había perdido los archivos. Reconstruí el diseño desde cero para un letrero de lona de gran formato, con apoyo de IA para recuperar la referencia visual. La foto de referencia se presenta con la marca y los datos de contacto difuminados." },
+        { heading: "Letrero para restaurante", text: "Recreé el diseño siguiendo las indicaciones del cliente y utilizando los recursos que proporcionó. El logotipo se muestra difuminado en esta vista pública." },
         { heading: "Ajuste de medidas", text: "Adapté las dimensiones de los diseños al material disponible para aprovecharlo mejor y reducir el desperdicio." }
       ]
     },
     gallery: [
-      { type: "image", src: "media/fusion-print/letrero-veterinario.jpg", alt: "Referencia del letrero veterinario con marca omitida", caption: "Letrero veterinario · referencia" },
-      { type: "image", src: "media/fusion-print/restaurante-recreacion.jpg", alt: "Recreación de letrero de restaurante con logotipo omitido", caption: "Restaurante · logotipo omitido" }
+      { type: "image", src: "media/fusion-print/letrero-veterinario.jpg", alt: "Referencia del letrero veterinario con marca difuminada", caption: "Letrero veterinario · referencia" },
+      { type: "image", src: "media/fusion-print/restaurante-recreacion.jpg", alt: "Recreación de letrero de restaurante con logotipo difuminado", caption: "Restaurante · logotipo difuminado" }
     ]
   },
   {
