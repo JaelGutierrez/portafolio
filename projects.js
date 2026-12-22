@@ -8,7 +8,7 @@
 */
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "nove", title: "NOVE", category: "Marca propia · Identidad", tone: "#354762",
+    id: "nove", cardCover: "media/portadas/nove.jpg", title: "NOVE", category: "Marca propia · Identidad", tone: "#354762",
     cover: "media/nove/frente.jpg", summary: "Marca personal de gorras para un público joven y adulto joven.",
     paragraphs: ["Creé NOVE como una marca personal de gorras. Desarrollé por mi cuenta su identidad visual, los diseños de producto y el contenido de lanzamiento."],
     tags: ["Identidad de marca", "Diseño de producto", "Dirección visual", "Video", "Shopify", "IA"],
@@ -80,7 +80,7 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "cenit-studios", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
+    id: "cenit-studios", cardCover: "media/portadas/cenit.jpg", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
     cover: "media/cenit/portada-equipo.jpg", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
     paragraphs: ["Colaboré con Cenit Studios en distintos proyectos audiovisuales. Mi participación incluyó iluminación, efectos visuales, trabajo detrás de cámaras y dirección de VFX."],
     tags: ["VFX", "Dirección de VFX", "Iluminación", "Detrás de cámaras"],
@@ -114,7 +114,7 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "mockups", title: "Diseño y mockups", category: "Diseño gráfico", tone: "#76604e",
+    id: "mockups", cardCover: "media/portadas/mockups.jpg", title: "Diseño y mockups", category: "Diseño gráfico", tone: "#76604e",
     cover: "media/mockups/nove-vistas.jpg", galleryFirst: true, photoIndex: true, summary: "Mockups de producto para NOVE y Aether.",
     paragraphs: ["Desarrollé diseños y presentaciones visuales principalmente en Photoshop. La selección reúne diseños de producto para NOVE y Aether."],
     tags: ["Photoshop", "Composición", "Tipografía", "Mockups"],
@@ -154,7 +154,7 @@ window.PORTFOLIO_PROJECTS = [
     tags: ["Generación de imagen", "Video con IA"], gallery: []
   },
   {
-    id: "academico-vfx", group: "academic", title: "VFX", category: "Composición de efectos visuales", tone: "#566681",
+    id: "academico-vfx", cardCover: "media/portadas/vfx.jpg", group: "academic", title: "VFX", category: "Composición de efectos visuales", tone: "#566681",
     course: "Composición de efectos visuales",
     cover: "media/academico-vfx/practica-1.jpg", galleryFirst: true, galleryLabel: "Ver videos ↓",
     summary: "Prácticas universitarias de composición e integración de elementos visuales.",
@@ -192,7 +192,7 @@ window.PORTFOLIO_PROJECTS = [
     ] }]
   },
   {
-    id: "academico-imagen", group: "academic", title: "Composición de imágenes", category: "Diseño y composición", tone: "#76604e",
+    id: "academico-imagen", cardCover: "media/portadas/composicion.jpg", group: "academic", title: "Composición de imágenes", category: "Diseño y composición", tone: "#76604e",
     cover: "media/academico-imagen/poster-ultimo-amanecer.jpg", galleryFirst: true, galleryLabel: "Ver imágenes y video ↓", photoIndex: true,
     summary: "Composición gráfica, collage y diseño de un póster cinematográfico.",
     paragraphs: ["Una selección de ejercicios universitarios de composición de imágenes. El póster de El Último Amanecer reúne los elementos visuales en una pieza cinematográfica. El timelapse muestra parte del proceso."],
@@ -208,7 +208,7 @@ window.PORTFOLIO_PROJECTS = [
     ] }]
   },
   {
-    id: "academico-3d", group: "academic", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
+    id: "academico-3d", cardCover: "media/portadas/3d.jpg", group: "academic", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
     cover: "media/academico-3d/reloj.jpg", galleryFirst: true, photoIndex: true,
     photoCourse: "Renderizado", groupedCourses: true,
     summary: "Prácticas universitarias de renderizado y dinámicas en 3D.",

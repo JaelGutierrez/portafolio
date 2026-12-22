@@ -15,16 +15,17 @@
   function cover(project, hero = false) {
     const el = make("div", "cover" + (hero ? " detail-cover" : "") + (hero && project.cover ? " case-cover" : ""));
     el.style.setProperty("--tone", project.tone || "#63558e");
-    if (project.cover) {
+    const source = !hero && project.cardCover ? project.cardCover : project.cover;
+    if (source) {
       if (hero) {
         const backdrop = make("img", "case-backdrop");
-        backdrop.src = project.cover;
+        backdrop.src = source;
         backdrop.alt = "";
         backdrop.setAttribute("aria-hidden", "true");
         el.append(backdrop);
       }
       const art = make("img", hero ? "case-art" : "");
-      art.src = project.cover;
+      art.src = source;
       art.alt = "";
       art.loading = hero ? "eager" : "lazy";
       el.append(art);
