@@ -565,3 +565,76 @@ dialog {
 .publication-preview-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
 .publication-preview iframe { display:block; width:min(100%,540px); height:650px; border:0; margin:auto; background:#fff; border-radius:12px }
 .publication-fallback { text-align:center }
+
+/* Galería en abanico */
+.media-collection { margin-top:44px }
+.media-shelf { margin-top:22px }
+.media-shelf h3 { color:var(--text); font-size:22px }
+.fan-stage {
+  --step:clamp(42px,7vw,82px);
+  --spread-step:clamp(12px,3vw,38px);
+  position:relative; height:clamp(285px,38vw,440px); width:100%;
+  isolation:isolate;
+}
+.fan-card {
+  position:absolute; left:50%; top:50%; width:clamp(150px,24vw,250px);
+  aspect-ratio:4/5; padding:0; overflow:hidden; border-radius:19px;
+  border:1px solid #ffffff38; background:#171923; color:var(--text);
+  box-shadow:0 12px 28px #0007; cursor:pointer; transform-origin:center 85%;
+  transform:translate(-50%,-50%) translateX(calc(var(--offset,0) * var(--step) + var(--spread,0) * var(--spread-step))) rotate(var(--angle,0deg));
+  transition:transform .48s cubic-bezier(.2,.75,.2,1.12),opacity .35s,border-color .3s,box-shadow .3s;
+}
+.fan-card.fan-selected {
+  transform:translate(-50%,-50%) translateX(calc(var(--offset,0) * var(--step))) rotate(0deg) scale(1.09);
+  border-color:#ddd2ffb0; box-shadow:0 18px 42px #0009,0 0 22px #a895ff30;
+}
+.fan-card.fan-muted { opacity:.68 }
+.fan-art { display:block; width:100%; height:100%; object-fit:cover }
+.fan-selected .fan-art { object-fit:contain }
+.fan-external-art {
+  display:grid; place-items:center; width:100%; height:100%;
+  background:radial-gradient(ellipse at 25% 100%,#e7a45f88,transparent 55%),linear-gradient(145deg,#332e59,#714d83 55%,#412b51);
+}
+.fan-external-art .ui-icon { width:48px; height:48px; color:#f2eaff }
+.fan-label {
+  position:absolute; inset:auto 0 0; padding:28px 12px 12px; text-align:left;
+  background:linear-gradient(transparent,#07080dd9); font-size:13px; font-weight:600;
+}
+.fan-play {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:44px; height:44px; display:grid; place-items:center; padding-left:3px;
+  border-radius:50%; color:white; background:#1119; border:1px solid #fff6;
+  backdrop-filter:blur(8px);
+}
+.fan-controls { display:flex; align-items:center; justify-content:center; gap:14px; }
+.fan-controls[hidden],.media-dialog-footer button[hidden] { display:none }
+.fan-count { color:var(--muted); font-size:13px; min-width:40px; text-align:center }
+.round-control:disabled { opacity:.35; cursor:default }
+.media-viewer-open { overflow:hidden }
+.media-dialog {
+  width:min(1200px,94vw); max-width:none; max-height:94dvh; padding:0; border-radius:24px;
+  background:#151720e8; border:1px solid #ffffff30; color:var(--text);
+  box-shadow:0 30px 100px #000a; overflow:auto;
+}
+.media-dialog::backdrop { background:#070810b8; backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px) }
+.media-dialog[open] { animation:viewer-in .3s cubic-bezier(.2,.75,.2,1.1) both }
+@keyframes viewer-in { from { opacity:0; transform:translateY(12px) scale(.97) } to { opacity:1; transform:none } }
+.media-dialog-shell { position:relative; padding:16px; }
+.media-close { position:absolute; right:24px; top:24px; z-index:2; background:#161822d9 }
+.media-dialog-content { display:grid; place-items:center; min-height:100px; }
+.viewer-media { display:block; width:100%; max-height:76dvh; object-fit:contain; border-radius:14px; background:#090a0f }
+.viewer-embed { display:block; width:min(100%,540px); height:min(650px,65dvh); border:0; border-radius:12px; background:white }
+.media-dialog-footer { display:flex; align-items:center; justify-content:center; gap:14px; padding-top:12px; }
+.media-dialog-caption { text-align:center; color:var(--muted); font-size:14px; }
+@media(max-width:620px) {
+  .fan-stage { --step:clamp(27px,8vw,48px); --spread-step:8px; height:265px }
+  .fan-card { width:clamp(120px,39vw,180px); border-radius:14px }
+  .fan-label { font-size:11px; padding:22px 8px 8px }
+  .media-dialog { width:96vw; border-radius:17px }
+  .media-dialog-shell { padding:8px }
+  .media-close { top:14px; right:14px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fan-card { transition:none }
+  .media-dialog[open] { animation:none }
+}
