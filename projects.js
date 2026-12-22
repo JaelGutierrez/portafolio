@@ -167,21 +167,30 @@ window.PORTFOLIO_PROJECTS = [
         src: "media/academico-vfx/practica-" + (i + 1) + ".mp4",
         poster: "media/academico-vfx/practica-" + (i + 1) + ".jpg",
         caption: "Escena " + (i + 1)
-      })) }
+      })) }, { title: "Proyectos de Composición de efectos visuales", items: [
+        { src: "media/academico-video/nuestra-gran-huella.mp4", poster: "media/academico-video/nuestra-gran-huella.jpg", caption: "Nuestra gran huella" },
+        { src: "media/academico-video/el-ultimo-amanecer.mp4", poster: "media/academico-video/el-ultimo-amanecer.jpg", caption: "El Último Amanecer" }
+      ] }
     ]
   },
   {
     id: "academico-video", group: "academic", title: "Edición de video", category: "Montaje audiovisual", tone: "#66577d",
-    cover: "media/academico-video/nuestra-gran-huella.jpg", galleryFirst: true, galleryLabel: "Ver videos ↓",
-    summary: "Edición y montaje de tres trabajos audiovisuales universitarios.",
-    paragraphs: ["Realicé y edité Nuestra gran huella, El Último Amanecer y Psicodélica durante la universidad. Utilicé Premiere Pro y After Effects en estos trabajos."],
-    tags: ["Premiere Pro", "After Effects", "Edición", "Montaje"],
-    mediaGroups: [{ title: "Trabajos audiovisuales", items: [
-      { src: "media/academico-video/nuestra-gran-huella.mp4", poster: "media/academico-video/nuestra-gran-huella.jpg", caption: "Nuestra gran huella" },
-      { src: "media/academico-video/el-ultimo-amanecer.mp4", poster: "media/academico-video/el-ultimo-amanecer.jpg", caption: "El Último Amanecer" },
-      { src: "media/academico-video/psicodelica.mp4", poster: "media/academico-video/psicodelica.jpg", caption: "Psicodélica" }
-    ] }, { title: "Demoreel", items: [
+    cover: "media/academico-video/demoreel.jpg", galleryFirst: true, galleryLabel: "Ver video ↓",
+    summary: "Selección audiovisual y montaje de mi demoreel universitario.",
+    paragraphs: ["El demoreel reúne una selección de trabajos universitarios. Las piezas de Composición de efectos visuales y Motion Graphics se encuentran en sus respectivas áreas académicas."],
+    tags: ["Edición", "Montaje", "Demoreel"],
+    mediaGroups: [{ title: "Demoreel", items: [
       { src: "media/academico-video/demoreel.mp4", poster: "media/academico-video/demoreel.jpg", caption: "Demoreel universitario" }
+    ] }]
+  },
+  {
+    id: "academico-motion", group: "academic", title: "Motion Graphics", category: "Videolyric animado", tone: "#765883",
+    course: "Motion Graphics", cover: "media/academico-video/psicodelica.jpg", galleryFirst: true, galleryLabel: "Ver video ↓",
+    summary: "Videolyric animado realizado para la materia de Motion Graphics.",
+    paragraphs: ["Psicodélica fue un ejercicio universitario de videolyric animado. Utilicé Premiere Pro y After Effects en su realización y edición."],
+    tags: ["Motion Graphics", "Videolyric", "After Effects", "Premiere Pro"],
+    mediaGroups: [{ title: "Motion Graphics", items: [
+      { src: "media/academico-video/psicodelica.mp4", poster: "media/academico-video/psicodelica.jpg", caption: "Psicodélica · videolyric" }
     ] }]
   },
   {
@@ -193,8 +202,8 @@ window.PORTFOLIO_PROJECTS = [
     gallery: [
       { type: "image", src: "media/academico-imagen/poster-ultimo-amanecer.jpg", alt: "Póster cinematográfico El Último Amanecer", caption: "El Último Amanecer · póster", course: "Composición de efectos visuales" },
       { type: "image", src: "media/academico-imagen/proceso-poster.jpg", alt: "Desglose de elementos del póster", caption: "Proceso del póster", course: "Composición de efectos visuales" },
-      { type: "image", src: "media/academico-vfx/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Collage" },
-      { type: "image", src: "media/academico-vfx/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "SmoothBlend" }
+      { type: "image", src: "media/academico-vfx/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Collage", course: "Composición de imágenes" },
+      { type: "image", src: "media/academico-vfx/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "SmoothBlend", course: "Composición de imágenes" }
     ],
     mediaGroups: [{ title: "Proceso · Composición de efectos visuales", items: [
       { src: "media/academico-imagen/timelapse-poster.mp4", poster: "media/academico-imagen/timelapse-poster.jpg", caption: "Timelapse · El Último Amanecer" }
