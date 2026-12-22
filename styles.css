@@ -923,3 +923,17 @@ dialog {
     transition:none;
   }
 }
+
+/* Movimiento de los bordes de pantalla en móviles */
+@media(max-width:850px) and (pointer:coarse) {
+  .mobile-no-zoom,.mobile-no-zoom body { touch-action:pan-x pan-y; }
+  .mobile-physics :is(.hero-copy,.portrait-stage,.section-head,.panel,.contact-link,
+    .case-fact,.case-section,.media-shelf,.preview-link,.pager-link,.project-intro) {
+    transform:translate3d(0,var(--mobile-impact,0px),0);
+  }
+  .mobile-physics .project-card,.mobile-physics .project-card:hover {
+    transform:translate3d(var(--field-x,0px),calc(var(--field-y,0px) + var(--impact-y,0px) + var(--mobile-impact,0px)),0);
+  }
+  .mobile-physics .scroll-soften { filter:none; }
+  .mobile-physics .mobile-edge-soft { filter:blur(var(--mobile-blur,0px)); }
+}

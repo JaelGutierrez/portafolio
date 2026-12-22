@@ -303,7 +303,8 @@
     }
   }
   /* Rebote al alcanzar los límites del desplazamiento. */
-  const mobileBlur = coarse.matches ? Array.from(document.querySelectorAll(".project-card,.panel,.case-section,.case-fact")) : [];
+  const mobileBlur = coarse.matches && !matchMedia("(max-width: 850px)").matches
+    ? Array.from(document.querySelectorAll(".project-card,.panel,.case-section,.case-fact")) : [];
   let wasTop = scrollY <= 1, wasBottom = false, settleTimer = 0, scrollSpeed = 0;
   function scrollPhysics() {
     scrollFrame = 0;
