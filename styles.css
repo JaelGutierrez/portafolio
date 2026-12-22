@@ -1014,14 +1014,6 @@ dialog {
 .audio-track audio { width:min(100%,480px); }
 @media(max-width:620px) { .audio-track img { width:70px; } }
 
-.featured-project{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);align-items:center;gap:clamp(20px,4vw,56px);padding:20px;border:1px solid #474258;border-radius:22px;background:#161521;margin-top:12px;margin-bottom:36px}
-.featured-image{display:block;overflow:hidden;border-radius:14px}
-.featured-image img{display:block;width:100%;height:auto;max-height:380px;object-fit:cover}
-.featured-copy{padding:12px 12px 12px 0}
-.featured-copy h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin:8px 0}
-.featured-label{color:#c4b5fd;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700}
-.featured-copy .button{margin-top:12px}
-@media(max-width:700px){.featured-project{grid-template-columns:1fr;padding:12px;gap:8px}.featured-copy{padding:8px}}
 
 .discipline-header{padding-top:clamp(28px,6vw,80px);padding-bottom:24px}
 .discipline-header h1{font-size:clamp(2.5rem,7vw,5rem);margin:24px 0 4px;line-height:1.1}
