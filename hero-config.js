@@ -1,10 +1,5 @@
-/* Escribe las rutas después de subir las imágenes a tu repositorio.
-   Ejemplo:
-   background: "media/hero/fondo.jpg",
-   portrait: "media/hero/retrato.png"
-   El retrato debe tener fondo transparente.
-*/
+/* Imágenes de la portada */
 window.HERO_IMAGES = {
-  background: "",
-  portrait: ""
+  background: "media/hero/fondo.jpg",
+  portrait: "media/hero/retrato.png"
 };

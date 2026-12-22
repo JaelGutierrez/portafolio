@@ -153,6 +153,7 @@ body::before { display:none }
 .scene-image { overflow:hidden }
 .scene-photo {
   position:absolute; width:100%; height:100%; object-fit:cover; object-position:center;
+  filter:brightness(.62) saturate(.75);
   transform:translate3d(calc(var(--px) * -14px),calc(var(--py) * -10px),0) scale(1.07);
 }
 .scene-fade {
@@ -183,9 +184,7 @@ body::before { display:none }
 .has-portrait .portrait-fallback { display:none }
 .has-portrait::before {
   content:""; position:absolute; width:75%; aspect-ratio:1; border-radius:50%; align-self:center;
-  border:1px solid #ffffff24;
   background:radial-gradient(circle,#b7a3ff22,transparent 70%);
-  box-shadow:inset 0 1px 1px #ffffff24,0 0 50px #a88aff18;
   transform:translate3d(calc(var(--px) * 8px),calc(var(--py) * 8px),0);
 }
 
