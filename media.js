@@ -288,7 +288,7 @@
         });
         section.append(index);
       }
-      if (photos.length) section.append(shelf("Fotos", photos, "image"));
+      if (photos.length && !project.photosIndexOnly) section.append(shelf("Fotos", photos, "image"));
       if (project.groupedCourses) {
         (project.mediaGroups || []).forEach(group => {
           if (group.description) section.append(make("p", "course-label", "Materia · " + group.title + " — " + group.description));

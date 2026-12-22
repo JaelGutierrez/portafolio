@@ -69,7 +69,7 @@
     heading.append(make("h1", "", project.title), make("p", "", project.summary));
     if (project.galleryFirst) {
       const jump = make("a", "button secondary gallery-jump", project.galleryLabel || "Ver imágenes ↓");
-      jump.href = project.viewer3d ? "#visor" : "#galeria";
+      jump.href = "#galeria";
       heading.append(jump);
     }
     hero.append(art, heading);
@@ -77,21 +77,6 @@
     const intro = make("section", "project-intro");
     intro.append(make("h2", "", "El proyecto"));
     (project.paragraphs || [project.summary]).forEach(p => intro.append(make("p", "", p)));
-    if (project.viewer3d) {
-      const viewer = make("section", "embedded-viewer");
-      viewer.id = "visor";
-      viewer.append(make("h2", "", "Visor 3D interactivo"));
-      const frame = make("iframe", "viewer-frame");
-      const model = project.viewerModel ? "&model=" + encodeURIComponent(project.viewerModel) : "";
-      frame.src = "visor-3d.html?embed=1" + model;
-      frame.title = "Visor interactivo de modelos de Maya";
-      frame.loading = "lazy";
-      viewer.append(frame);
-      const link = make("a", "button secondary", "Abrir visor completo ↗");
-      link.href = "visor-3d.html" + (project.viewerModel ? "?model=" + encodeURIComponent(project.viewerModel) : "");
-      viewer.append(link);
-      body.append(viewer);
-    }
     if (project.galleryFirst) {
       const gallery = window.PortfolioMedia.render(project);
       gallery.id = "galeria";
@@ -176,21 +161,98 @@
       grid.append(card);
     });
   }
+  const disciplines = window.ACADEMIC_DISCIPLINES || [];
   const academic = projects.filter(project => project.group === "academic");
+  function disciplineCards(grid) {
+    if (!grid) return;
+    disciplines.forEach((discipline, index) => {
+      const card = make("a", "project-card");
+      card.href = "proyecto.html?id=" + discipline.id;
+      const art = cover({ cover: discipline.cover });
+      art.append(make("span", "cover-number", String(index + 1).padStart(2, "0")));
+      const copy = make("div", "card-copy");
+      const row = make("div", "card-title");
+      row.append(make("h3", "", discipline.title), icon("arrow"));
+      copy.append(row, make("p", "card-category", discipline.sections.map(section => section.title).join(" · ")));
+      card.append(art, copy);
+      grid.append(card);
+    });
+  }
+  function renderDiscipline(discipline, container) {
+    document.title = discipline.title + " académico — Jael Gutierrez";
+    const header = make("section", "discipline-header project-width");
+    const back = make("a", "button secondary", "← Todos los rubros");
+    back.href = "proyecto.html?id=proyectos-academicos";
+    header.append(back, make("h1", "", discipline.title), make("p", "", "Proyectos académicos"));
+    container.append(header);
+    const body = make("div", "discipline-body project-width");
+    const nav = make("nav", "discipline-nav");
+    nav.setAttribute("aria-label", "Apartados del rubro");
+    discipline.sections.forEach((section, index) => {
+      const link = make("a", "button secondary", section.title);
+      link.href = "#apartado-" + index;
+      nav.append(link);
+    });
+    body.append(nav);
+    const usedIds = new Set();
+    discipline.sections.forEach((section, index) => {
+      const block = make("section", "discipline-section");
+      block.id = "apartado-" + index;
+      block.append(make("h2", "", section.title));
+      section.entries.forEach(entry => {
+        const project = academic.find(item => item.id === entry.id);
+        if (!project) return;
+        const item = make("article", "discipline-entry");
+        if (!usedIds.has(project.id)) { item.id = project.id; usedIds.add(project.id); }
+        item.append(make("h3", "", project.title));
+        if (entry.tracks) {
+          entry.tracks.forEach(n => {
+            const track = (project.audioTracks || [])[n];
+            if (!track) return;
+            const row = make("div", "audio-track glass");
+            const image = make("img"); image.src = track.poster; image.alt = "";
+            const copy = make("div");
+            const audio = make("audio"); audio.controls = true; audio.preload = "none"; audio.src = track.src;
+            audio.setAttribute("aria-label", track.title);
+            copy.append(make("h4", "", track.title), audio);
+            row.append(image, copy); item.append(row);
+          });
+        } else {
+          const gallery = (project.gallery || []).filter((_, n) => !entry.photos || entry.photos.includes(n));
+          const mediaGroups = (project.mediaGroups || []).filter((_, n) => !entry.groups || entry.groups.includes(n));
+          if (gallery.length || mediaGroups.length) {
+            const media = window.PortfolioMedia.render({ gallery, mediaGroups, photoIndex: gallery.length > 0, photosIndexOnly: true, groupedCourses: project.groupedCourses });
+            const title = media.querySelector("h2");
+            if (title) title.remove();
+            item.append(media);
+          }
+          if (project.id === "academico-labubu") item.append(make("p", "discipline-note", project.paragraphs[0]));
+        }
+        block.append(item);
+      });
+      body.append(block);
+    });
+    container.append(body);
+    const hash = location.hash.slice(1);
+    if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
+  }
   renderCards(document.getElementById("project-grid"), projects.filter(project => project.group !== "academic"));
-  renderCards(document.getElementById("academic-grid"), academic);
+  disciplineCards(document.getElementById("academic-grid"));
   const standalone = document.getElementById("standalone-project");
   if (standalone) {
-    const project = projects.find(item => item.id === new URLSearchParams(location.search).get("id"));
-    if (!project && new URLSearchParams(location.search).get("id") === "proyectos-academicos") {
+    const requested = new URLSearchParams(location.search).get("id");
+    const discipline = disciplines.find(d => d.id === requested || d.sections.some(s => s.entries.some(e => e.id === requested)));
+    const project = projects.find(item => item.id === requested);
+    if (discipline) {
+      renderDiscipline(discipline, standalone);
+      if (requested !== discipline.id && !location.hash) requestAnimationFrame(() => document.getElementById(requested)?.scrollIntoView());
+    } else if (requested === "proyectos-academicos") {
       document.title = "Proyectos académicos — Jael Gutierrez";
       const hub = make("section", "project-width academic-hub");
-      hub.append(make("h1", "", "Proyectos académicos"), make("p", "", "Explora las prácticas universitarias por disciplina."));
+      hub.append(make("h1", "", "Proyectos académicos"), make("p", "", "Explora los proyectos por rubro."));
       const grid = make("div", "project-grid");
-      renderCards(grid, academic);
-      hub.append(grid);
-      standalone.append(hub);
-    } else if (project) {
+      disciplineCards(grid); hub.append(grid); standalone.append(hub);
+    } else if (project && project.group !== "academic") {
       document.title = project.title + " — Jael Gutierrez";
       renderProject(project, standalone);
     } else {

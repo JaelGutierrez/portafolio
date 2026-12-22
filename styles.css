@@ -1007,10 +1007,33 @@ dialog {
   .project-hero h1 { font-size:clamp(32px,9vw,58px); }
 }
 
-.embedded-viewer,.audio-tracks { margin: 20px 0 32px; }
-.viewer-frame { display:block; width:100%; height:clamp(440px,72vh,760px); border:1px solid #444557; border-radius:18px; margin:16px 0; background:#171923; }
+.audio-tracks { margin: 20px 0 32px; }
 .audio-track { display:flex; align-items:center; gap:16px; padding:14px; margin:12px 0; border-radius:16px; }
 .audio-track img { width:120px; border-radius:8px; }
 .audio-track > div { flex:1; min-width:0; }
 .audio-track audio { width:min(100%,480px); }
-@media(max-width:620px) { .audio-track img { width:70px; } .viewer-frame { height:470px; } }
+@media(max-width:620px) { .audio-track img { width:70px; } }
+
+.featured-project{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);align-items:center;gap:clamp(20px,4vw,56px);padding:20px;border:1px solid #474258;border-radius:22px;background:#161521;margin-top:12px;margin-bottom:36px}
+.featured-image{display:block;overflow:hidden;border-radius:14px}
+.featured-image img{display:block;width:100%;height:auto;max-height:380px;object-fit:cover}
+.featured-copy{padding:12px 12px 12px 0}
+.featured-copy h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin:8px 0}
+.featured-label{color:#c4b5fd;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700}
+.featured-copy .button{margin-top:12px}
+@media(max-width:700px){.featured-project{grid-template-columns:1fr;padding:12px;gap:8px}.featured-copy{padding:8px}}
+
+.discipline-header{padding-top:clamp(28px,6vw,80px);padding-bottom:24px}
+.discipline-header h1{font-size:clamp(2.5rem,7vw,5rem);margin:24px 0 4px;line-height:1.1}
+.discipline-header p,.discipline-note{color:var(--muted,#b9b7ca)}
+.discipline-body{padding-bottom:64px}
+.discipline-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.discipline-section{scroll-margin-top:100px;margin:40px 0}
+.discipline-section>h2{font-size:clamp(1.7rem,3vw,2.5rem);border-bottom:1px solid #454254;padding-bottom:12px}
+.discipline-entry{margin:22px 0 36px;scroll-margin-top:100px}
+.discipline-entry>h3{font-size:1.4rem;margin:12px 0}
+.discipline-entry .media-collection{margin-top:0}
+
+.discipline-entry .photo-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.discipline-entry .photo-tile img{height:clamp(150px,25vw,340px)}
+@media(max-width:600px){.discipline-entry .photo-index{gap:8px}.discipline-entry .photo-tile img{height:clamp(100px,26vw,160px)}}

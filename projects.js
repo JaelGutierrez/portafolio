@@ -189,484 +189,767 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "academico-vfx", cardCover: "media/portadas/vfx.jpg", group: "academic", title: "VFX", category: "Composición de efectos visuales", tone: "#566681",
-    course: "Composición de efectos visuales",
-    cover: "media/academico-vfx/practica-1.jpg", galleryFirst: true, galleryLabel: "Ver videos ↓",
-    summary: "Prácticas universitarias de composición e integración de elementos visuales.",
-    paragraphs: ["Ejercicios de integración de personajes y fondos mediante composición visual. La selección reúne distintas escenas de la práctica."],
-    tags: ["VFX", "Composición visual", "After Effects"],
-    mediaGroups: [
-      { title: "Composición de efectos visuales", items: Array.from({ length: 4 }, (_, i) => ({
-        src: "media/academico-vfx/practica-" + (i + 1) + ".mp4",
-        poster: "media/academico-vfx/practica-" + (i + 1) + ".jpg",
-        caption: "Escena " + (i + 1)
-      })) }, { title: "Proyectos de Composición de efectos visuales", items: [
-        { src: "media/academico-video/nuestra-gran-huella.mp4", poster: "media/academico-video/nuestra-gran-huella.jpg", caption: "Nuestra gran huella" },
-        { src: "media/academico-video/el-ultimo-amanecer.mp4", poster: "media/academico-video/el-ultimo-amanecer.jpg", caption: "El Último Amanecer" }
-      ] }
-    ]
-  },
-  {
-    id: "academico-video", group: "academic", title: "Edición de video", category: "Montaje audiovisual", tone: "#66577d",
-    cover: "media/academico-video/demoreel.jpg", galleryFirst: true, galleryLabel: "Ver video ↓",
-    summary: "Selección audiovisual y montaje de mi demoreel universitario.",
-    paragraphs: ["El demoreel reúne una selección de trabajos universitarios. Las piezas de Composición de efectos visuales y Motion Graphics se encuentran en sus respectivas áreas académicas."],
-    tags: ["Edición", "Montaje", "Demoreel"],
-    mediaGroups: [{ title: "Demoreel", items: [
-      { src: "media/academico-video/demoreel.mp4", poster: "media/academico-video/demoreel.jpg", caption: "Demoreel universitario" }
-    ] }]
-  },
-  {
-    id: "academico-motion", group: "academic", title: "Motion Graphics", category: "Videolyric animado", tone: "#765883",
-    course: "Motion Graphics", cover: "media/academico-video/psicodelica.jpg", galleryFirst: true, galleryLabel: "Ver video ↓",
-    summary: "Videolyric animado realizado para la materia de Motion Graphics.",
-    paragraphs: ["Psicodélica fue un ejercicio universitario de videolyric animado. Utilicé Premiere Pro y After Effects en su realización y edición."],
-    tags: ["Motion Graphics", "Videolyric", "After Effects", "Premiere Pro"],
-    mediaGroups: [{ title: "Motion Graphics", items: [
-      { src: "media/academico-video/psicodelica.mp4", poster: "media/academico-video/psicodelica.jpg", caption: "Psicodélica · videolyric" }
-    ] }]
-  },
-  {
-    id: "academico-imagen", cardCover: "media/portadas/composicion.jpg", group: "academic", title: "Composición de imágenes", category: "Diseño y composición", tone: "#76604e",
-    cover: "media/academico-imagen/poster-ultimo-amanecer.jpg", galleryFirst: true, galleryLabel: "Ver imágenes y video ↓", photoIndex: true,
-    summary: "Composición gráfica, collage y diseño de un póster cinematográfico.",
-    paragraphs: ["Una selección de ejercicios universitarios de composición de imágenes. El póster de El Último Amanecer reúne los elementos visuales en una pieza cinematográfica. El timelapse muestra parte del proceso."],
-    tags: ["Composición", "Diseño gráfico", "Póster cinematográfico"],
-    gallery: [
-      { type: "image", src: "media/academico-imagen/poster-ultimo-amanecer.jpg", alt: "Póster cinematográfico El Último Amanecer", caption: "El Último Amanecer · póster", course: "Composición de efectos visuales" },
-      { type: "image", src: "media/academico-imagen/proceso-poster.jpg", alt: "Desglose de elementos del póster", caption: "Proceso del póster", course: "Composición de efectos visuales" },
-      { type: "image", src: "media/academico-vfx/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Collage", course: "Composición de imágenes" },
-      { type: "image", src: "media/academico-vfx/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "SmoothBlend", course: "Composición de imágenes" }
-    ],
-    mediaGroups: [{ title: "Proceso · Composición de efectos visuales", items: [
-      { src: "media/academico-imagen/timelapse-poster.mp4", poster: "media/academico-imagen/timelapse-poster.jpg", caption: "Timelapse · El Último Amanecer" }
-    ] }]
-  },
-  {
-    id: "academico-3d", cardCover: "media/portadas/3d.jpg", group: "academic", viewer3d: true, viewerModel: "labubu-ensamblado", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
-    cover: "media/academico-3d/reloj.jpg", galleryFirst: true, galleryLabel: "Explorar visor 3D ↓", photoIndex: true,
-    photoCourse: "Renderizado", groupedCourses: true,
-    summary: "Prácticas universitarias de renderizado y dinámicas en 3D.",
-    paragraphs: ["En Renderizado trabajé materiales, iluminación y render sobre modelos proporcionados en clase. En Dinámicos y Fluidos utilicé simulaciones de física sobre modelos proporcionados para las prácticas."],
-    tags: ["Maya", "3D", "Materiales", "Iluminación", "Render", "Dinámicas"],
-    gallery: [
-      { type: "image", src: "media/renders-maya/labubu-final.jpg", caption: "Labubu · render final" },
-      { type: "image", src: "media/renders-maya/labubu-perspectiva.jpg", caption: "Labubu · perspectiva" },
-      { type: "image", src: "media/renders-maya/objetos-final.jpg", caption: "Objetos 3D · render final" },
-      { type: "image", src: "media/academico-3d/reloj.jpg", alt: "Render de reloj", caption: "Reloj" },
-      { type: "image", src: "media/academico-3d/queso-vino.jpg", alt: "Escena de queso y vino", caption: "Queso y vino" },
-      { type: "image", src: "media/academico-3d/sala.jpg", alt: "Render de sala de estar", caption: "Sala de estar" },
-      { type: "image", src: "media/academico-3d/objetos.jpg", alt: "Render de objetos 3D", caption: "Objetos 3D" }
-    ],
-    mediaGroups: [
-      { title: "Dinámicos y Fluidos", description: "Simulaciones de física con modelos proporcionados en clase.", items: [
-        { src: "media/academico-vfx/simulacion-fractura.mp4", poster: "media/academico-vfx/simulacion-fractura.jpg", caption: "Fractura de esfera" },
-        { src: "media/academico-vfx/simulacion-cubos.mp4", poster: "media/academico-vfx/simulacion-cubos.jpg", caption: "Colisión de cubos" }
-      ] }
-    ]
-  },
-  {
-    "id": "academico-tecnicas-vfx",
-    "group": "academic",
-    "title": "Técnicas de composición",
-    "category": "VFX · prácticas",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/poster-animado.jpg",
-    "galleryFirst": true,
-    "summary": "Prácticas de composición, seguimiento y rotoscopia.",
-    "paragraphs": [
-      "Ejercicios de modos de fusión, seguimiento de cámara, rotoscopia y animación de un póster cinematográfico."
-    ],
-    "mediaGroups": [
-      {
-        "title": "Prácticas de VFX",
-        "items": [
-          {
-            "src": "media/academicos-extra/fusion.mp4",
-            "poster": "media/academicos-extra/fusion.jpg",
-            "caption": "Días de Soledad · modos de fusión"
-          },
-          {
-            "src": "media/academicos-extra/tracking.mp4",
-            "poster": "media/academicos-extra/tracking.jpg",
-            "caption": "Seguimiento de cámara"
-          },
-          {
-            "src": "media/academicos-extra/rotoscopia.mp4",
-            "poster": "media/academicos-extra/rotoscopia.jpg",
-            "caption": "Pequeñas Acciones · rotoscopia"
-          },
-          {
-            "src": "media/academicos-extra/poster-animado.mp4",
-            "poster": "media/academicos-extra/poster-animado.jpg",
-            "caption": "El Último Amanecer · póster animado"
-          }
-        ]
-      }
-    ],
-    "tags": [
-      "After Effects",
-      "Composición",
-      "Rotoscopia"
-    ]
-  },
-  {
-    "id": "academico-animacion-3d",
-    "group": "academic",
-    "title": "Animación 3D",
-    "category": "Maya · movimiento",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/mujer-mexicana.jpg",
-    "galleryFirst": true,
-    "summary": "Prácticas de animación y presentación de personajes en Maya.",
-    "paragraphs": [
-      "Selección de ejercicios de personajes y ciclos de movimiento. Los recursos de base pueden haber sido proporcionados para la práctica."
-    ],
-    "mediaGroups": [
-      {
-        "title": "Animación de personajes",
-        "items": [
-          {
-            "src": "media/academicos-extra/mujer-mexicana.mp4",
-            "poster": "media/academicos-extra/mujer-mexicana.jpg",
-            "caption": "Mujer mexicana"
-          },
-          {
-            "src": "media/academicos-extra/perro.mp4",
-            "poster": "media/academicos-extra/perro.jpg",
-            "caption": "Ciclo de caminata · perro"
-          }
-        ]
-      }
-    ],
-    "tags": [
-      "Maya",
-      "Animación 3D"
-    ]
-  },
-  {
-    "id": "academico-rig",
-    "group": "academic",
-    "title": "Rig facial",
-    "category": "Maya · controles y expresiones",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/rig-facial.jpg",
-    "galleryFirst": true,
-    "summary": "Ejercicios de controles faciales y blendshapes.",
-    "paragraphs": [
-      "Exploración de expresiones y controles de un rig facial en Maya."
-    ],
-    "mediaGroups": [
-      {
-        "title": "Rig y expresiones",
-        "items": [
-          {
-            "src": "media/academicos-extra/rig-facial.mp4",
-            "poster": "media/academicos-extra/rig-facial.jpg",
-            "caption": "Expresiones faciales"
-          },
-          {
-            "src": "media/academicos-extra/blendshape.mp4",
-            "poster": "media/academicos-extra/blendshape.jpg",
-            "caption": "Blendshapes"
-          }
-        ]
-      }
-    ],
-    "tags": [
-      "Maya",
-      "Rig facial",
-      "Blendshapes"
-    ]
-  },
-  {
-    "id": "academico-ncloth",
-    "group": "academic",
-    "title": "Simulación de tela",
-    "category": "Maya · nCloth",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/puente.jpg",
-    "galleryFirst": true,
-    "summary": "Prácticas de tela y deformación con nCloth.",
-    "paragraphs": [
-      "Ejercicios de simulación aplicados a prendas y a un puente de tela."
-    ],
-    "mediaGroups": [
-      {
-        "title": "Dinámicas de tela",
-        "items": [
-          {
-            "src": "media/academicos-extra/puente.mp4",
-            "poster": "media/academicos-extra/puente.jpg",
-            "caption": "Puente nCloth"
-          },
-          {
-            "src": "media/academicos-extra/camisa.mp4",
-            "poster": "media/academicos-extra/camisa.jpg",
-            "caption": "Camisa"
-          },
-          {
-            "src": "media/academicos-extra/faldas.mp4",
-            "poster": "media/academicos-extra/faldas.jpg",
-            "caption": "Faldas"
-          }
-        ]
-      }
-    ],
-    "tags": [
-      "Maya",
-      "nCloth",
-      "Simulación"
-    ]
-  },
-  {
-    "id": "academico-fluidos",
-    "group": "academic",
-    "title": "Dinámicos y Fluidos",
-    "category": "Maya · partículas y fluidos",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/botella.jpg",
-    "galleryFirst": true,
-    "summary": "Simulaciones de partículas, fuego y líquidos en Maya.",
-    "paragraphs": [
-      "Prácticas de dinámica y fluidos realizadas sobre modelos de clase. La selección incluye simulaciones de fuego, líquidos y materiales viscosos."
-    ],
-    "mediaGroups": [
-      {
-        "title": "Fuego y partículas",
-        "items": [
-          {
-            "src": "media/academicos-extra/cafe.mp4",
-            "poster": "media/academicos-extra/cafe.jpg",
-            "caption": "Taza de café"
-          },
-          {
-            "src": "media/academicos-extra/chimenea.mp4",
-            "poster": "media/academicos-extra/chimenea.jpg",
-            "caption": "Chimenea"
-          },
-          {
-            "src": "media/academicos-extra/vela.mp4",
-            "poster": "media/academicos-extra/vela.jpg",
-            "caption": "Vela"
-          },
-          {
-            "src": "media/academicos-extra/fogata.mp4",
-            "poster": "media/academicos-extra/fogata.jpg",
-            "caption": "Fogata"
-          }
-        ]
-      },
-      {
-        "title": "Líquidos",
-        "items": [
-          {
-            "src": "media/academicos-extra/botella.mp4",
-            "poster": "media/academicos-extra/botella.jpg",
-            "caption": "Botella de agua"
-          },
-          {
-            "src": "media/academicos-extra/miel.mp4",
-            "poster": "media/academicos-extra/miel.jpg",
-            "caption": "Miel"
-          },
-          {
-            "src": "media/academicos-extra/paleta.mp4",
-            "poster": "media/academicos-extra/paleta.jpg",
-            "caption": "Paleta"
-          },
-          {
-            "src": "media/academicos-extra/lavabo.mp4",
-            "poster": "media/academicos-extra/lavabo.jpg",
-            "caption": "Lavabo"
-          }
-        ]
-      }
-    ],
-    "groupedCourses": true,
-    "tags": [
-      "Maya",
-      "Dinámicos",
-      "Fluidos"
-    ]
-  },
-  {
-    "id": "academico-diseno",
-    "group": "academic",
-    "title": "Composición gráfica",
-    "category": "Diseño · piezas visuales",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/sombra-del-caos.jpg",
-    "galleryFirst": true,
-    "summary": "Selección de composiciones y piezas gráficas universitarias.",
-    "paragraphs": [
-      "Exploraciones de composición visual, color y montaje para piezas gráficas."
-    ],
-    "gallery": [
-      {
-        "type": "image",
-        "src": "media/academicos-extra/sombra-del-caos.jpg",
-        "caption": "La Sombra del Caos"
-      },
-      {
-        "type": "image",
-        "src": "media/academicos-extra/paraiso.jpg",
-        "caption": "Paraíso"
-      },
-      {
-        "type": "image",
-        "src": "media/academicos-extra/renovacion.jpg",
-        "caption": "Renovación"
-      },
-      {
-        "type": "image",
-        "src": "media/academicos-extra/juntos.jpg",
-        "caption": "Juntos"
-      },
-      {
-        "type": "image",
-        "src": "media/academicos-extra/cartel.jpg",
-        "caption": "Cartel"
-      }
-    ],
-    "photoIndex": true,
-    "tags": [
-      "Composición",
-      "Diseño gráfico"
-    ]
-  },
-  {
-    "id": "academico-espacios",
-    "group": "academic",
-    "title": "Render de espacios",
-    "category": "Maya · iluminación y materiales",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/sala-front.jpg",
-    "galleryFirst": true,
-    "summary": "Práctica de visualización de una sala de estar.",
-    "paragraphs": [
-      "Trabajo de materiales, iluminación y renderizado en una escena de interiores con recursos de clase."
-    ],
-    "gallery": [
-      {
-        "type": "image",
-        "src": "media/academicos-extra/sala-front.jpg",
-        "caption": "Sala de estar · vista frontal"
-      },
-      {
-        "type": "image",
-        "src": "media/academicos-extra/sala-side.jpg",
-        "caption": "Sala de estar · vista lateral"
-      }
-    ],
-    "photoIndex": true,
-    "tags": [
-      "Maya",
-      "Render",
-      "Iluminación"
-    ]
-  },
-  {
-    "id": "academico-audio",
-    "group": "academic",
-    "title": "Edición de audio",
-    "category": "Adobe Audition · mezcla",
-    "tone": "#566681",
-    "cover": "media/academicos-extra/audio-comercial.jpg",
-    "galleryFirst": false,
-    "summary": "Prácticas de edición, ecualización y mezcla de audio.",
-    "paragraphs": [
-      "Selección de ejercicios de Audition con mezcla y ecualización."
-    ],
-    "audioTracks": [
-      {
-        "src": "media/academicos-extra/audio-comercial.mp3",
-        "poster": "media/academicos-extra/audio-comercial.jpg",
-        "title": "Comercial"
-      },
-      {
-        "src": "media/academicos-extra/audio-eq.mp3",
-        "poster": "media/academicos-extra/audio-eq.jpg",
-        "title": "Ecualización"
-      },
-      {
-        "src": "media/academicos-extra/audio-rutina.mp3",
-        "poster": "media/academicos-extra/audio-rutina.jpg",
-        "title": "Morning Routine"
-      }
-    ],
-    "tags": [
-      "Audition",
-      "Audio",
-      "Mezcla"
-    ]
-  },
-  {
-    "id": "academico-labubu",
-    "group": "academic",
-    "title": "Labubu",
-    "category": "Modelado y texturizado · Maya",
-    "tone": "#66577d",
-    "cover": "media/renders-maya/labubu-final.jpg",
-    "galleryFirst": true,
-    "galleryLabel": "Explorar visor 3D ↓",
-    "viewer3d": true,
-    "viewerModel": "labubu-ensamblado",
-    "summary": "Práctica de modelado y texturizado de un personaje.",
-    "paragraphs": [
-      "La ficha reúne los renders originales y una vista interactiva de la geometría. El visor utiliza un ensamblaje aproximado y detalles simplificados."
-    ],
-    "gallery": [
-      {
-        "type": "image",
-        "src": "media/renders-maya/labubu-final.jpg",
-        "caption": "Render final"
-      },
-      {
-        "type": "image",
-        "src": "media/renders-maya/labubu-perspectiva.jpg",
-        "caption": "Perspectiva"
-      }
-    ],
-    "photoIndex": true,
-    "tags": [
-      "Maya",
-      "Modelado 3D",
-      "Texturizado"
-    ]
-  },
-  {
-    "id": "academico-stranger",
-    "group": "academic",
-    "title": "Stranger Things",
-    "category": "Escena 3D · texturizado",
-    "tone": "#66577d",
-    "cover": "media/renders-maya/stranger-isometrica.jpg",
-    "galleryFirst": true,
-    "galleryLabel": "Explorar visor 3D ↓",
-    "viewer3d": true,
-    "viewerModel": "stranger-things",
-    "summary": "Habitación inspirada en Stranger Things, con mapas de color y renders de la escena.",
-    "paragraphs": [
-      "La ficha reúne los renders originales y una vista interactiva de la geometría. El visor incorpora el color de las texturas UV de la escena."
-    ],
-    "gallery": [
-      {
-        "type": "image",
-        "src": "media/renders-maya/stranger-isometrica.jpg",
-        "caption": "Vista isométrica"
-      },
-      {
-        "type": "image",
-        "src": "media/renders-maya/stranger-interior.jpg",
-        "caption": "Vista interior"
-      }
-    ],
-    "photoIndex": true,
-    "tags": [
-      "Maya",
-      "Modelado 3D",
-      "Texturizado"
-    ]
-  }
+      "id": "academico-vfx",
+      "cardCover": "media/portadas/vfx.jpg",
+      "group": "academic",
+      "title": "VFX",
+      "category": "Composición de efectos visuales",
+      "tone": "#566681",
+      "course": "Composición de efectos visuales",
+      "cover": "media/academico-vfx/practica-1.jpg",
+      "summary": "Prácticas universitarias de composición e integración de elementos visuales.",
+      "paragraphs": [
+        "Ejercicios de integración de personajes y fondos mediante composición visual. La selección reúne distintas escenas de la práctica."
+      ],
+      "tags": [
+        "VFX",
+        "Composición visual",
+        "After Effects"
+      ],
+      "mediaGroups": [
+        {
+          "title": "Composición de efectos visuales",
+          "items": [
+            {
+              "src": "media/academico-vfx/practica-1.mp4",
+              "poster": "media/academico-vfx/practica-1.jpg",
+              "caption": "Escena 1"
+            },
+            {
+              "src": "media/academico-vfx/practica-2.mp4",
+              "poster": "media/academico-vfx/practica-2.jpg",
+              "caption": "Escena 2"
+            },
+            {
+              "src": "media/academico-vfx/practica-3.mp4",
+              "poster": "media/academico-vfx/practica-3.jpg",
+              "caption": "Escena 3"
+            },
+            {
+              "src": "media/academico-vfx/practica-4.mp4",
+              "poster": "media/academico-vfx/practica-4.jpg",
+              "caption": "Escena 4"
+            }
+          ]
+        },
+        {
+          "title": "Proyectos de Composición de efectos visuales",
+          "items": [
+            {
+              "src": "media/academico-video/nuestra-gran-huella.mp4",
+              "poster": "media/academico-video/nuestra-gran-huella.jpg",
+              "caption": "Nuestra gran huella"
+            },
+            {
+              "src": "media/academico-video/el-ultimo-amanecer.mp4",
+              "poster": "media/academico-video/el-ultimo-amanecer.jpg",
+              "caption": "El Último Amanecer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academico-video",
+      "group": "academic",
+      "title": "Edición de video",
+      "category": "Montaje audiovisual",
+      "tone": "#66577d",
+      "cover": "media/academico-video/demoreel.jpg",
+      "summary": "Selección audiovisual y montaje de mi demoreel universitario.",
+      "paragraphs": [
+        "El demoreel reúne una selección de trabajos universitarios. Las piezas de Composición de efectos visuales y Motion Graphics se encuentran en sus respectivas áreas académicas."
+      ],
+      "tags": [
+        "Edición",
+        "Montaje",
+        "Demoreel"
+      ],
+      "mediaGroups": [
+        {
+          "title": "Demoreel",
+          "items": [
+            {
+              "src": "media/academico-video/demoreel.mp4",
+              "poster": "media/academico-video/demoreel.jpg",
+              "caption": "Demoreel universitario"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academico-motion",
+      "group": "academic",
+      "title": "Motion Graphics",
+      "category": "Videolyric animado",
+      "tone": "#765883",
+      "course": "Motion Graphics",
+      "cover": "media/academico-video/psicodelica.jpg",
+      "summary": "Videolyric animado realizado para la materia de Motion Graphics.",
+      "paragraphs": [
+        "Psicodélica fue un ejercicio universitario de videolyric animado. Utilicé Premiere Pro y After Effects en su realización y edición."
+      ],
+      "tags": [
+        "Motion Graphics",
+        "Videolyric",
+        "After Effects",
+        "Premiere Pro"
+      ],
+      "mediaGroups": [
+        {
+          "title": "Motion Graphics",
+          "items": [
+            {
+              "src": "media/academico-video/psicodelica.mp4",
+              "poster": "media/academico-video/psicodelica.jpg",
+              "caption": "Psicodélica · videolyric"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academico-imagen",
+      "cardCover": "media/portadas/composicion.jpg",
+      "group": "academic",
+      "title": "Composición de imágenes",
+      "category": "Diseño y composición",
+      "tone": "#76604e",
+      "cover": "media/academico-imagen/poster-ultimo-amanecer.jpg",
+      "photoIndex": true,
+      "summary": "Composición gráfica, collage y diseño de un póster cinematográfico.",
+      "paragraphs": [
+        "Una selección de ejercicios universitarios de composición de imágenes. El póster de El Último Amanecer reúne los elementos visuales en una pieza cinematográfica. El timelapse muestra parte del proceso."
+      ],
+      "tags": [
+        "Composición",
+        "Diseño gráfico",
+        "Póster cinematográfico"
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "media/academico-imagen/poster-ultimo-amanecer.jpg",
+          "alt": "Póster cinematográfico El Último Amanecer",
+          "caption": "El Último Amanecer · póster",
+          "course": "Composición de efectos visuales"
+        },
+        {
+          "type": "image",
+          "src": "media/academico-imagen/proceso-poster.jpg",
+          "alt": "Desglose de elementos del póster",
+          "caption": "Proceso del póster",
+          "course": "Composición de efectos visuales"
+        },
+        {
+          "type": "image",
+          "src": "media/academico-vfx/collage.jpg",
+          "alt": "Collage universitario de elementos gráficos",
+          "caption": "Collage",
+          "course": "Composición de imágenes"
+        },
+        {
+          "type": "image",
+          "src": "media/academico-vfx/smoothblend.jpg",
+          "alt": "Composición promocional de SmoothBlend",
+          "caption": "SmoothBlend",
+          "course": "Composición de imágenes"
+        }
+      ],
+      "mediaGroups": [
+        {
+          "title": "Proceso · Composición de efectos visuales",
+          "items": [
+            {
+              "src": "media/academico-imagen/timelapse-poster.mp4",
+              "poster": "media/academico-imagen/timelapse-poster.jpg",
+              "caption": "Timelapse · El Último Amanecer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academico-3d",
+      "cardCover": "media/portadas/3d.jpg",
+      "group": "academic",
+      "title": "3D y simulación",
+      "category": "Maya y dinámicas",
+      "tone": "#416764",
+      "cover": "media/academico-3d/reloj.jpg",
+      "photoIndex": true,
+      "photoCourse": "Renderizado",
+      "groupedCourses": true,
+      "summary": "Prácticas universitarias de renderizado y dinámicas en 3D.",
+      "paragraphs": [
+        "En Renderizado trabajé materiales, iluminación y render sobre modelos proporcionados en clase. En Dinámicos y Fluidos utilicé simulaciones de física sobre modelos proporcionados para las prácticas."
+      ],
+      "tags": [
+        "Maya",
+        "3D",
+        "Materiales",
+        "Iluminación",
+        "Render",
+        "Dinámicas"
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "media/renders-maya/labubu-final.jpg",
+          "caption": "Labubu · mapa de desplazamiento"
+        },
+        {
+          "type": "image",
+          "src": "media/renders-maya/labubu-perspectiva.jpg",
+          "caption": "Labubu · iluminación y cabello con XGen"
+        },
+        {
+          "type": "image",
+          "src": "media/renders-maya/objetos-final.jpg",
+          "caption": "Objetos 3D · render final"
+        },
+        {
+          "type": "image",
+          "src": "media/academico-3d/reloj.jpg",
+          "alt": "Render de reloj",
+          "caption": "Reloj"
+        },
+        {
+          "type": "image",
+          "src": "media/academico-3d/queso-vino.jpg",
+          "alt": "Escena de queso y vino",
+          "caption": "Queso y vino"
+        },
+        {
+          "type": "image",
+          "src": "media/academico-3d/sala.jpg",
+          "alt": "Render de sala de estar",
+          "caption": "Sala de estar"
+        },
+        {
+          "type": "image",
+          "src": "media/academico-3d/objetos.jpg",
+          "alt": "Render de objetos 3D",
+          "caption": "Objetos 3D"
+        },
+        {
+          "type": "image",
+          "src": "media/renders-maya/paleta-render.jpg",
+          "caption": "Paleta · render de simulación"
+        },
+        {
+          "type": "image",
+          "src": "media/renders-maya/botella-render.jpg",
+          "caption": "Botella · render de simulación"
+        },
+        {
+          "type": "image",
+          "src": "media/renders-maya/esferas-render.jpg",
+          "caption": "Esferas · materiales"
+        }
+      ],
+      "mediaGroups": [
+        {
+          "title": "Dinámicos y Fluidos",
+          "description": "Simulaciones de física con modelos proporcionados en clase.",
+          "items": [
+            {
+              "src": "media/academico-vfx/simulacion-fractura.mp4",
+              "poster": "media/academico-vfx/simulacion-fractura.jpg",
+              "caption": "Fractura de esfera"
+            },
+            {
+              "src": "media/academico-vfx/simulacion-cubos.mp4",
+              "poster": "media/academico-vfx/simulacion-cubos.jpg",
+              "caption": "Colisión de cubos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academico-tecnicas-vfx",
+      "group": "academic",
+      "title": "Técnicas de composición",
+      "category": "VFX · prácticas",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/poster-animado.jpg",
+      "summary": "Prácticas de composición, seguimiento y rotoscopia.",
+      "paragraphs": [
+        "Ejercicios de modos de fusión, seguimiento de cámara, rotoscopia y animación de un póster cinematográfico."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Prácticas de VFX",
+          "items": [
+            {
+              "src": "media/academicos-extra/fusion.mp4",
+              "poster": "media/academicos-extra/fusion.jpg",
+              "caption": "Días de Soledad · modos de fusión"
+            },
+            {
+              "src": "media/academicos-extra/tracking.mp4",
+              "poster": "media/academicos-extra/tracking.jpg",
+              "caption": "Seguimiento de cámara"
+            },
+            {
+              "src": "media/academicos-extra/rotoscopia.mp4",
+              "poster": "media/academicos-extra/rotoscopia.jpg",
+              "caption": "Pequeñas Acciones · rotoscopia"
+            },
+            {
+              "src": "media/academicos-extra/poster-animado.mp4",
+              "poster": "media/academicos-extra/poster-animado.jpg",
+              "caption": "El Último Amanecer · póster animado"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "After Effects",
+        "Composición",
+        "Rotoscopia"
+      ]
+    },
+    {
+      "id": "academico-animacion-3d",
+      "group": "academic",
+      "title": "Animación 3D",
+      "category": "Maya · movimiento",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/mujer-mexicana.jpg",
+      "summary": "Prácticas de animación y presentación de personajes en Maya.",
+      "paragraphs": [
+        "Selección de ejercicios de personajes y ciclos de movimiento. Los recursos de base pueden haber sido proporcionados para la práctica."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Animación de personajes",
+          "items": [
+            {
+              "src": "media/academicos-extra/mujer-mexicana.mp4",
+              "poster": "media/academicos-extra/mujer-mexicana.jpg",
+              "caption": "Mujer mexicana"
+            },
+            {
+              "src": "media/academicos-extra/perro.mp4",
+              "poster": "media/academicos-extra/perro.jpg",
+              "caption": "Ciclo de caminata · perro"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "Animación 3D"
+      ]
+    },
+    {
+      "id": "academico-rig",
+      "group": "academic",
+      "title": "Rig facial",
+      "category": "Maya · controles y expresiones",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/rig-facial-recortado.jpg",
+      "summary": "Ejercicios de controles faciales y blendshapes.",
+      "paragraphs": [
+        "Exploración de expresiones y controles de un rig facial en Maya."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Rig y expresiones",
+          "items": [
+            {
+              "src": "media/academicos-extra/rig-facial-recortado.mp4",
+              "poster": "media/academicos-extra/rig-facial-recortado.jpg",
+              "caption": "Expresiones faciales"
+            },
+            {
+              "src": "media/academicos-extra/blendshape.mp4",
+              "poster": "media/academicos-extra/blendshape.jpg",
+              "caption": "Blendshapes"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "Rig facial",
+        "Blendshapes"
+      ]
+    },
+    {
+      "id": "academico-ncloth",
+      "group": "academic",
+      "title": "Simulación de tela",
+      "category": "Maya · nCloth",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/puente.jpg",
+      "summary": "Prácticas de tela y deformación con nCloth.",
+      "paragraphs": [
+        "Ejercicios de simulación aplicados a prendas y a un puente de tela."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Dinámicas de tela",
+          "items": [
+            {
+              "src": "media/academicos-extra/puente.mp4",
+              "poster": "media/academicos-extra/puente.jpg",
+              "caption": "Puente nCloth"
+            },
+            {
+              "src": "media/academicos-extra/camisa.mp4",
+              "poster": "media/academicos-extra/camisa.jpg",
+              "caption": "Camisa"
+            },
+            {
+              "src": "media/academicos-extra/faldas.mp4",
+              "poster": "media/academicos-extra/faldas.jpg",
+              "caption": "Faldas"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "nCloth",
+        "Simulación"
+      ]
+    },
+    {
+      "id": "academico-fluidos",
+      "group": "academic",
+      "title": "Dinámicos y Fluidos",
+      "category": "Maya · partículas y fluidos",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/botella.jpg",
+      "summary": "Simulaciones de partículas, fuego y líquidos en Maya.",
+      "paragraphs": [
+        "Prácticas de dinámica y fluidos realizadas sobre modelos de clase. La selección incluye simulaciones de fuego, líquidos y materiales viscosos."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Fuego y partículas",
+          "items": [
+            {
+              "src": "media/academicos-extra/cafe.mp4",
+              "poster": "media/academicos-extra/cafe.jpg",
+              "caption": "Taza de café"
+            },
+            {
+              "src": "media/academicos-extra/chimenea.mp4",
+              "poster": "media/academicos-extra/chimenea.jpg",
+              "caption": "Chimenea"
+            },
+            {
+              "src": "media/academicos-extra/vela.mp4",
+              "poster": "media/academicos-extra/vela.jpg",
+              "caption": "Vela"
+            },
+            {
+              "src": "media/academicos-extra/fogata.mp4",
+              "poster": "media/academicos-extra/fogata.jpg",
+              "caption": "Fogata"
+            }
+          ]
+        },
+        {
+          "title": "Líquidos",
+          "items": [
+            {
+              "src": "media/academicos-extra/botella.mp4",
+              "poster": "media/academicos-extra/botella.jpg",
+              "caption": "Botella de agua"
+            },
+            {
+              "src": "media/academicos-extra/miel.mp4",
+              "poster": "media/academicos-extra/miel.jpg",
+              "caption": "Miel"
+            },
+            {
+              "src": "media/academicos-extra/paleta.mp4",
+              "poster": "media/academicos-extra/paleta.jpg",
+              "caption": "Paleta"
+            },
+            {
+              "src": "media/academicos-extra/lavabo.mp4",
+              "poster": "media/academicos-extra/lavabo.jpg",
+              "caption": "Lavabo"
+            }
+          ]
+        }
+      ],
+      "groupedCourses": true,
+      "tags": [
+        "Maya",
+        "Dinámicos",
+        "Fluidos"
+      ]
+    },
+    {
+      "id": "academico-diseno",
+      "group": "academic",
+      "title": "Composición gráfica",
+      "category": "Diseño · piezas visuales",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/sombra-del-caos.jpg",
+      "summary": "Selección de composiciones y piezas gráficas universitarias.",
+      "paragraphs": [
+        "Exploraciones de composición visual, color y montaje para piezas gráficas."
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "media/academicos-extra/sombra-del-caos.jpg",
+          "caption": "La Sombra del Caos"
+        },
+        {
+          "type": "image",
+          "src": "media/academicos-extra/paraiso.jpg",
+          "caption": "Paraíso"
+        },
+        {
+          "type": "image",
+          "src": "media/academicos-extra/renovacion.jpg",
+          "caption": "Renovación"
+        },
+        {
+          "type": "image",
+          "src": "media/academicos-extra/juntos.jpg",
+          "caption": "Juntos"
+        },
+        {
+          "type": "image",
+          "src": "media/academicos-extra/cartel.jpg",
+          "caption": "Cartel"
+        }
+      ],
+      "photoIndex": true,
+      "tags": [
+        "Composición",
+        "Diseño gráfico"
+      ]
+    },
+    {
+      "id": "academico-espacios",
+      "group": "academic",
+      "title": "Render de espacios",
+      "category": "Maya · iluminación y materiales",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/sala-front.jpg",
+      "summary": "Práctica de visualización de una sala de estar.",
+      "paragraphs": [
+        "Trabajo de materiales, iluminación y renderizado en una escena de interiores con recursos de clase."
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "media/academicos-extra/sala-front.jpg",
+          "caption": "Sala de estar · vista frontal"
+        },
+        {
+          "type": "image",
+          "src": "media/academicos-extra/sala-side.jpg",
+          "caption": "Sala de estar · vista lateral"
+        }
+      ],
+      "photoIndex": true,
+      "tags": [
+        "Maya",
+        "Render",
+        "Iluminación"
+      ]
+    },
+    {
+      "id": "academico-audio",
+      "group": "academic",
+      "title": "Edición de audio",
+      "category": "Adobe Audition · mezcla",
+      "tone": "#566681",
+      "cover": "media/academicos-extra/audio-comercial.jpg",
+      "summary": "Prácticas de edición, ecualización y mezcla de audio.",
+      "paragraphs": [
+        "Selección de ejercicios de Audition con mezcla y ecualización."
+      ],
+      "audioTracks": [
+        {
+          "src": "media/academicos-extra/audio-comercial.mp3",
+          "poster": "media/academicos-extra/audio-comercial.jpg",
+          "title": "Comercial"
+        },
+        {
+          "src": "media/academicos-extra/audio-eq.mp3",
+          "poster": "media/academicos-extra/audio-eq.jpg",
+          "title": "Ecualización"
+        },
+        {
+          "src": "media/academicos-extra/audio-rutina.mp3",
+          "poster": "media/academicos-extra/audio-rutina.jpg",
+          "title": "Morning Routine"
+        }
+      ],
+      "tags": [
+        "Audition",
+        "Audio",
+        "Mezcla"
+      ]
+    },
+    {
+      "id": "academico-labubu",
+      "group": "academic",
+      "title": "Labubu",
+      "category": "Modelado y texturizado · Maya",
+      "tone": "#66577d",
+      "cover": "media/renders-maya/labubu-final.jpg",
+      "summary": "Práctica de modelado y texturizado de un personaje.",
+      "paragraphs": [
+        "El render final muestra el personaje con su mapa de desplazamiento. El segundo render utiliza iluminación mejorada y cabello generado con XGen."
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "media/renders-maya/labubu-final.jpg",
+          "caption": "Render final · mapa de desplazamiento"
+        },
+        {
+          "type": "image",
+          "src": "media/renders-maya/labubu-perspectiva.jpg",
+          "caption": "Iluminación mejorada y cabello con XGen"
+        }
+      ],
+      "photoIndex": true,
+      "tags": [
+        "Maya",
+        "Modelado 3D",
+        "Texturizado"
+      ]
+    },
+    {
+      "id": "academico-stranger",
+      "group": "academic",
+      "title": "Stranger Things",
+      "category": "Escena 3D · texturizado",
+      "tone": "#66577d",
+      "cover": "media/renders-maya/stranger-isometrica.jpg",
+      "summary": "Habitación inspirada en Stranger Things, con mapas de color y renders de la escena.",
+      "paragraphs": [
+        "La ficha reúne los renders originales y una vista interactiva de la geometría. El visor incorpora el color de las texturas UV de la escena."
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "media/renders-maya/stranger-isometrica.jpg",
+          "caption": "Vista isométrica"
+        },
+        {
+          "type": "image",
+          "src": "media/renders-maya/stranger-interior.jpg",
+          "caption": "Vista interior"
+        }
+      ],
+      "photoIndex": true,
+      "tags": [
+        "Maya",
+        "Modelado 3D",
+        "Texturizado"
+      ]
+    },
+    {
+      "id": "academico-among-us",
+      "group": "academic",
+      "title": "Among Us · sala médica",
+      "category": "Animación 3D · Maya",
+      "tone": "#66577d",
+      "cover": "media/academicos-extra/among-us-sala-medica.jpg",
+      "summary": "Escena de la sala médica realizada para el proyecto universitario Among Us.",
+      "paragraphs": [
+        "Escena de la sala médica realizada para el proyecto universitario Among Us."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Videos",
+          "items": [
+            {
+              "src": "media/academicos-extra/among-us-sala-medica.mp4",
+              "poster": "media/academicos-extra/among-us-sala-medica.jpg",
+              "caption": "Sala médica · escena de Jael"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "Animación 3D",
+        "Escena"
+      ]
+    },
+    {
+      "id": "academico-paralaje",
+      "group": "academic",
+      "title": "Paralaje espacial",
+      "category": "Motion graphics · 2D",
+      "tone": "#66577d",
+      "cover": "media/academicos-extra/paralaje-espacial.jpg",
+      "summary": "Ejercicio de paralaje con un escenario espacial y planos de profundidad.",
+      "paragraphs": [
+        "Ejercicio de paralaje con un escenario espacial y planos de profundidad."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Videos",
+          "items": [
+            {
+              "src": "media/academicos-extra/paralaje-espacial.mp4",
+              "poster": "media/academicos-extra/paralaje-espacial.jpg",
+              "caption": "Paralaje espacial"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Motion graphics",
+        "Paralaje"
+      ]
+    },
+    {
+      "id": "academico-animales",
+      "group": "academic",
+      "title": "Animación de animales",
+      "category": "Animación 3D · Maya",
+      "tone": "#66577d",
+      "cover": "media/academicos-extra/dragon-vuelo.jpg",
+      "summary": "Prácticas universitarias de movimiento animal y criaturas.",
+      "paragraphs": [
+        "Prácticas universitarias de movimiento animal y criaturas."
+      ],
+      "mediaGroups": [
+        {
+          "title": "Videos",
+          "items": [
+            {
+              "src": "media/academicos-extra/dragon-vuelo.mp4",
+              "poster": "media/academicos-extra/dragon-vuelo.jpg",
+              "caption": "Dragón · emprende el vuelo"
+            },
+            {
+              "src": "media/academicos-extra/dragon-volando.mp4",
+              "poster": "media/academicos-extra/dragon-volando.jpg",
+              "caption": "Dragón · vuelo"
+            },
+            {
+              "src": "media/academicos-extra/caballo-carrera.mp4",
+              "poster": "media/academicos-extra/caballo-carrera.jpg",
+              "caption": "Caballo · carrera"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Maya",
+        "Animación 3D",
+        "Ciclos"
+      ]
+    }
 ];
