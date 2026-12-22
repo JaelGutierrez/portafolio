@@ -315,11 +315,12 @@
   document.querySelectorAll(".copy-contact").forEach(button => {
     button.addEventListener("click", async () => {
       const copied = await copyContact(button.dataset.copy);
-      button.textContent = window.portfolioT(copied ? "Copiado" : "No se pudo copiar");
+      const copyLabel = button.querySelector(".copy-label") || button;
+      copyLabel.textContent = window.portfolioT(copied ? "Copiado" : "No se pudo copiar");
       if (copyStatus) copyStatus.textContent = window.portfolioT(copied ? "Copiado al portapapeles." : "Selecciona el dato para copiarlo manualmente.");
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
-        document.querySelectorAll(".copy-contact").forEach(item => { item.textContent = window.portfolioT("Copiar"); });
+        document.querySelectorAll(".copy-contact").forEach(item => { const copyLabel = item.querySelector(".copy-label") || item; copyLabel.textContent = window.portfolioT("Copiar"); });
         if (copyStatus) copyStatus.textContent = "";
       }, 2200);
     });

@@ -12,6 +12,8 @@
     linkedin: '<rect x="3" y="3" width="18" height="18" rx="3" fill="#0A66C2" stroke="none"/><path fill="#fff" stroke="none" d="M7 9h2.5v8H7zm1.25-4a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM11.5 9H14v1.1c.5-.8 1.3-1.3 2.6-1.3 2.2 0 3.4 1.4 3.4 4V17h-2.5v-3.8c0-1.4-.5-2.1-1.6-2.1-1.2 0-1.9.8-1.9 2.2V17h-2.5z"/>',
     gmail: '<path fill="#4285F4" stroke="none" d="M3 6h3v13H4a1 1 0 0 1-1-1z"/><path fill="#34A853" stroke="none" d="M18 6h3v12a1 1 0 0 1-1 1h-2z"/><path fill="#EA4335" stroke="none" d="M6 7.5 12 12l6-4.5V12l-6 4.4L6 12z"/><path fill="#C5221F" stroke="none" d="M3 6.5c0-2 1.8-3 3.3-1.8L6 12 3 9.8z"/><path fill="#FBBC04" stroke="none" d="M18 4.7c1.6-1.2 3.3-.2 3.3 1.8v3.3L18 12z"/>',
     arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
     back: '<path d="M19 12H5m0 0 6-6m-6 6 6 6"/>',
     next: '<path d="M5 12h14m0 0-6-6m6 6-6 6"/>',
     sound: '<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2.5-9a8 8 0 0 1 0 12"/>',

@@ -36,7 +36,7 @@ window.PORTFOLIO_EN = {
   "Inglés B2": "English B2",
   "Intereses profesionales": "Professional interests",
   "Mexicali, Baja California.": "Mexicali, Baja California.",
-  "Contactarme por correo ↗": "Email me ↗",
+  "Contactarme por correo": "Email me",
   "Jael Gutierrez": "Jael Gutierrez",
   "Jael Gutierrez — Portafolio creativo": "Jael Gutierrez — Creative portfolio",
   "Proyecto — Jael Gutierrez": "Project — Jael Gutierrez",

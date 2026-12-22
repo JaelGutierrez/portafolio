@@ -78,7 +78,7 @@
 
   if (!reduced.matches) {
     const quiet = ".nav,.footer,.case-section,.case-fact,.project-intro,.project-hero-copy";
-    const interactive = ".panel,.contact-link,.preview-link,.pager-link,.actions .button," + quiet;
+    const interactive = ".panel,.contact-link,.copy-contact,.preview-link,.pager-link,.actions .button," + quiet;
     const targets = Array.from(document.querySelectorAll(interactive));
     const nearby = new Set(targets);
     const visibility = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
@@ -206,7 +206,7 @@
   });
   const letters = Array.from(document.querySelectorAll(".name-letter"))
     .map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, rect: null }));
-  const impacts = Array.from(document.querySelectorAll(".project-card,.actions .button,.pager-link"));
+  const impacts = Array.from(document.querySelectorAll(".project-card,.actions .button,.pager-link,.copy-contact"));
   const field = cards.map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, focus: 0, nx: 0, ny: 0, rect: null }));
   const bounce = impacts.map(el => ({ el, y: 0, velocity: 0, lastTop: null }));
   let fieldFrame = 0, physicsTime = 0, cursor = null, scrollFrame = 0, lastScroll = scrollY;
