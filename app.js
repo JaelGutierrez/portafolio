@@ -198,6 +198,8 @@
   // Frecuencia inicial, final, duración y volumen de cada gesto.
   const cues = {
     hover: [780, 980, .045, .022],
+    project: [560, 900, .095, .045],
+    contact: [700, 1050, .085, .045],
     select: [620, 960, .09, .045],
     open: [480, 820, .12, .04],
     close: [740, 440, .09, .032],
@@ -206,12 +208,12 @@
     pause: [650, 450, .075, .03],
     scroll: [480, 570, .045, .012]
   };
-  function cue(kind) {
+  function cue(kind, force = false) {
     if (!soundEnabled || !audioContext || audioContext.state !== "running") return;
     const now = performance.now();
     const elapsed = now - lastCue;
-    if (elapsed < (kind === "tick" ? 75 : kind === "hover" ? 110 : 45)) return;
-    if (lastKind === kind && elapsed < 100) return;
+    if (!force && elapsed < (kind === "tick" ? 75 : kind === "hover" || kind === "project" ? 110 : 45)) return;
+    if (!force && lastKind === kind && elapsed < 100) return;
     lastCue = now;
     lastKind = kind;
     const [start, end, duration, volume] = cues[kind] || cues.select;
@@ -250,26 +252,35 @@
     if (event.pointerType !== "mouse") return;
     const target = event.target.closest(controls);
     if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
-    if (audioContext && audioContext.state === "running") cue("hover");
+    if (audioContext && audioContext.state === "running") {
+      cue(target.matches(".project-card, .pager-link") ? "project" :
+        target.matches(".contact-link, .nav-socials a") ? "contact" : "hover");
+    }
   });
   document.addEventListener("focusin", event => {
-    if (event.target.matches(controls) && event.target.matches(":focus-visible")) cue("hover");
+    if (event.target.matches(controls) && event.target.matches(":focus-visible")) {
+      cue(event.target.matches(".project-card, .pager-link") ? "project" :
+        event.target.matches(".contact-link, .nav-socials a") ? "contact" : "hover");
+    }
   });
   document.addEventListener("click", event => {
     if (!event.isTrusted) return;
     const target = event.target.closest(controls);
     if (!target || target === sound || !soundEnabled) return;
     const kind = target.matches("summary") ? (target.parentElement.open ? "close" : "open")
-      : target.matches(".project-card, [aria-haspopup='dialog']") ? "open" : "select";
+      : target.matches(".contact-link, .nav-socials a") ? "contact"
+      : target.matches(".project-card, .pager-link") ? "project"
+      : target.matches("[aria-haspopup='dialog']") ? "open" : "select";
     if (target.matches(".project-card") && event.button === 0 && !event.ctrlKey && !event.metaKey
         && !event.shiftKey && !event.altKey && !event.defaultPrevented) {
       event.preventDefault();
       unlockAudio().then(() => {
-        cue(kind);
+        cue(kind, true);
         window.setTimeout(() => { location.href = target.href; }, 140);
       });
     } else {
-      unlockAudio().then(() => cue(kind));
+      if (audioContext && audioContext.state === "running") cue(kind, true);
+      else unlockAudio().then(() => cue(kind, true));
     }
   });
   document.addEventListener("input", event => {
