@@ -136,8 +136,8 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: "fusion-print", cardCover: "media/portadas/fusion-print.jpg", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
-    cover: "media/fusion-print/restaurante-recreacion.jpg", galleryFirst: true, photoIndex: true,
+    id: "fusion-print", cardCover: "media/portadas/fusion-print-blur.jpg", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
+    cover: "media/fusion-print/restaurante-recreacion-blur.jpg", galleryFirst: true, photoIndex: true,
     summary: "Reconstrucción y adaptación de diseños para impresión en distintos formatos.",
     paragraphs: ["Trabajé como diseñador temporal en noviembre de 2026. Preparé diseños para lonas, coroplast y tabloides, ajustando medidas para aprovechar el material."],
     tags: ["Diseño gráfico", "Impresión", "Reconstrucción", "IA"],
@@ -154,8 +154,8 @@ window.PORTFOLIO_PROJECTS = [
       ]
     },
     gallery: [
-      { type: "image", src: "media/fusion-print/letrero-veterinario.jpg", alt: "Referencia del letrero veterinario con marca difuminada", caption: "Letrero veterinario · referencia" },
-      { type: "image", src: "media/fusion-print/restaurante-recreacion.jpg", alt: "Recreación de letrero de restaurante con logotipo difuminado", caption: "Restaurante · logotipo difuminado" }
+      { type: "image", src: "media/fusion-print/letrero-veterinario-blur.jpg", alt: "Referencia del letrero veterinario con marca difuminada", caption: "Letrero veterinario · referencia" },
+      { type: "image", src: "media/fusion-print/restaurante-recreacion-blur.jpg", alt: "Recreación de letrero de restaurante con logotipo difuminado", caption: "Restaurante · logotipo difuminado" }
     ]
   },
   {
