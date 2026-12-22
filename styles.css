@@ -226,3 +226,52 @@ dialog {
   .has-portrait::before { transform:none }
   .cursor-glow { display:none }
 }
+
+/* La textura continúa suavemente por toda la página. */
+.page-atmosphere::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:url("media/hero/fondo.jpg") center / cover;
+  opacity:.075; filter:brightness(.55) saturate(.7);
+}
+.page-atmosphere::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 72% 18%,#a798e51c,transparent 38%),
+    radial-gradient(ellipse at 20% 75%,#688abb12,transparent 40%);
+  animation:ambient-drift 18s ease-in-out infinite alternate;
+}
+.hero-scene { background:transparent }
+.scene-photo {
+  transform:translate3d(calc(var(--px) * -24px),calc(var(--py) * -16px),0) scale(1.12);
+  -webkit-mask-image:radial-gradient(ellipse at 67% 40%,#000 15%,#000d 42%,transparent 79%);
+  mask-image:radial-gradient(ellipse at 67% 40%,#000 15%,#000d 42%,transparent 79%);
+}
+.scene-fade {
+  background:linear-gradient(90deg,#08090de8 0%,#08090da8 30%,#08090d20 65%,transparent 100%),
+    linear-gradient(0deg,#08090d99 0%,transparent 28%,transparent 80%,#08090d44 100%);
+}
+.portrait-photo {
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 68%,#000d 78%,#0007 89%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 68%,#000d 78%,#0007 89%,transparent 100%);
+  filter:drop-shadow(0 9px 15px #0007);
+}
+.has-portrait::after {
+  content:""; position:absolute; bottom:1%; left:15%; width:70%; height:7%;
+  background:radial-gradient(ellipse,#0007 0%,transparent 70%);
+  filter:blur(8px); pointer-events:none;
+}
+@keyframes ambient-drift {
+  from { transform:translate3d(-1%,0,0) }
+  to { transform:translate3d(2%,2%,0) }
+}
+@media(max-width:620px) {
+  .scene-photo {
+    -webkit-mask-image:radial-gradient(ellipse at 55% 48%,#000 12%,#000b 43%,transparent 78%);
+    mask-image:radial-gradient(ellipse at 55% 48%,#000 12%,#000b 43%,transparent 78%);
+  }
+  .scene-fade {
+    background:linear-gradient(180deg,#08090d88 0%,#08090d77 45%,transparent 70%,#08090d88 100%);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .page-atmosphere::after { animation:none }
+}
