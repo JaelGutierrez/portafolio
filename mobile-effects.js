@@ -54,7 +54,7 @@
     const header = document.querySelector(".header");
     const topEdge = header ? Math.max(20, header.getBoundingClientRect().bottom + 5) : 20;
     const bottomEdge = height - 14;
-    const blurEnd = Math.max(topEdge + 35, height * .24);
+    const blurEnd = Math.max(topEdge + 12, height * .12);
     let moving = false;
     visible.forEach(el => {
       const state = states.get(el);
