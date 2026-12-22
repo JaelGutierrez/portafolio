@@ -176,7 +176,7 @@
 
   // Sonido breve, disponible después de una interacción del visitante.
   let soundEnabled = true, audioContext, lastSound = 0;
-  try { soundEnabled = localStorage.getItem("portfolio-sound") !== "off"; } catch (_) {}
+  try { soundEnabled = localStorage.getItem("portfolio-sound-v2") !== "off"; } catch (_) {}
   const nav = document.querySelector(".nav");
   const sound = makeButton("Silenciar sonidos", "sound", "sound-toggle");
   const updateSound = () => {
@@ -190,9 +190,9 @@
     nav.insertBefore(sound, nav.querySelector(".nav-socials"));
     sound.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
-      try { localStorage.setItem("portfolio-sound", soundEnabled ? "on" : "off"); } catch (_) {}
+      try { localStorage.setItem("portfolio-sound-v2", soundEnabled ? "on" : "off"); } catch (_) {}
       updateSound();
-      if (soundEnabled) unlockAudio();
+      if (soundEnabled) unlockAudio().then(() => playChime(true));
     });
   }
   function unlockAudio() {
@@ -206,6 +206,7 @@
     return Promise.resolve();
   }
   document.addEventListener("pointerdown", event => { if (event.isTrusted) unlockAudio(); }, { passive: true });
+  document.addEventListener("touchend", event => { if (event.isTrusted) unlockAudio(); }, { passive: true });
   document.addEventListener("keydown", event => { if (event.isTrusted) unlockAudio(); });
   function playChime(selection = false) {
     if (!soundEnabled || !audioContext || audioContext.state !== "running") return;
@@ -219,7 +220,7 @@
     oscillator.frequency.setValueAtTime(selection ? 660 : 850, time);
     oscillator.frequency.exponentialRampToValueAtTime(selection ? 990 : 1120, time + .055);
     gain.gain.setValueAtTime(.0001, time);
-    gain.gain.exponentialRampToValueAtTime(selection ? .035 : .023, time + .008);
+    gain.gain.exponentialRampToValueAtTime(selection ? .05 : .032, time + .008);
     gain.gain.exponentialRampToValueAtTime(.0001, time + .075);
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
@@ -231,7 +232,8 @@
     if (event.pointerType === "touch") return;
     const target = event.target.closest("a,button,summary");
     if (!target || target === sound || (event.relatedTarget && target.contains(event.relatedTarget))) return;
-    playChime();
+    if (audioContext && audioContext.state === "running") playChime();
+    else if (navigator.userActivation && navigator.userActivation.hasBeenActive) unlockAudio().then(() => playChime());
   });
   document.addEventListener("click", event => {
     if (!event.isTrusted) return;
@@ -244,7 +246,7 @@
         playChime(true);
         window.setTimeout(() => { location.href = target.href; }, 140);
       });
-    } else if (event.pointerType === "touch" || matchMedia("(pointer: coarse)").matches) {
+    } else {
       unlockAudio().then(() => playChime(true));
     }
   });

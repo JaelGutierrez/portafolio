@@ -937,3 +937,21 @@ dialog {
   .mobile-physics .scroll-soften { filter:none; }
   .mobile-physics .mobile-edge-soft { filter:blur(var(--mobile-blur,0px)); }
 }
+
+.name-word { display:inline-block; white-space:nowrap; }
+.name-letter { display:inline-block; }
+@media(prefers-reduced-motion:no-preference) {
+  .name-letter {
+    transform:translate3d(var(--letter-x,0px),var(--letter-y,0px),0) rotate(var(--letter-r,0deg));
+  }
+}
+@media(max-width:850px) and (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  .mobile-blur-veil {
+    position:fixed; inset:0 0 auto; height:24vh; height:24dvh; z-index:4;
+    pointer-events:none; opacity:0; transition:opacity .25s ease;
+    -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 32%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 32%,transparent 100%);
+  }
+  .mobile-blur-veil.veil-visible { opacity:1; }
+}

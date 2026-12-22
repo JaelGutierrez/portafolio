@@ -177,6 +177,28 @@
   }
   /* Las tarjetas responden a la proximidad del cursor con un resorte propio. */
   const cards = Array.from(document.querySelectorAll(".project-card"));
+  document.querySelectorAll(".section-title,.project-hero-copy h1").forEach(heading => {
+    const label = heading.textContent.trim();
+    heading.setAttribute("aria-label", label);
+    Array.from(heading.childNodes).filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+      .forEach(node => {
+        const text = document.createElement("span");
+        text.className = "title-letters";
+        text.setAttribute("aria-hidden", "true");
+        Array.from(node.textContent.trim()).forEach(char => {
+          if (char === " ") text.append(document.createTextNode(" "));
+          else {
+            const letter = document.createElement("span");
+            letter.className = "name-letter";
+            letter.textContent = char;
+            text.append(letter);
+          }
+        });
+        node.replaceWith(text);
+      });
+  });
+  const letters = Array.from(document.querySelectorAll(".name-letter"))
+    .map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, rect: null }));
   const impacts = Array.from(document.querySelectorAll(".project-card,.actions .button,.pager-link"));
   const field = cards.map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, focus: 0, nx: 0, ny: 0, rect: null }));
   const bounce = impacts.map(el => ({ el, y: 0, velocity: 0, lastTop: null }));
@@ -190,6 +212,7 @@
   }
   function measure() {
     field.forEach(item => { item.rect = item.el.getBoundingClientRect(); });
+    letters.forEach(item => { item.rect = item.el.getBoundingClientRect(); });
   }
   function wakePhysics() {
     if (!fieldFrame && !reduced.matches) fieldFrame = requestAnimationFrame(physics);
@@ -244,6 +267,24 @@
       item.el.style.setProperty("--art-x", (-item.nx * 9 * item.focus).toFixed(2) + "px");
       item.el.style.setProperty("--art-y", (-item.ny * 7 * item.focus).toFixed(2) + "px");
       if (Math.abs(targetFocus - item.focus) > .005) moving = true;
+    });
+    letters.forEach(item => {
+      const box = item.rect;
+      let gx = 0, gy = 0;
+      if (cursor && box && box.bottom > 0 && box.top < innerHeight) {
+        const dx = cursor.x - (box.left + box.right) / 2;
+        const dy = cursor.y - (box.top + box.bottom) / 2;
+        const strength = Math.max(0, 1 - Math.hypot(dx, dy) / 95);
+        gx = Math.max(-1, Math.min(1, dx / 50)) * 6 * strength;
+        gy = Math.max(-1, Math.min(1, dy / 50)) * 5 * strength;
+      }
+      item.vx = (item.vx + (gx - item.x) * .16 * dt) * Math.pow(.74, dt);
+      item.vy = (item.vy + (gy - item.y) * .16 * dt) * Math.pow(.74, dt);
+      item.x += item.vx * dt; item.y += item.vy * dt;
+      if (Math.abs(gx - item.x) + Math.abs(gy - item.y) + Math.abs(item.vx) + Math.abs(item.vy) > .08) moving = true;
+      item.el.style.setProperty("--letter-x", item.x.toFixed(2) + "px");
+      item.el.style.setProperty("--letter-y", item.y.toFixed(2) + "px");
+      item.el.style.setProperty("--letter-r", (item.x * .15).toFixed(2) + "deg");
     });
     bounce.forEach(item => {
       item.velocity = (item.velocity - item.y * .19 * dt) * Math.pow(.72, dt);
