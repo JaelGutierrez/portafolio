@@ -81,7 +81,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "cenit-studios", title: "Cenit Studios", category: "Efectos visuales", tone: "#625478",
-    cover: "media/cenit/dia-1.jpg", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
+    cover: "media/cenit/portada-equipo.jpg", summary: "Colaboración audiovisual en iluminación, efectos visuales y detrás de cámaras.",
     paragraphs: ["Colaboré con Cenit Studios en distintos proyectos audiovisuales. Mi participación incluyó iluminación, efectos visuales, trabajo detrás de cámaras y dirección de VFX."],
     tags: ["VFX", "Dirección de VFX", "Iluminación", "Detrás de cámaras"],
     caseStudy: {
@@ -96,6 +96,9 @@ window.PORTFOLIO_PROJECTS = [
         { heading: "Colaboración en el set", text: "También colaboré en efectos visuales y detrás de cámaras en trabajos del estudio, incluidos proyectos realizados durante la universidad." }
       ]
     },
+    gallery: [
+      { type: "image", src: "media/cenit/equipo-rodaje.png", alt: "Equipo de rodaje reunido frente a la pantalla verde", caption: "Equipo de rodaje · día 1" }
+    ],
     externalGroups: [
       { title: "Publicaciones del estudio", items: [
         { title: "Mamá, te extraño · publicación", poster: "media/cenit/corto.jpg", url: "https://www.instagram.com/p/C9V-29IP0Sw/?img_index=1" },
