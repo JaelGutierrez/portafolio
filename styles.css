@@ -12,7 +12,7 @@
 * { box-sizing: border-box }
 body { margin:0; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; line-height:1.5 }
 body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 82% 4%,#252039 0,transparent 36%),radial-gradient(ellipse at 0% 48%,#111925 0,transparent 42%); }
-.cursor-glow { position:fixed; top:0; left:0; width:300px; height:300px; margin:-150px 0 0 -150px; pointer-events:none; z-index:0; background:radial-gradient(circle,#a692ff12,transparent 68%); opacity:0; transition:opacity .35s; }
+.cursor-glow { position:fixed; top:0; left:0; width:300px; height:300px; margin:-150px 0 0 -150px; pointer-events:none; z-index:2; background:radial-gradient(circle,#a692ff12,transparent 68%); opacity:0; transition:opacity .35s; }
 main,.footer { position:relative; z-index:1 }
 a { color:inherit; text-decoration:none }
 button { font:inherit; color:inherit; cursor:pointer }
@@ -134,4 +134,96 @@ dialog::backdrop { background:#05050bb0; backdrop-filter:blur(8px); -webkit-back
 }
 @supports not (backdrop-filter:blur(1px)) {
   .glass { background:#1b1c26 }
+}
+
+/* Fondo y retrato en capas independientes */
+:root { --px:0; --py:0 }
+body { isolation:isolate }
+body::before { display:none }
+.page-atmosphere {
+  position:fixed; inset:-45px; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse at 82% 8%,#302844 0,transparent 38%),
+    radial-gradient(ellipse at 8% 52%,#172332 0,transparent 45%),
+    radial-gradient(ellipse at 80% 90%,#211b32 0,transparent 38%),#08090d;
+  transform:translate3d(calc(var(--px) * -18px),calc(var(--py) * -18px),0);
+}
+.hero { display:block; min-height:0; padding:0; position:relative; overflow:hidden; isolation:isolate }
+.hero-scene,.scene-image,.scene-fade { position:absolute; inset:0; pointer-events:none }
+.hero-scene { z-index:-1; overflow:hidden; background:radial-gradient(ellipse at 75% 35%,#51436855,transparent 65%) }
+.scene-image { overflow:hidden }
+.scene-photo {
+  position:absolute; width:100%; height:100%; object-fit:cover; object-position:center;
+  transform:translate3d(calc(var(--px) * -14px),calc(var(--py) * -10px),0) scale(1.07);
+}
+.scene-fade {
+  background:linear-gradient(90deg,#08090df2 0%,#08090dc9 28%,#08090d68 55%,#08090d30 100%),
+    linear-gradient(0deg,#08090d 0%,#08090d00 25%,#08090d18 75%,#08090d88 100%);
+}
+.hero-inner {
+  position:relative; display:grid; grid-template-columns:1.08fr .92fr; align-items:center;
+  gap:24px; min-height:560px; padding-block:36px 30px;
+}
+.hero-copy { position:relative; z-index:2 }
+.portrait-stage {
+  position:relative; height:clamp(340px,42vw,510px); min-width:0; align-self:end;
+  display:grid; place-items:center; --mx:0px; --my:0px;
+}
+.portrait-fallback { position:absolute; inset:0; display:grid; place-items:center }
+.portrait-fallback .art-halo,.portrait-fallback .orb {
+  transform:translate3d(calc(var(--px) * 20px),calc(var(--py) * 15px),0);
+}
+.portrait-fallback .orb { width:60%; max-width:300px }
+.portrait-fallback .orbit { width:85%; height:30%; max-width:410px }
+.portrait-fallback .orbit-two { width:72% }
+.portrait-photo {
+  position:absolute; width:100%; height:100%; object-fit:contain; object-position:bottom center;
+  transform:translate3d(calc(var(--px) * 26px),calc(var(--py) * 19px),0);
+  filter:drop-shadow(0 15px 26px #0006);
+}
+.has-portrait .portrait-fallback { display:none }
+.has-portrait::before {
+  content:""; position:absolute; width:75%; aspect-ratio:1; border-radius:50%; align-self:center;
+  border:1px solid #ffffff24;
+  background:radial-gradient(circle,#b7a3ff22,transparent 70%);
+  box-shadow:inset 0 1px 1px #ffffff24,0 0 50px #a88aff18;
+  transform:translate3d(calc(var(--px) * 8px),calc(var(--py) * 8px),0);
+}
+
+/* Reflejos de vidrio en superficies interactivas */
+.nav,.button,.project-card,.panel,.contact-panel,.nav-contact { position:relative }
+.nav::before,.button::before,.project-card::before,.panel::before,.contact-panel::before,.nav-contact::before {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2;
+  background:radial-gradient(180px circle at var(--shine-x,15%) var(--shine-y,0%),
+    #ffffff20,transparent 72%);
+  opacity:.55; transition:opacity .25s;
+}
+.nav:hover::before,.button:hover::before,.project-card:hover::before,.panel:hover::before,
+.contact-panel:hover::before,.nav-contact:hover::before { opacity:1 }
+.project-card {
+  background:linear-gradient(150deg,#ffffff0d,#ffffff03),#171820;
+  box-shadow:inset 0 1px 0 #ffffff17,0 10px 25px #0003;
+}
+.button.secondary,.nav-contact { backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px) }
+dialog {
+  background:linear-gradient(145deg,#252530f5,#151620f5);
+  box-shadow:inset 0 1px 0 #ffffff25,0 28px 100px #0009;
+}
+@media(max-width:850px) {
+  .hero-inner { min-height:440px }
+  .portrait-stage { height:clamp(280px,42vw,400px) }
+}
+@media(max-width:620px) {
+  .hero-inner { grid-template-columns:1fr; min-height:0; gap:0; padding-block:38px 0 }
+  .portrait-stage { height:280px; width:100%; margin-top:10px }
+  .portrait-fallback .orb { width:48%; max-width:190px }
+  .portrait-fallback .orbit { width:65%; height:32% }
+  .scene-fade {
+    background:linear-gradient(180deg,#08090da8 0%,#08090d9c 50%,#08090d28 76%,#08090d 100%);
+  }
+  .portrait-photo { transform:none }
+}
+@media(prefers-reduced-motion:reduce),(pointer:coarse) {
+  .page-atmosphere,.scene-photo,.portrait-photo,.portrait-fallback .orb,.portrait-fallback .art-halo,
+  .has-portrait::before { transform:none }
+  .cursor-glow { display:none }
 }

@@ -123,44 +123,71 @@
   }
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
-  const art = document.querySelector(".hero-art");
+  const images = window.HERO_IMAGES || {};
+  const scene = document.querySelector(".scene-image");
+  const stage = document.querySelector(".portrait-stage");
+  if (scene && images.background) {
+    const image = new Image();
+    image.onload = () => {
+      image.className = "scene-photo";
+      image.alt = "";
+      scene.append(image);
+    };
+    image.src = images.background;
+  }
+  if (stage && images.portrait) {
+    const image = new Image();
+    image.onload = () => {
+      image.className = "portrait-photo";
+      image.alt = "Retrato de Jael Gutierrez";
+      stage.append(image);
+      stage.classList.add("has-portrait");
+    };
+    image.src = images.portrait;
+  }
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const fine = window.matchMedia("(pointer: fine)");
   if (fine.matches && !reduced.matches) {
+    const root = document.documentElement;
     const glow = make("div", "cursor-glow");
     glow.setAttribute("aria-hidden", "true");
     document.body.prepend(glow);
-    let glowFrame = 0, gx = 0, gy = 0;
-    const moveGlow = () => {
-      glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
-      glow.style.opacity = "1";
-      glowFrame = 0;
-    };
-    window.addEventListener("pointermove", event => {
-      if (event.pointerType === "touch") return;
-      gx = event.clientX; gy = event.clientY;
-      if (!glowFrame) glowFrame = requestAnimationFrame(moveGlow);
-    }, { passive:true });
-    document.documentElement.addEventListener("pointerleave", () => { glow.style.opacity = "0"; });
-  }
-  if (art) {
-    let frame = 0;
-    let x = 0, y = 0;
+    let frame = 0, x = 0, y = 0, targetX = 0, targetY = 0;
+    let gx = 0, gy = 0;
     const update = () => {
-      art.style.setProperty("--mx", x + "px");
-      art.style.setProperty("--my", y + "px");
-      frame = 0;
+      x += (targetX - x) * .09;
+      y += (targetY - y) * .09;
+      root.style.setProperty("--px", x.toFixed(3));
+      root.style.setProperty("--py", y.toFixed(3));
+      glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
+      if (Math.abs(targetX - x) + Math.abs(targetY - y) > .002) {
+        frame = requestAnimationFrame(update);
+      } else {
+        frame = 0;
+      }
     };
-    art.addEventListener("pointermove", event => {
-      if (!fine.matches || reduced.matches) return;
-      const r = art.getBoundingClientRect();
-      x = ((event.clientX - r.left) / r.width - .5) * 22;
-      y = ((event.clientY - r.top) / r.height - .5) * 22;
-      if (!frame) frame = requestAnimationFrame(update);
-    });
-    art.addEventListener("pointerleave", () => {
-      x = 0; y = 0;
-      if (!frame) frame = requestAnimationFrame(update);
-    });
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch" || reduced.matches) return;
+      gx = event.clientX; gy = event.clientY;
+      targetX = (gx / window.innerWidth - .5) * 2;
+      targetY = (gy / window.innerHeight - .5) * 2;
+      glow.style.opacity = "1";
+      schedule();
+    }, { passive:true });
+    const reset = () => {
+      targetX = 0; targetY = 0;
+      glow.style.opacity = "0";
+      schedule();
+    };
+    document.documentElement.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+    document.addEventListener("pointermove", event => {
+      const surface = event.target.closest(".glass,.button,.project-card,.nav-contact");
+      if (!surface) return;
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty("--shine-x", (event.clientX - rect.left) + "px");
+      surface.style.setProperty("--shine-y", (event.clientY - rect.top) + "px");
+    }, { passive:true });
   }
 })();

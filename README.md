@@ -42,3 +42,20 @@ El sitio usa portadas abstractas mientras no agregues medios. No incluye fotos n
 - `styles.css` controla colores, tamaños y animaciones.
 - `app.js` controla las fichas, galerías y el movimiento del cursor.
 - `projects.js` contiene los datos de los proyectos.
+
+## Foto y parallax de portada
+
+1. Sube una foto horizontal a `media/hero/fondo.jpg`.
+2. Sube tu recorte transparente a `media/hero/retrato.png`. Deja poco espacio vacío alrededor de la persona.
+3. Edita `hero-config.js` con las rutas correspondientes.
+
+```js
+window.HERO_IMAGES = {
+  background: "media/hero/fondo.jpg",
+  portrait: "media/hero/retrato.png"
+};
+```
+
+La foto horizontal se desvanece hacia el texto. El retrato se mueve en una capa independiente. El fondo general también responde al cursor. En pantallas táctiles y con movimiento reducido se muestra una composición estática. Si dejas las rutas vacías, aparece una ilustración abstracta.
+
+Los reflejos de vidrio de la navegación, botones y tarjetas se ajustan en `styles.css`. Son efectos CSS y se adaptan al cursor cuando hay mouse.

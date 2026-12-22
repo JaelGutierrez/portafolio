@@ -7,10 +7,12 @@
   <meta name="description" content="Portafolio de Jael Gutierrez. Diseño visual, animación 3D y contenido digital.">
   <title>Jael Gutierrez — Portafolio creativo</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="hero-config.js" defer></script>
   <script src="projects.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="page-atmosphere" aria-hidden="true"></div>
   <a class="skip" href="#main">Saltar al contenido</a>
   <header class="header">
     <nav class="nav glass" aria-label="Navegación principal">
@@ -22,7 +24,9 @@
     </nav>
   </header>
   <main id="main">
-    <section id="inicio" class="hero wrap">
+    <section id="inicio" class="hero">
+      <div class="hero-scene" aria-hidden="true"><div class="scene-image"></div><div class="scene-fade"></div></div>
+      <div class="hero-inner wrap">
       <div class="hero-copy">
         <div class="eyebrow"><span class="dot"></span> Portafolio creativo</div>
         <h1>Jael<br>Gutierrez<span class="accent">.</span></h1>
@@ -30,11 +34,9 @@
         <p class="intro">Egresado de Ingeniería en Animación y Efectos Visuales. Creo identidades, imágenes y experiencias en movimiento para marcas y proyectos digitales.</p>
         <div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↘</span></a><a class="button secondary" href="mailto:jaelgtzlara@gmail.com">Escríbeme <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-halo"></div><div class="orb"><div class="orb-shine"></div></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="art-label glass"><span class="label-icon">✳</span><span>Visual portfolio<small>Diseño & movimiento</small></span></div>
-        <span class="art-index">JG / 01</span>
+      <div class="portrait-stage">
+        <div class="portrait-fallback" aria-hidden="true"><div class="art-halo"></div><div class="orb"><div class="orb-shine"></div></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
+      </div>
       </div>
     </section>
     <section id="proyectos" class="section wrap">
