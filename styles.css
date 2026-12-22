@@ -978,3 +978,10 @@ dialog {
 .photo-tile span { display:block; padding:10px 12px; font-size:14px; font-weight:600; }
 .photo-tile:hover,.photo-tile:focus-visible { border-color:#b8a7ff99; transform:translateY(-3px); }
 @media(max-width:700px) { .photo-index { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } }
+
+.academic-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.academic-hub { padding-block:70px; }
+.academic-hub h1 { font-size:clamp(42px,7vw,90px); line-height:1; letter-spacing:-.06em; }
+.academic-hub > p { color:var(--muted); margin:16px 0 30px; }
+@media(max-width:1000px) { .academic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .academic-grid { grid-template-columns:1fr; } }

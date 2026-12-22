@@ -156,30 +156,53 @@ window.PORTFOLIO_PROJECTS = [
     tags: ["Generación de imagen", "Video con IA"], gallery: []
   },
   {
-    id: "proyectos-academicos", title: "Proyectos académicos", category: "VFX y simulación", tone: "#566681",
-    cover: "media/academico-vfx/practica-1.jpg", photoIndex: true,
-    summary: "Selección de prácticas universitarias de diseño gráfico, composición visual y simulación dinámica.",
-    paragraphs: ["Durante la universidad trabajé ejercicios de composición de efectos visuales y dinámicas. Esta selección reúne resultados de esas prácticas."],
-    tags: ["Composición visual", "VFX", "Dinámicas", "Simulación"],
-    caseStudy: {
-      role: "Prácticas universitarias",
-      facts: [{ label: "Áreas", value: "Composición y dinámicas" }],
-      sections: [
-        { heading: "Diseño gráfico", text: "Collage y SmoothBlend son ejercicios universitarios de composición y presentación gráfica." },
-        { heading: "Composición de efectos visuales", text: "Ejercicios de integración de personajes y fondos mediante composición visual. Las piezas muestran distintas escenas de la práctica." },
-        { heading: "Simulación dinámica", text: "Prácticas de movimiento, fractura y colisión de objetos para explorar su comportamiento en una escena." }
-      ]
-    },
-    gallery: [
-      { type: "image", src: "media/academico-vfx/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Collage" },
-      { type: "image", src: "media/academico-vfx/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "SmoothBlend" }
-    ],
+    id: "academico-vfx", group: "academic", title: "VFX", category: "Efectos visuales", tone: "#566681",
+    cover: "media/academico-vfx/practica-1.jpg", galleryFirst: true, galleryLabel: "Ver videos ↓",
+    summary: "Prácticas universitarias de composición e integración de elementos visuales.",
+    paragraphs: ["Ejercicios de integración de personajes y fondos mediante composición visual. La selección reúne distintas escenas de la práctica."],
+    tags: ["VFX", "Composición visual", "After Effects"],
     mediaGroups: [
       { title: "Composición visual", items: Array.from({ length: 4 }, (_, i) => ({
         src: "media/academico-vfx/practica-" + (i + 1) + ".mp4",
         poster: "media/academico-vfx/practica-" + (i + 1) + ".jpg",
         caption: "Escena " + (i + 1)
-      })) },
+      })) }
+    ]
+  },
+  {
+    id: "academico-video", group: "academic", title: "Edición de video", category: "Montaje audiovisual", tone: "#66577d",
+    cover: "media/academico-video/demoreel.jpg", galleryFirst: true, galleryLabel: "Ver video ↓",
+    summary: "Selección de ejercicios universitarios de edición y montaje de video.",
+    paragraphs: ["Demoreel universitario de Jael Gutierrez."],
+    tags: ["Edición de video", "Montaje"],
+    mediaGroups: [{ title: "Demoreel", items: [
+      { src: "media/academico-video/demoreel.mp4", poster: "media/academico-video/demoreel.jpg", caption: "Demoreel universitario" }
+    ] }]
+  },
+  {
+    id: "academico-imagen", group: "academic", title: "Composición de imágenes", category: "Diseño y composición", tone: "#76604e",
+    cover: "media/academico-vfx/smoothblend.jpg", galleryFirst: true, photoIndex: true,
+    summary: "Ejercicios universitarios de composición y presentación gráfica.",
+    paragraphs: ["Collage y SmoothBlend forman parte de mis ejercicios universitarios de composición de imágenes."],
+    tags: ["Composición", "Photoshop", "Diseño gráfico"],
+    gallery: [
+      { type: "image", src: "media/academico-vfx/collage.jpg", alt: "Collage universitario de elementos gráficos", caption: "Collage" },
+      { type: "image", src: "media/academico-vfx/smoothblend.jpg", alt: "Composición promocional de SmoothBlend", caption: "SmoothBlend" }
+    ]
+  },
+  {
+    id: "academico-3d", group: "academic", title: "3D y simulación", category: "Maya y dinámicas", tone: "#416764",
+    cover: "media/academico-3d/reloj.jpg", galleryFirst: true, photoIndex: true,
+    summary: "Prácticas universitarias de modelado, render y dinámicas en 3D.",
+    paragraphs: ["Selección de ejercicios de Maya y simulación dinámica realizados durante la universidad."],
+    tags: ["Maya", "3D", "Render", "Dinámicas"],
+    gallery: [
+      { type: "image", src: "media/academico-3d/reloj.jpg", alt: "Render de reloj", caption: "Reloj" },
+      { type: "image", src: "media/academico-3d/queso-vino.jpg", alt: "Escena de queso y vino", caption: "Queso y vino" },
+      { type: "image", src: "media/academico-3d/sala.jpg", alt: "Render de sala de estar", caption: "Sala de estar" },
+      { type: "image", src: "media/academico-3d/objetos.jpg", alt: "Render de objetos 3D", caption: "Objetos 3D" }
+    ],
+    mediaGroups: [
       { title: "Dinámicas", items: [
         { src: "media/academico-vfx/simulacion-fractura.mp4", poster: "media/academico-vfx/simulacion-fractura.jpg", caption: "Fractura de esfera" },
         { src: "media/academico-vfx/simulacion-cubos.mp4", poster: "media/academico-vfx/simulacion-cubos.jpg", caption: "Colisión de cubos" }

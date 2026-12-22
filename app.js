@@ -67,7 +67,7 @@
     const heading = make("div", "project-hero-copy project-width");
     heading.append(make("h1", "", project.title), make("p", "", project.summary));
     if (project.galleryFirst) {
-      const jump = make("a", "button secondary gallery-jump", "Ver imágenes ↓");
+      const jump = make("a", "button secondary gallery-jump", project.galleryLabel || "Ver imágenes ↓");
       jump.href = "#galeria";
       heading.append(jump);
     }
@@ -105,12 +105,13 @@
 
     if (project.externalGroups) body.append(window.PortfolioMedia.renderExternal(project.externalGroups));
     if (!project.galleryFirst && ((project.gallery && project.gallery.length) || (project.mediaGroups && project.mediaGroups.length))) body.append(window.PortfolioMedia.render(project));
-    const index = projects.indexOf(project);
+    const group = projects.filter(item => (item.group === "academic") === (project.group === "academic"));
+    const index = group.indexOf(project);
     const pager = make("nav", "project-pager");
     pager.setAttribute("aria-label", "Otros proyectos");
     [
-      [projects[(index - 1 + projects.length) % projects.length], "Anterior", "back"],
-      [projects[(index + 1) % projects.length], "Siguiente", "next"]
+      [group[(index - 1 + group.length) % group.length], "Anterior", "back"],
+      [group[(index + 1) % group.length], "Siguiente", "next"]
     ].forEach(([item, label, glyph]) => {
       const link = make("a", "pager-link glass");
       link.href = url(item);
@@ -123,9 +124,9 @@
     container.append(hero, body);
   }
 
-  const grid = document.getElementById("project-grid");
-  if (grid) {
-    projects.forEach((project, index) => {
+  function renderCards(grid, items) {
+    if (!grid) return;
+    items.forEach((project, index) => {
       const card = make("a", "project-card");
       card.href = url(project);
       const art = cover(project);
@@ -138,10 +139,21 @@
       grid.append(card);
     });
   }
+  const academic = projects.filter(project => project.group === "academic");
+  renderCards(document.getElementById("project-grid"), projects.filter(project => project.group !== "academic"));
+  renderCards(document.getElementById("academic-grid"), academic);
   const standalone = document.getElementById("standalone-project");
   if (standalone) {
     const project = projects.find(item => item.id === new URLSearchParams(location.search).get("id"));
-    if (project) {
+    if (!project && new URLSearchParams(location.search).get("id") === "proyectos-academicos") {
+      document.title = "Proyectos académicos — Jael Gutierrez";
+      const hub = make("section", "project-width academic-hub");
+      hub.append(make("h1", "", "Proyectos académicos"), make("p", "", "Explora las prácticas universitarias por disciplina."));
+      const grid = make("div", "project-grid");
+      renderCards(grid, academic);
+      hub.append(grid);
+      standalone.append(hub);
+    } else if (project) {
       document.title = project.title + " — Jael Gutierrez";
       renderProject(project, standalone);
     } else {
