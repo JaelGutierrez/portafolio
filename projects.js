@@ -115,9 +115,21 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "mockups", title: "Diseño y mockups", category: "Diseño gráfico", tone: "#76604e",
-    cover: "", summary: "Composición, tipografía y bordado simulado en mockups de gorras.",
-    paragraphs: ["Diseño gráfico y creación de mockups de producto para gorras, con trabajo de composición, tipografía y bordado simulado."],
-    tags: ["Composición", "Tipografía", "Mockups"], gallery: []
+    cover: "", summary: "Diseño gráfico, mockups y piezas promocionales para proyectos personales, marcas emergentes y la universidad.",
+    paragraphs: ["Desarrollé diseños y presentaciones visuales en Photoshop para proyectos personales, marcas emergentes y trabajos universitarios."],
+    tags: ["Photoshop", "Composición", "Tipografía", "Mockups", "Promocionales"],
+    caseStudy: {
+      role: "Diseño gráfico y creación de mockups",
+      facts: [
+        { label: "Herramienta principal", value: "Photoshop" },
+        { label: "Producción", value: "NOVE 999 y Aether" }
+      ],
+      sections: [
+        { heading: "Diseño y presentación", text: "Trabajé composiciones, tipografía y simulaciones de bordado para presentar diseños de gorras mediante mockups. También preparé piezas promocionales." },
+        { heading: "Proyectos realizados", text: "El modelo 999 de mi marca NOVE y el modelo básico de la marca emergente Aether llegaron a producirse. La selección incluye también propuestas personales y universitarias." }
+      ]
+    },
+    gallery: []
   },
   {
     id: "fusion-print", title: "Fusion Print", category: "Diseño para impresión", tone: "#416764",
